@@ -4,6 +4,7 @@ Evaluate time series forecasts from any tool, and invent forecasters to evaluate
 
 - Python via uv (`uv sync`, `uv run pytest -q`). Heavy deps are extras: `tsfm` (timecopilot, pinned), `gift` (datasets).
 - New forecasters go in `src/horizoneval/models/<name>.py` with `@forecaster("<name>")`; never edit the baselines to make a model look better.
+- Other packages' backtests (Nixtla, TimeCopilot, sktime, darts, GluonTS, Prophet) become forecast frames in `horizoneval.adapters` (pandas only; package tests in tests/test_adapters.py run with `--extra integrations`).
 - All scoring goes through `horizoneval.evaluate` on the forecast frame (`horizoneval.frame`, Nixtla `cross_validation` layout); never add a second scoring path.
 - AI front doors (CLI `--json`, `horizoneval-mcp`, `skills/horizoneval`, `tools.definitions`) are thin adapters over `horizoneval.tools`; they must return the canonical `result.json` (`horizoneval.result.dumps`), and tests/test_tools.py checks they are identical.
 - Keep code simple and vectorized over series (numpy, (N, n) -> (N, h)); outputs are CSV/JSON plus the static report.

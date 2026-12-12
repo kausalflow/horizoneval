@@ -63,6 +63,23 @@ uf_evaluate(cv, metrics=[nixtla.mase(24), nixtla.smape(), nixtla.coverage80()], 
 utilsforecast's `evaluate` reads intervals only as `-lo-`/`-hi-` columns; `horizoneval.frame.to_intervals` renames
 TimeCopilot's `-q-` columns to that form.
 
+Forecasts from other packages are converted from what each package's own backtest returns (`horizoneval.adapters`,
+pandas only; tested on the real output of each package, `uv sync --extra integrations`):
+
+```python
+from horizoneval import adapters
+
+adapters.from_nixtla(cv)                          # statsforecast / mlforecast / neuralforecast / TimeCopilot
+adapters.from_sktime(sk_evaluate(f, cv, y, return_data=True), "Theta")
+adapters.from_darts(series, model.historical_forecasts(series, ..., last_points_only=False), "ETS")
+adapters.from_gluonts(test_data, predictor.predict(test_data.input), "DeepAR")
+adapters.from_prophet({uid: prophet_cv, ...})
+frame = adapters.combine(a, b, c)                 # side by side; refuses frames whose truth disagrees
+adapters.timecopilot_model("damped_drift", period=7)   # a horizoneval forecaster inside TimeCopilot
+```
+
+See [Score forecasts from any package](docs/guides/score-forecasts.md).
+
 ## Choose a forecast
 
 Every evaluation ends with a decision, not only a ranking (`ev.decision`, `decision.json`, the top of the report):

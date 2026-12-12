@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from horizoneval.frame import FrameError, scales, validate, windows
+from horizoneval.frame import FrameError, scales, standardize, validate, windows
 from horizoneval import choose
 from horizoneval.metrics import cost as cost_of, scores, step_errors
 from horizoneval.checks import preflight
@@ -176,6 +176,8 @@ def evaluate(forecasts: pd.DataFrame, train: pd.DataFrame | None = None, *, mode
     Missing truth (y NaN) is allowed: those steps are not scored, and means over windows weight each window by its
     number of observed steps (column n), so every observed point counts once.
     decide    add the decision (probability of best, winner's curse, segments; horizoneval.choose)
+    A model with quantiles but no point column (neuralforecast with MQLoss) is scored with its median as the point
+    forecast and listed under config["point_from_median"].
     A model whose forecasts are missing or non-finite anywhere is dropped and listed under config["failures"].
     ladder    split each model's skill over repeating the last value into what a simple rule gets, what a
               linear model fitted on the history adds, and what is left beyond linear, with the decision rule of
@@ -195,6 +197,9 @@ def evaluate(forecasts: pd.DataFrame, train: pd.DataFrame | None = None, *, mode
     Returns:
         An Evaluation with scores, by_horizon, summary, leaderboard, tests and ranks; `.write(out)` saves them.
     """
+    forecasts, from_median = standardize(forecasts)
+    if train is not None:
+        train = standardize(train)[0]
     meta = _series_table(forecasts, series, period, dataset)
     models = validate(forecasts, models, meta.set_index("unique_id")["dataset"])
     checks = preflight(forecasts, train, models, meta.set_index("unique_id")["dataset"])
@@ -257,6 +262,8 @@ def evaluate(forecasts: pd.DataFrame, train: pd.DataFrame | None = None, *, mode
                                   metric, cost, smape_zero)
     cfg["settings_sha256_16"] = hashlib.sha256(json.dumps(cfg["settings"], sort_keys=True, default=str)
                                                .encode()).hexdigest()[:16]
+    if from_median:
+        cfg["point_from_median"] = from_median
     cfg.update(config or {})
     if failures:
         cfg["failures"] = {**cfg.get("failures", {}), **failures}

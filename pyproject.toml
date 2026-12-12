@@ -20,7 +20,15 @@ Issues = "https://github.com/kausalflow/horizoneval/issues"
 
 [project.optional-dependencies]
 # foundation models and statistical references through TimeCopilot (same pin as extrapolation-as-forecasts)
-tsfm = ["timecopilot==0.0.35"]
+# foundationforecast is unpinned by timecopilot 0.0.35; releases after 0.1.8 break its cross_validation
+tsfm = ["timecopilot==0.0.35", "foundationforecast<0.1.9"]
+# other forecasting packages, for tests and examples of horizoneval.adapters (each converter itself needs none)
+nixtla = ["statsforecast>=2.0", "mlforecast>=1.0", "neuralforecast>=3.0", "utilsforecast>=0.2.17", "scikit-learn"]
+sktime = ["sktime>=0.38"]
+darts = ["darts>=0.35"]
+gluonts = ["gluonts[torch]>=0.16"]
+prophet = ["prophet>=1.1"]
+integrations = ["horizoneval[nixtla,sktime,darts,gluonts,prophet]"]
 # GIFT-Eval data on disk
 gift = ["datasets", "huggingface_hub[cli]"]
 # M4 replication: unpack the participants' submitted forecast files (.rar) with the system libarchive

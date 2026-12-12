@@ -35,7 +35,7 @@ the past, predict the next 16 points, and are scored against what actually happe
 
 <div class="hz-step" markdown>
 ### Bring forecasts
-Made anywhere: statsforecast, TimeCopilot, neuralforecast, mlforecast, your own model, or a spreadsheet.
+Made anywhere: statsforecast, mlforecast, neuralforecast, TimeCopilot, sktime, darts, GluonTS, Prophet, your own model, or a spreadsheet.
 [Score yours →](guides/score-forecasts.md){ .hz-more }
 </div>
 
