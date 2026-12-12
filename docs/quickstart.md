@@ -85,4 +85,4 @@ or from the command line:
 uv run horizoneval score cv.parquet --train train.parquet --period 24 --reference SeasonalNaive --out results/my-run
 ```
 
-See [Score forecasts from Nixtla or TimeCopilot](guides/score-forecasts.md) for the details.
+See [Score forecasts from any package](guides/score-forecasts.md) for the details.

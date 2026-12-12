@@ -26,7 +26,7 @@ Benchmark forecasters on rolling windows. See [Run a benchmark](../guides/benchm
 ## `horizoneval score FORECASTS`
 
 Score a [forecast frame](frame.md) made by any tool. See
-[Score forecasts from Nixtla or TimeCopilot](../guides/score-forecasts.md).
+[Score forecasts from any package](../guides/score-forecasts.md).
 
 | Option | Default | Meaning |
 |---|---|---|

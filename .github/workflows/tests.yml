@@ -11,3 +11,13 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - run: uv sync --python 3.12
       - run: uv run pytest -q
+
+  # the converters in horizoneval.adapters on the real output of statsforecast, mlforecast, neuralforecast, sktime,
+  # darts, GluonTS and Prophet
+  integrations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --python 3.12 --extra integrations
+      - run: uv run pytest -q tests/test_adapters.py

@@ -21,7 +21,7 @@ nav = [
     { "Glossary" = "explain/glossary.md" },
   ] },
   { "Guides" = [
-    { "Score forecasts from Nixtla or TimeCopilot" = "guides/score-forecasts.md" },
+    { "Score forecasts from any package" = "guides/score-forecasts.md" },
     { "Run a benchmark" = "guides/benchmark.md" },
     { "Use from an AI assistant" = "guides/ai-assistants.md" },
     { "Add a forecaster" = "guides/add-forecaster.md" },
