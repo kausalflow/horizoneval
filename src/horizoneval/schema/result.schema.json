@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://kausalflow.com/horizoneval/schema/result-1.0.json",
+  "$id": "https://kausalflow.com/horizoneval/schema/result-1.1.json",
   "title": "horizoneval result",
   "description": "One evaluation of forecasts: which model to choose, how sure that is, every score, and how it was computed.",
   "type": "object",
   "required": ["horizoneval_result", "verdict", "choice", "confidence", "leaderboard", "summary", "checks", "failures", "run"],
   "properties": {
-    "horizoneval_result": {"const": "1.0", "description": "version of this contract"},
+    "horizoneval_result": {"const": "1.1", "description": "version of this contract"},
     "verdict": {"type": "array", "items": {"type": "string"}, "description": "the decision in plain language, one line per dataset, plus segment and cost notes"},
     "choice": {
       "type": "object",
@@ -20,12 +20,31 @@
           "expected_loss_rel": {"type": ["number", "null"], "description": "how much worse than the best it is on average over the bootstrap"},
           "claim": {"type": ["object", "null"], "description": "winner against runner-up, verified by simulating equally good forecasters"},
           "winners_curse": {"type": ["object", "null"], "description": "honest score of choosing this way on data the choice was not made on"},
+          "selection": {
+            "type": ["object", "null"],
+            "description": "systematic selection: the model confidence set (models the data cannot rule out), the pick inside it and the rule used, every pair of models tested with Holm's correction, Friedman/Nemenyi ranks over series, the honest score of choosing this way, and per-horizon winners",
+            "required": ["pick", "rule", "set", "dropped", "alpha", "pairs"],
+            "properties": {
+              "pick": {"type": "string"},
+              "rule": {"enum": ["simplest", "your preference", "lowest loss"]},
+              "best_estimate": {"type": "string", "description": "the model with the lowest backtest loss"},
+              "set": {"type": "array", "items": {"type": "string"}, "description": "contains the best model with probability 1 - alpha"},
+              "dropped": {"type": "array", "items": {"type": "string"}},
+              "alpha": {"type": "number"},
+              "mcs_p_value": {"type": "object", "additionalProperties": {"type": ["number", "null"]}},
+              "pairs": {"type": "array", "items": {"type": "object", "required": ["a", "b", "mean_diff", "p", "p_holm", "better"]}},
+              "ranks": {"type": "object"},
+              "honest": {"type": ["object", "null"]},
+              "horizons": {"type": ["object", "null"]}
+            }
+          },
           "verdict": {"type": "string"}
         }
       }
     },
     "confidence": {"type": "array", "items": {"type": "object", "required": ["model", "dataset", "p_best"]}},
     "segments": {"type": ["object", "null"]},
+    "combination": {"type": ["object", "null"], "description": "the combination forecast (mean of the set's members, chosen without the data it forecasts): its column name and the members used in each round"},
     "cost_disagreement": {"type": "array", "items": {"type": "object"}},
     "leaderboard": {"type": "array", "items": {"type": "object", "required": ["model"]}},
     "summary": {"type": "array", "items": {"type": "object", "required": ["model", "dataset"]}},

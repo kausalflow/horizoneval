@@ -24,6 +24,8 @@ Install once: `pip install horizoneval` (or `uv add horizoneval`). Then, in orde
      monthly). Ask the user if unsure; it changes MASE.
    - `--cost linlin:0.9` when shortfalls cost the user more than overshoots (here 9 times); `pinball:0.95` for a
      95% service level. The cost then decides the choice.
+   - `--prefer simplest`, or `--prefer ETS,AutoARIMA` (the user's order, e.g. cheapest first), to choose among the
+     models the data cannot rule out; default the lowest loss.
    - `--series series.csv --segment region` to test whether a model per group beats one model.
    - `--reference <model>` for skill scores and paired tests against a baseline.
    - `--ladder` when the user asks whether a fancy model is worth it: it says how much of its gain a simple rule
@@ -43,7 +45,12 @@ The JSON document (`result.json`, contract version in `horizoneval_result`) has:
 - `verdict`: the answer in plain language, one line per dataset. Lead with it, close to verbatim.
 - `choice[dataset]`: `model`, `p_best` (probability it is the best model for these series), `expected_loss_rel`
   (how much worse than the best it is on average), `claim` (winner vs runner-up: `verified` is true only when the
-  difference survives a test checked on this data), `winners_curse` (the honest score of choosing this way).
+  difference survives a test checked on this data), `winners_curse` (the honest score of choosing this way),
+  `selection` (`set`: the models the data cannot rule out, which hold the best one with 90% confidence; `dropped`:
+  clearly worse; `pick` and `rule`; `pairs`: every pair with Holm-corrected `p_holm` and `better`; `ranks`;
+  `horizons`: per-horizon winners and whether choosing per horizon is recommended).
+- `combination`: the `combination` model is the average of the models that cannot be ruled out, chosen without the
+  data it forecasts; it competes like any other model.
 - `segments`: whether to use a different model per group (`recommend`).
 - `cost_disagreement`: when the user's cost picks a different model than MASE or CRPS.
 - `checks`: pre-flight findings. `failures`: models that could not be scored, and why.
@@ -68,6 +75,8 @@ the data (what a simple rule and a linear model get), `total` and `beyond_linear
 - Translate: MASE below 1 beats the naive forecast "repeat the last value"; CRPS scores the whole forecast range;
   coverage80 should be near 0.80.
 - If `claim.verified` is false, do not say one model is better: say the data cannot separate them yet.
+- Name the models the data cannot rule out and those that can be dropped; a model in the set is not shown to be as
+  good as the best, only not shown to be worse. Call a pair different only when its `better` is set.
 - If `p_best` is below about 0.7, say the choice is uncertain and that more series or windows would help.
 - Mention a winner's curse larger than a few percent: the backtest flatters the chosen model.
 - Never round away a check marked `error`.

@@ -59,6 +59,10 @@ def main(argv=None):
     sc.add_argument("--segment", default=None, help="column of --series whose groups may deserve different models")
     sc.add_argument("--ladder", action="store_true", help="say where each model's skill comes from: a simple rule, "
                     "a linear model fitted on the history, or beyond linear (needs --train)")
+    sc.add_argument("--prefer", default=None, help="how to choose among the models the data cannot rule out: "
+                    "'simplest', or your order of model names separated by commas (default: the lowest loss)")
+    sc.add_argument("--no-combine", action="store_true", help="do not add the combination forecast (the average of "
+                    "the models the data cannot rule out)")
     r = sub.add_parser("run", help="benchmark forecasters")
     r.add_argument("--models", nargs="+", required=True)
     r.add_argument("--data", nargs="+", default=["synthetic"], help="suites or synthetic:<name> / gift:<dataset>/<freq>")
@@ -160,7 +164,9 @@ def main(argv=None):
         out = a.out or f"results/{time.strftime('%Y%m%d-%H%M%S')}"
         res = tools.call("score", {k: v for k, v in dict(
             forecasts=a.forecasts, train=a.train, series=a.series, period=a.period, dataset=a.dataset,
-            reference=a.reference, cost=a.cost, segment=a.segment, smape_zero=a.smape_zero, ladder=a.ladder or None, out=out).items()
+            reference=a.reference, cost=a.cost, segment=a.segment, smape_zero=a.smape_zero, ladder=a.ladder or None,
+            prefer=(a.prefer if a.prefer in (None, "simplest") else a.prefer.split(",")),
+            combine=False if a.no_combine else None, out=out).items()
             if v is not None})
         if a.json:
             print(tools.dumps(res))

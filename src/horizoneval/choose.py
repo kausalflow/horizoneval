@@ -183,22 +183,45 @@ def _groups(scores):
         yield ALL, scores
 
 
+def _horizon_tensors(bb: pd.DataFrame | None, metric: str, windows, units, models):
+    """(tensors, weights, labels) of `metric` per horizon bucket, aligned with the main loss tensor; None if absent."""
+    if bb is None or metric not in bb or bb[metric].isna().all():
+        return None
+    Ts, ws, labels = [], [], []
+    for lab, g in bb.groupby("bucket", sort=False):
+        T, w, u, ms = loss_tensor(g, metric)
+        iu, im = u.get_indexer(units), pd.Index(ms).get_indexer(models)
+        if len(w) != len(windows) or (iu < 0).any() or (im < 0).any():
+            return None
+        Ts.append(T[:, iu][:, :, im])
+        ws.append(float(g["weight"].iloc[0]))
+        labels.append(str(lab))
+    return (Ts, ws, labels) if len(Ts) > 1 else None
+
+
 def decide(scores: pd.DataFrame, metric: str, segment_of: pd.Series | None = None, n_boot=1000, seed=0,
-           alpha=0.05) -> dict:
-    """The decision report: per dataset (and pooled), confidence, winner's curse, and a verdict; plus segment and
-    cost checks. `segment_of` maps series (unique_id) to a segment label; by default the datasets are the segments."""
-    conf, curse, verdicts, claims = [], {}, {}, {}
+           alpha=0.05, by_bucket: pd.DataFrame | None = None, prefer=None) -> dict:
+    """The decision report: per dataset (and pooled), the systematic selection (horizoneval.selection), confidence,
+    winner's curse, and a verdict; plus segment and cost checks. `segment_of` maps series (unique_id) to a segment
+    label; by default the datasets are the segments. `by_bucket` holds scores per horizon bucket; `prefer` is the
+    user's order of preference among models."""
+    from horizoneval import selection
+
+    conf, curse, verdicts, claims, sel = [], {}, {}, {}, {}
     for ds, g in _groups(scores):
-        L, _, units, models = loss_tensor(g, metric)
+        L, windows, units, models = loss_tensor(g, metric)
         if not len(units) or len(models) < 1:
             continue
         c = confidence(L, models, n_boot, seed).assign(dataset=ds)
         conf.append(c)
         curse[ds] = wc = winners_curse(L, models, seed) if len(models) > 1 else None
         claims[ds] = cl = claim(L, models, c, alpha, seed) if len(models) > 1 else None
-        verdicts[ds] = verdict(c, wc, metric, cl)
+        bb = by_bucket[by_bucket["dataset"] == ds] if by_bucket is not None and ds != ALL else None
+        sel[ds] = s = (selection.select(L, models, prefer, _horizon_tensors(bb, metric, windows, units, models),
+                                        n_boot, seed) if len(models) > 1 else None)
+        verdicts[ds] = verdict(c, wc, metric, cl, s)
     out = {"metric": metric, "confidence": pd.concat(conf, ignore_index=True) if conf else pd.DataFrame(),
-           "winners_curse": curse, "claims": claims, "verdict": verdicts, "segments": None,
+           "winners_curse": curse, "claims": claims, "selection": sel, "verdict": verdicts, "segments": None,
            "disagreement": disagreement(scores, metric) if metric not in ("mase", "crps_scaled") else []}
     L, _, units, models = loss_tensor(scores, metric)
     if segment_of is not None:
@@ -224,11 +247,20 @@ def claim(L: np.ndarray, models: list[str], conf: pd.DataFrame, alpha=0.05, seed
     return {"better": top, "than": second, **verify_claim(D[:, keep], alpha=alpha, seed=seed)}
 
 
-def verdict(conf: pd.DataFrame, curse: dict | None, metric: str, cl: dict | None = None) -> str:
+def verdict(conf: pd.DataFrame, curse: dict | None, metric: str, cl: dict | None = None,
+            sel: dict | None = None) -> str:
     top = conf.sort_values(["p_best", "mean"], ascending=[False, True]).iloc[0]
     if len(conf) == 1:
         return f"Only {top['model']} was scored."
-    s = f"Choose {top['model']}. By {metric} it is the best model with probability {top['p_best']:.2f}"
+    tail = ""
+    if sel:
+        from horizoneval.selection import sentence
+
+        lead, tail = sentence(sel, metric)
+        s = f"Choose {sel['pick']}. {lead}"
+        s += f" By {metric}, {top['model']} is the best model with probability {top['p_best']:.2f}"
+    else:
+        s = f"Choose {top['model']}. By {metric} it is the best model with probability {top['p_best']:.2f}"
     s += (", in every resample of your series." if top["p_best"] >= 0.995 else
           f"; counting the cases where another model is better, picking it costs on average "
           f"{_pct(top['expected_loss_rel'])} more than picking the best would.")
@@ -255,7 +287,7 @@ def verdict(conf: pd.DataFrame, curse: dict | None, metric: str, cl: dict | None
                   f"{curse['mode']}, not {curse['backtest_score']:.3g} ({_pct(o)} worse).")
         else:
             s += f" Choosing this way holds up on {curse['mode']} (within {_pct(max(o, 0))})."
-    return s
+    return s + tail
 
 
 def narrate(d: dict) -> list[str]:

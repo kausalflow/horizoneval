@@ -16,6 +16,8 @@ from horizoneval import evaluate, Evaluation, FrameError, forecaster, available,
 
 ::: horizoneval.choose
 
+::: horizoneval.selection
+
 ::: horizoneval.verify
 
 ## Where the skill comes from

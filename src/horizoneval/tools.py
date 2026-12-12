@@ -23,13 +23,13 @@ class Tool:
 
 
 def _score(forecasts, train=None, series=None, period=None, dataset="data", reference=None, cost=None, segment=None,
-           smape_zero="zero", ladder=False, out=None):
+           smape_zero="zero", ladder=False, prefer=None, combine=True, out=None):
     from horizoneval.evaluate import evaluate
     from horizoneval.frame import read
 
     ev = evaluate(read(forecasts), read(train) if train else None, series=read(series) if series else None,
                   period=period, dataset=dataset, reference=reference, cost=cost, segment=segment,
-                  smape_zero=smape_zero, ladder=ladder, config={"source": {"forecasts": forecasts, "train": train}})
+                  smape_zero=smape_zero, ladder=ladder, prefer=prefer, combine=combine, config={"source": {"forecasts": forecasts, "train": train}})
     if out:
         ev.write(out)
     return to_result(ev)
@@ -77,8 +77,9 @@ TOOLS = {t.name: t for t in [
     Tool("score",
          "Score forecasts made by any tool and say which model to choose. Input: a forecast table in Nixtla's "
          "cross_validation layout (unique_id, ds, cutoff, y, one column per model; quantiles as <model>-q-<p> or "
-         "<model>-lo-<l>/-hi-<l>). Returns the decision (verdict, probability each model is best, verified claim, "
-         "winner's curse), every score, pre-flight checks, and the settings fingerprint.",
+         "<model>-lo-<l>/-hi-<l>). Returns the decision (verdict, the models the data cannot rule out and the pick "
+         "among them, every pair of models tested, per-horizon winners, probability each model is best, verified "
+         "claim, winner's curse), every score, pre-flight checks, and the settings fingerprint.",
          {"type": "object", "required": ["forecasts"], "additionalProperties": False, "properties": {
              "forecasts": _PATH,
              "train": {**_PATH, "description": "history (unique_id, ds, y); needed for MASE and scaled CRPS"},
@@ -94,6 +95,12 @@ TOOLS = {t.name: t for t in [
                                                        "simple rule already gets, how much a linear model fitted on "
                                                        "the history adds, and whether anything beyond linear is "
                                                        "shown (needs train)"},
+             "prefer": {"anyOf": [{"const": "simplest"}, {"type": "array", "items": {"type": "string"}}],
+                        "description": "how to choose among the models the data cannot rule out: default the lowest "
+                                       "loss; 'simplest' for the simplest baseline; or the user's own order of model "
+                                       "names (e.g. cheapest first)"},
+             "combine": {"type": "boolean", "description": "add the 'combination' forecast, the average of the models "
+                                                         "the data cannot rule out (default true)"},
              "out": {"type": "string", "description": "folder to write the run (report.html, CSVs, result.json)"}}},
          _score),
     Tool("check",

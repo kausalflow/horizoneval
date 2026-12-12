@@ -20,9 +20,13 @@ import pandas as pd
 from horizoneval.frame import FrameError, scales, validate, windows
 from horizoneval import choose
 from horizoneval.metrics import cost as cost_of, scores, step_errors
+from horizoneval.prediction import Prediction
+from horizoneval.selection import COMBINATION, bucket_label, buckets, combination_frame
 from horizoneval.checks import preflight
 from horizoneval.settings import settings as settings_of
 from horizoneval.stats import comparisons, friedman_nemenyi
+
+BUCKET_SCORES = ("mase", "smape", "mae", "crps_scaled", "cost")
 
 SUMMARY_METRICS = ["mase", "smape", "crps_scaled", "coverage80", "coverage90", "width80_scaled", "cost"]
 
@@ -161,11 +165,51 @@ def leaderboard(summary: pd.DataFrame) -> pd.DataFrame:
     return lb.sort_values("mean_rank").reset_index()
 
 
+def _score_models(forecasts, train, meta, models, cost, smape_zero):
+    """Score each model column per dataset: per-window scores, scaled error by step, and scores per horizon bucket
+    (short, medium, long; horizoneval.selection.buckets). Models that cannot be scored go to `failures`."""
+    failures = {}
+    rows, hrows, brows = [], [], []
+    for ds_name, ids in meta.groupby("dataset")["unique_id"]:
+        part = forecasts[forecasts["unique_id"].isin(set(ids))]
+        w = windows(part)
+        per = meta.set_index("unique_id").loc[w.unique_id, "period"].to_numpy()
+        scale = scales(train, w.unique_id, w.cutoff, per) if train is not None else np.full(len(w.unique_id), np.nan)
+        # k-th window of each series (series may have different cutoffs, as in M4 where histories differ in length)
+        window = pd.Series(w.cutoff).groupby(w.unique_id).rank(method="dense").astype(int).to_numpy() - 1
+        for m in models:
+            try:
+                pred = w.prediction(m)
+            except ValueError as e:
+                failures[m] = f"{type(e).__name__}: {e}"
+                continue
+            if not np.isfinite(pred.point).all() or (pred.quantiles is not None and not np.isfinite(pred.quantiles).all()):
+                failures[m] = f"non-finite forecasts on {ds_name}"
+                continue
+            s = scores(pred, w.truth, scale, smape_zero)
+            if cost is not None:
+                s["cost"] = cost_of(cost, pred, w.truth, scale)
+            rows.append(pd.DataFrame({"model": m, "dataset": ds_name, "window": window, "cutoff": w.cutoff,
+                                      "series": w.unique_id, **s}))
+            err = step_errors(pred, w.truth, scale)
+            for b in buckets(w.h):
+                sub = Prediction(pred.point[:, b], None if pred.quantiles is None else pred.quantiles[:, b], pred.levels)
+                sb = scores(sub, w.truth[:, b], scale, smape_zero)
+                if cost is not None:
+                    sb["cost"] = cost_of(cost, sub, w.truth[:, b], scale)
+                brows.append(pd.DataFrame({"model": m, "dataset": ds_name, "window": window, "series": w.unique_id,
+                                           "bucket": bucket_label(b), "weight": len(b),
+                                           **{k: v for k, v in sb.items() if k in BUCKET_SCORES}}))
+            hrows.append(pd.DataFrame({"model": m, "dataset": ds_name, "step": np.arange(1, w.h + 1),
+                                       "mase": np.nanmean(err, axis=0) if np.isfinite(err).any() else np.nan}))
+    return rows, hrows, brows, failures
+
+
 def evaluate(forecasts: pd.DataFrame, train: pd.DataFrame | None = None, *, models: list[str] | None = None,
              series: pd.DataFrame | None = None, period: int | None = None, dataset: str = "data",
              reference: str | None = "naive", config: dict | None = None, cost=None, segment: str | None = None,
              decide: bool = True, n_boot: int = 1000, seed: int = 0, smape_zero: str = "zero",
-             ladder: bool = False) -> Evaluation:
+             ladder: bool = False, combine: bool = True, prefer: str | list[str] | None = None) -> Evaluation:
     """Score every model column of a forecast frame.
 
     cost      your own cost of a forecast ('linlin:0.9', 'pinball:0.95' or f(truth, point) -> per-series cost); it
@@ -175,7 +219,12 @@ def evaluate(forecasts: pd.DataFrame, train: pd.DataFrame | None = None, *, mode
               leaves it out (gluonts, GIFT-Eval)
     Missing truth (y NaN) is allowed: those steps are not scored, and means over windows weight each window by its
     number of observed steps (column n), so every observed point counts once.
-    decide    add the decision (probability of best, winner's curse, segments; horizoneval.choose)
+    decide    add the decision (probability of best, winner's curse, segments; horizoneval.choose) and the systematic
+              selection (model confidence set, all-pairs tests, the pick, per-horizon winners; horizoneval.selection)
+    combine   with decide, add the `combination` forecast: the mean of the models the data cannot rule out, chosen
+              without the window (or series) it forecasts, scored like every other model
+    prefer    how to choose among the models the data cannot rule out: by default the lowest loss; "simplest" for the
+              simplest baseline among them; or your own order (e.g. cheapest first), the first of it among them
     A model whose forecasts are missing or non-finite anywhere is dropped and listed under config["failures"].
     ladder    split each model's skill over repeating the last value into what a simple rule gets, what a
               linear model fitted on the history adds, and what is left beyond linear, with the decision rule of
@@ -202,40 +251,29 @@ def evaluate(forecasts: pd.DataFrame, train: pd.DataFrame | None = None, *, mode
         lacking = set(forecasts["unique_id"].unique()) - set(train["unique_id"].unique())
         if lacking:
             raise FrameError(f"the train frame has no history for {len(lacking)} series, e.g. {sorted(lacking)[:3]}")
-    failures = {}
-    rows, hrows = [], []
-    for ds_name, ids in meta.groupby("dataset")["unique_id"]:
-        part = forecasts[forecasts["unique_id"].isin(set(ids))]
-        w = windows(part)
-        per = meta.set_index("unique_id").loc[w.unique_id, "period"].to_numpy()
-        scale = scales(train, w.unique_id, w.cutoff, per) if train is not None else np.full(len(w.unique_id), np.nan)
-        # k-th window of each series (series may have different cutoffs, as in M4 where histories differ in length)
-        window = pd.Series(w.cutoff).groupby(w.unique_id).rank(method="dense").astype(int).to_numpy() - 1
-        for m in models:
-            try:
-                pred = w.prediction(m)
-            except ValueError as e:
-                failures[m] = f"{type(e).__name__}: {e}"
-                continue
-            if not np.isfinite(pred.point).all() or (pred.quantiles is not None and not np.isfinite(pred.quantiles).all()):
-                failures[m] = f"non-finite forecasts on {ds_name}"
-                continue
-            s = scores(pred, w.truth, scale, smape_zero)
-            if cost is not None:
-                s["cost"] = cost_of(cost, pred, w.truth, scale)
-            rows.append(pd.DataFrame({"model": m, "dataset": ds_name, "window": window, "cutoff": w.cutoff,
-                                      "series": w.unique_id, **s}))
-            err = step_errors(pred, w.truth, scale)
-            hrows.append(pd.DataFrame({"model": m, "dataset": ds_name, "step": np.arange(1, w.h + 1),
-                                       "mase": np.nanmean(err, axis=0) if np.isfinite(err).any() else np.nan}))
+    rows, hrows, brows, failures = _score_models(forecasts, train, meta, models, cost, smape_zero)
     if not rows:
         raise FrameError(f"no model could be scored: {failures}")
     sc = pd.concat(rows, ignore_index=True)
     sc = sc[~sc["model"].isin(failures)]
-    by_h = pd.concat(hrows, ignore_index=True)
-    by_h = by_h[~by_h["model"].isin(failures)].reset_index(drop=True)
     rank_by = "mase" if sc["mase"].notna().any() else "smape"  # MASE needs the history; sMAPE does not
     metric = "cost" if cost is not None else rank_by
+    ok_models = [m for m in models if m not in failures]
+    combination = None
+    if decide and combine and len(ok_models) >= 2:
+        name = COMBINATION if COMBINATION not in forecasts.columns else f"{COMBINATION}_of_set"
+        framed = combination_frame(forecasts, sc, metric, ok_models, meta.set_index("unique_id")["dataset"], name,
+                                   seed=seed)
+        r2, h2, b2, f2 = _score_models(framed, train, meta, [name], cost, smape_zero)
+        if not f2:
+            rows, hrows, brows = rows + r2, hrows + h2, brows + b2
+            sc = pd.concat([sc, *r2], ignore_index=True)
+            combination = {"name": name, "members": framed.attrs.get("combination_members", [])}
+    by_h = pd.concat(hrows, ignore_index=True)
+    by_h = by_h[~by_h["model"].isin(failures)].reset_index(drop=True)
+    by_bucket = pd.concat(brows, ignore_index=True) if brows else None
+    if by_bucket is not None:
+        by_bucket = by_bucket[~by_bucket["model"].isin(failures)].reset_index(drop=True)
     if segment is not None and segment not in meta:
         raise FrameError(f"segment {segment!r} is not a column of the series table")
     summary = summarize(sc, reference, rank_by)
@@ -250,7 +288,7 @@ def evaluate(forecasts: pd.DataFrame, train: pd.DataFrame | None = None, *, mode
            "forecasts_sha256_16": fingerprint(forecasts),
            "train_sha256_16": fingerprint(train) if train is not None else None,
            "protocol_sha256_16": protocol(forecasts, meta, metric), "decide_by": metric, "smape_zero": smape_zero,
-           "missing_targets": int(forecasts["y"].isna().sum()),
+           "missing_targets": int(forecasts["y"].isna().sum()), "combination": combination, "prefer": prefer,
            "cost": cost if isinstance(cost, str) or cost is None else getattr(cost, "__name__", "custom"),
            "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "python": platform.python_version()}
     cfg["settings"] = settings_of(forecasts, train, meta, [m for m in models if m not in failures], reference,
@@ -264,7 +302,7 @@ def evaluate(forecasts: pd.DataFrame, train: pd.DataFrame | None = None, *, mode
     decision = None
     if decide:
         seg = meta.set_index("unique_id")[segment] if segment is not None else None
-        decision = choose.decide(sc, metric, seg, n_boot=n_boot, seed=seed)
+        decision = choose.decide(sc, metric, seg, n_boot=n_boot, seed=seed, by_bucket=by_bucket, prefer=prefer)
     lad = None
     if ladder:
         from horizoneval.ladder import ladder as ladder_of

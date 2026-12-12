@@ -104,6 +104,30 @@ def write_report(run_dir) -> Path:
                    "in which the model is best. expected_loss_rel: how much worse than the best it is on average, "
                    "counting the resamples where it is not best.</p>")
         out.append(_table(conf[["dataset", "model", "mean", "p_best", "expected_loss_rel", "series"]]))
+        sel = {ds: v for ds, v in (dec.get("selection") or {}).items() if v}
+        if sel:
+            out.append("<h2>Which models to keep</h2><p class=muted>The model confidence set holds the models the data "
+                       "cannot rule out: the best model is among them with 90% confidence (Hansen, Lunde &amp; Nason "
+                       "2011). in_set: kept. mcs_p: below 0.10 means dropped. mean_rank: mean rank over series, 1 = "
+                       "best; ranks closer than the critical difference are not significantly different (Friedman "
+                       "and Nemenyi). The pairs table tests each pair on its own, corrected for the number of pairs "
+                       "(Holm): better is empty when the pair cannot be separated.</p>")
+            rows, prs = [], []
+            for ds, v in sel.items():
+                st, rk = v["set"], v["ranks"]
+                for m in st["mean"]:
+                    rows.append({"dataset": ds, "model": m, "mean": st["mean"][m], "in_set": m in st["set"],
+                                 "mcs_p": st["p_value"][m], "mean_rank": rk["mean_ranks"].get(m),
+                                 "pick": "yes" if m == v["pick"] else ""})
+                prs += [{"dataset": ds, **r} for r in v["pairs"]]
+                cd = rk.get("critical_difference")
+                fr = f"Friedman p = {rk['friedman_p']:.3g}, " if "friedman_p" in rk else ""
+                if cd is not None:
+                    out.append(f"<p class=muted>{html.escape(str(ds))}: {rk['series']} series, {fr}critical "
+                               f"difference {cd:.2f}; pick by rule '{html.escape(v['rule'])}'.</p>")
+            out.append(_table(pd.DataFrame(rows).sort_values(["dataset", "mean"]),
+                              {"in_set": lambda x: "good" if x else "bad"}))
+            out.append(_table(pd.DataFrame(prs)))
     if (run_dir / "ladder.json").exists():
         lad = json.loads((run_dir / "ladder.json").read_text())
         out.append("<h2>Where the skill comes from</h2>" + "".join(f"<p>{html.escape(t)}</p>" for t in lad["text"]))

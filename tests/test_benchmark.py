@@ -20,7 +20,7 @@ def test_run_writes_scores_tests_and_report(tmp_path):
     lb, summary, scores = run(["seasonal_naive", "drift", "damped_drift"],
                               ["synthetic:random_walk", "synthetic:seasonal_trend", "synthetic:ar_differences"],
                               h=6, windows=3, context=60, n_series=8, out=tmp_path)
-    assert set(lb["model"]) == {"naive", "seasonal_naive", "drift", "damped_drift"}
+    assert set(lb["model"]) == {"naive", "seasonal_naive", "drift", "damped_drift", "combination"}
     for f in ["scores.csv", "summary.csv", "by_horizon.csv", "tests.csv", "ranks.json", "config.json", "report.html"]:
         assert (tmp_path / f).exists(), f
     # the seasonal series are where seasonal naive must beat naive

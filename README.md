@@ -66,7 +66,10 @@ TimeCopilot's `-q-` columns to that form.
 ## Choose a forecast
 
 Every evaluation ends with a decision, not only a ranking (`ev.decision`, `decision.json`, the top of the report):
-the probability that each model is the best one for your series and the expected loss of picking it; the winner's
+the models the data cannot rule out (model confidence set) and the pick among them by a stated rule (lowest loss,
+`prefer="simplest"` or your own order); every pair of models tested with Holm's correction, and mean ranks over
+series with the Nemenyi critical difference; whether choosing per horizon beats one model; a `combination` forecast
+(the average of the models that cannot be ruled out, chosen without the data it forecasts); the probability that each model is the best one for your series and the expected loss of picking it; the winner's
 curse, i.e. how the chosen model scores on windows or series it was not chosen on; whether a model per segment beats one
 model for everything on unseen data (`segment="region"`); and, with `cost="linlin:0.9"` or any cost you write, whether
 your cost picks a different model than MASE or CRPS. These statistics are checked by simulation in
@@ -163,7 +166,7 @@ Add a suite in `src/horizoneval/data/__init__.py`.
 | `leaderboard.csv` | means over datasets, sorted by mean rank |
 | `tests.csv` | bootstrap intervals and paired tests per model, dataset and metric |
 | `ranks.json` | Friedman test and Nemenyi critical difference |
-| `decision.json`, `confidence.csv` | which model to choose, probability of best, expected loss, winner's curse, segments |
+| `decision.json`, `confidence.csv` | which model to choose, the models the data cannot rule out, every pair tested, per-horizon winners, probability of best, expected loss, winner's curse, segments |
 | `ladder.json`, `ladder_rungs.csv`, `ladder_models.csv` | with `--ladder`: where each model's skill comes from |
 | `explanation.json` | what an AI assistant needs to explain the run: answer, how to read it, caveats, trust, quotable facts (`horizoneval explain`) |
 | `config.json` | settings, dataset fingerprints, failures |

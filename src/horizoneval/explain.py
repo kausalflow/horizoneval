@@ -28,6 +28,18 @@ HOW_TO_READ = {
         "claim.verified is true only when the winner's lead over the runner-up survives a test whose false-alarm "
         "rate was checked on this very data. winners_curse is the score of the chosen model on windows or series it "
         "was not chosen on: the honest number to expect next time.",
+        "selection.set is the model confidence set: the models the data cannot rule out, which contain the best one "
+        "with 90% confidence (1 - alpha). Models outside it (dropped) are worse. The pick is chosen inside the set "
+        "by a stated rule: 'lowest loss' (the default), 'simplest' (asked for: the simplest baseline the data cannot "
+        "rule out) or 'your preference' (the user's own order, e.g. cheapest first). A model in the set is not shown "
+        "to be as good as the best, only not shown to be worse.",
+        "selection.pairs tests every pair of models one at a time; p_holm corrects for the number of pairs tested, "
+        "and better names the winner only when p_holm is below 0.05. These pairwise tests are stricter than the set, "
+        "so the set can drop a model that no single pair shows to be worse. ranks gives each model's mean rank over "
+        "series (1 = best) and the critical difference: mean ranks closer than that are not significantly different.",
+        "selection.horizons says whether choosing different models for short and long horizons beats one model on "
+        "data the choices were not made on. 'combination' is the average of the set's members, chosen without the "
+        "data it forecasts; it competes like any other model.",
     ],
     "ladder": [
         "Every number is skill in nats over repeating the last value: log(MSE of repeating the last value / MSE). "
@@ -60,7 +72,8 @@ TRUST = [
     "The ladder reproduces its paper's calibration: on series with a known optimum the linear rung recovers the true "
     "value (0.298 against 0.288 nats) and the exact optimal model is never credited with skill beyond linear "
     "(0 of 12 seeds; results/replication-ladder, horizoneval replicate ladder).",
-    "The decision statistics (probability of best, winner's curse, verified claims) are checked by simulation on "
+    "The decision statistics (probability of best, winner's curse, verified claims, the model confidence set, "
+    "Holm-corrected pairwise tests, the per-horizon choice) are checked by simulation on "
     "cases with known answers (horizoneval.verify, tests/).",
 ]
 
@@ -106,6 +119,25 @@ def facts(doc: dict) -> list[dict]:
                          c.get("p_best"), "probability"))
         out.append(_fact(f"choice.{ds}.expected_loss_rel", f"{ds}: how much worse than the best {c['model']} is "
                          "on average", c.get("expected_loss_rel"), "fraction"))
+        sel = c.get("selection") or {}
+        for m, p in (sel.get("mcs_p_value") or {}).items():
+            out.append(_fact(f"selection.{ds}.{m}.mcs_p_value", f"{ds}: model confidence set p value of {m} (in the "
+                             f"set when at least {sel.get('alpha')})", p, "probability"))
+        for r in sel.get("pairs") or []:
+            out.append(_fact(f"selection.{ds}.{r['a']}~{r['b']}.p_holm", f"{ds}: p value of {r['a']} vs {r['b']}, "
+                             "corrected for the number of pairs (Holm)", r.get("p_holm"), "probability"))
+        for m, r in ((sel.get("ranks") or {}).get("mean_ranks") or {}).items():
+            out.append(_fact(f"selection.{ds}.{m}.mean_rank", f"{ds}: mean rank of {m} over series", r, "rank"))
+        h = sel.get("honest") or {}
+        for k in ("rule_score", "lowest_score"):
+            if h.get(k) is not None:
+                out.append(_fact(f"selection.{ds}.honest.{k}", f"{ds}: honest score of choosing by "
+                                 f"{'the rule' if k == 'rule_score' else 'the lowest backtest loss'}", h[k], "score"))
+        hz = sel.get("horizons") or {}
+        for k in ("gain_rel", "p_value"):
+            if hz.get(k) is not None:
+                out.append(_fact(f"selection.{ds}.horizons.{k}", f"{ds}: per-horizon choice, {k}", hz[k],
+                                 "fraction" if k == "gain_rel" else "probability"))
     for row in doc.get("summary") or []:
         for k in ("mase", "smape", "crps_scaled", "coverage80", "skill", "cost"):
             if row.get(k) is not None:
