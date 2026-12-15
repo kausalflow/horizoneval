@@ -279,3 +279,14 @@ mark.hz-bad { background: color-mix(in srgb, var(--hz-bad) 22%, transparent); co
   .hz-split, .hz-split.hz-flip { grid-template-columns: 1fr; }
   .hz-user { max-width: 92%; }
 }
+
+/* Workflow page: the four steps as a row of boxes */
+.hz-flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.4rem; margin: 1.2rem 0; }
+.hz-flow-step { flex: 1 1 0; min-width: 6rem; display: flex; flex-direction: column; gap: 0.3rem; padding: 0.7rem 0.8rem;
+  border: 1px solid var(--md-default-fg-color--lightest); border-radius: 0.4rem; background: var(--md-code-bg-color); }
+.hz-flow-step span { font-size: 0.85em; color: var(--md-default-fg-color--light); }
+.hz-flow-step em { font-style: normal; font-size: 0.75em; font-weight: 600; align-self: flex-start;
+  padding: 0.05rem 0.45rem; border-radius: 1rem; }
+.hz-flow-arrow { align-self: center; color: var(--md-default-fg-color--light); }
+.hz-built { background: #d9f2e3; color: #14532d; }
+.hz-partly { background: #fdf0cf; color: #713f12; }
