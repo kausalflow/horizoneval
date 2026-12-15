@@ -35,7 +35,10 @@
               "pairs": {"type": "array", "items": {"type": "object", "required": ["a", "b", "mean_diff", "p", "p_holm", "better"]}},
               "ranks": {"type": "object"},
               "honest": {"type": ["object", "null"]},
-              "horizons": {"type": ["object", "null"]}
+              "horizons": {"type": ["object", "null"]},
+              "tolerance": {"type": ["number", "null"], "description": "relative loss within which a model counts as practically as good as the best"},
+              "practically_as_good": {"type": ["object", "null"], "description": "per model: probability that its loss is within the tolerance of the best"},
+              "beats_reference": {"type": ["object", "null"], "description": "models shown to beat the reference (Romano-Wolf stepwise test, familywise error 5%) and spa_p, Hansen's p value that none does"}
             }
           },
           "verdict": {"type": "string"}

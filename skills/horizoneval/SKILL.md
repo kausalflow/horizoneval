@@ -25,7 +25,8 @@ Install once: `pip install horizoneval` (or `uv add horizoneval`). Then, in orde
    - `--cost linlin:0.9` when shortfalls cost the user more than overshoots (here 9 times); `pinball:0.95` for a
      95% service level. The cost then decides the choice.
    - `--prefer simplest`, or `--prefer ETS,AutoARIMA` (the user's order, e.g. cheapest first), to choose among the
-     models the data cannot rule out; default the lowest loss.
+     models the data cannot rule out; default the lowest loss. A preferred model is picked only if it is practically
+     as good (`--tolerance`, default 0.02 = within 2% of the best, with probability 0.95).
    - `--series series.csv --segment region` to test whether a model per group beats one model.
    - `--reference <model>` for skill scores and paired tests against a baseline.
    - `--ladder` when the user asks whether a fancy model is worth it: it says how much of its gain a simple rule
@@ -48,7 +49,9 @@ The JSON document (`result.json`, contract version in `horizoneval_result`) has:
   difference survives a test checked on this data), `winners_curse` (the honest score of choosing this way),
   `selection` (`set`: the models the data cannot rule out, which hold the best one with 90% confidence; `dropped`:
   clearly worse; `pick` and `rule`; `pairs`: every pair with Holm-corrected `p_holm` and `better`; `ranks`;
-  `horizons`: per-horizon winners and whether choosing per horizon is recommended).
+  `horizons`: per-horizon winners and whether choosing per horizon is recommended; `practically_as_good`: each
+  model's probability of being within the tolerance of the best; `beats_reference`: models shown to beat the
+  reference, `spa_p` that none does).
 - `combination`: the `combination` model is the average of the models that cannot be ruled out, chosen without the
   data it forecasts; it competes like any other model.
 - `segments`: whether to use a different model per group (`recommend`).

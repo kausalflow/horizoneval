@@ -32,7 +32,10 @@ HOW_TO_READ = {
         "with 90% confidence (1 - alpha). Models outside it (dropped) are worse. The pick is chosen inside the set "
         "by a stated rule: 'lowest loss' (the default), 'simplest' (asked for: the simplest baseline the data cannot "
         "rule out) or 'your preference' (the user's own order, e.g. cheapest first). A model in the set is not shown "
-        "to be as good as the best, only not shown to be worse.",
+        "to be as good as the best, only not shown to be worse. practically_as_good is each model's probability of "
+        "being within the tolerance (2% unless set) of the best; 'simplest' and 'your preference' pick only a model "
+        "with at least 0.95. beats_reference lists the models shown to beat the reference with at most a 5% chance "
+        "of any false claim; spa_p is the p value that none does.",
         "selection.pairs tests every pair of models one at a time; p_holm corrects for the number of pairs tested, "
         "and better names the winner only when p_holm is below 0.05. These pairwise tests are stricter than the set, "
         "so the set can drop a model that no single pair shows to be worse. ranks gives each model's mean rank over "
@@ -133,6 +136,13 @@ def facts(doc: dict) -> list[dict]:
             if h.get(k) is not None:
                 out.append(_fact(f"selection.{ds}.honest.{k}", f"{ds}: honest score of choosing by "
                                  f"{'the rule' if k == 'rule_score' else 'the lowest backtest loss'}", h[k], "score"))
+        for m, p in (sel.get("practically_as_good") or {}).items():
+            out.append(_fact(f"selection.{ds}.{m}.practically_as_good", f"{ds}: probability that {m} is within "
+                             f"{sel.get('tolerance')} (relative) of the best loss", p, "probability"))
+        bt = sel.get("beats_reference") or {}
+        if bt.get("spa_p") is not None:
+            out.append(_fact(f"selection.{ds}.beats_reference.spa_p", f"{ds}: p value that no model beats "
+                             f"{bt.get('reference')}", bt["spa_p"], "probability"))
         hz = sel.get("horizons") or {}
         for k in ("gain_rel", "p_value"):
             if hz.get(k) is not None:

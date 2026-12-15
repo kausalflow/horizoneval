@@ -54,7 +54,9 @@ def _selection(sel: dict | None) -> dict | None:
     st = sel["set"]
     return {"pick": sel["pick"], "rule": sel["rule"], "best_estimate": sel["best_estimate"], "set": st["set"],
             "dropped": st["dropped"], "alpha": st["alpha"], "mcs_p_value": st["p_value"], "mean": st["mean"],
-            "pairs": sel["pairs"], "ranks": sel["ranks"], "honest": sel["honest"], "horizons": sel["horizons"]}
+            "pairs": sel["pairs"], "ranks": sel["ranks"], "honest": sel["honest"], "horizons": sel["horizons"],
+            "tolerance": sel.get("tolerance"), "practically_as_good": sel.get("practically_as_good"),
+            "beats_reference": sel.get("beats_reference")}
 
 
 def to_result(ev) -> dict:

@@ -23,13 +23,13 @@ class Tool:
 
 
 def _score(forecasts, train=None, series=None, period=None, dataset="data", reference=None, cost=None, segment=None,
-           smape_zero="zero", ladder=False, prefer=None, combine=True, out=None):
+           smape_zero="zero", ladder=False, prefer=None, combine=True, tolerance=None, out=None):
     from horizoneval.evaluate import evaluate
     from horizoneval.frame import read
 
     ev = evaluate(read(forecasts), read(train) if train else None, series=read(series) if series else None,
                   period=period, dataset=dataset, reference=reference, cost=cost, segment=segment,
-                  smape_zero=smape_zero, ladder=ladder, prefer=prefer, combine=combine, config={"source": {"forecasts": forecasts, "train": train}})
+                  smape_zero=smape_zero, ladder=ladder, prefer=prefer, combine=combine, tolerance=tolerance, config={"source": {"forecasts": forecasts, "train": train}})
     if out:
         ev.write(out)
     return to_result(ev)
@@ -99,6 +99,8 @@ TOOLS = {t.name: t for t in [
                         "description": "how to choose among the models the data cannot rule out: default the lowest "
                                        "loss; 'simplest' for the simplest baseline; or the user's own order of model "
                                        "names (e.g. cheapest first)"},
+             "tolerance": {"type": "number", "exclusiveMinimum": 0, "description": "relative loss within which a "
+                           "model counts as practically as good as the best (default 0.02 = 2%)"},
              "combine": {"type": "boolean", "description": "add the 'combination' forecast, the average of the models "
                                                          "the data cannot rule out (default true)"},
              "out": {"type": "string", "description": "folder to write the run (report.html, CSVs, result.json)"}}},

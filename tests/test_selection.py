@@ -131,3 +131,24 @@ def test_the_result_carries_the_selection():
         validate(doc)
     except ImportError:
         pass
+
+
+# ---- which models beat the baseline; practical equivalence ----------------------------------------------------------
+
+def test_no_false_claims_of_beating_the_baseline_and_a_better_model_is_found():
+    assert verify.beats_reference(n_sims=200)["any_false_claim"] <= 0.08
+    r = verify.beats_reference(n_sims=100, gap=0.3, W=10)
+    assert r["any_false_claim"] <= 0.12 and r["found"] >= 0.95, r  # measured about 0.10: see docs/explain/choosing.md
+
+
+def test_simplest_means_shown_to_be_practically_as_good_not_merely_not_ruled_out():
+    assert verify.equivalence(n_sims=60, gap=0.05) <= 0.05  # 5% worse with a 2% tolerance: never picked as simplest
+    assert verify.equivalence(n_sims=60, gap=0.0, S=400, tolerance=0.05) >= 0.75  # equally good: picked
+
+
+def test_the_verdict_says_which_models_beat_the_reference():
+    fc, train = oracle_frames(noise=(0.3, 1.0, 3.0))
+    ev = evaluate(fc, train, period=PERIOD, reference="bad2", combine=False)
+    b = ev.decision["selection"]["data"]["beats_reference"]
+    assert {"good", "bad1"} <= set(b["better"]) and b["spa_p"] < 0.05
+    assert "beat bad2" in ev.decision["text"][0]

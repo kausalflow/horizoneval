@@ -61,6 +61,8 @@ def main(argv=None):
                     "a linear model fitted on the history, or beyond linear (needs --train)")
     sc.add_argument("--prefer", default=None, help="how to choose among the models the data cannot rule out: "
                     "'simplest', or your order of model names separated by commas (default: the lowest loss)")
+    sc.add_argument("--tolerance", type=float, default=None, help="relative loss within which a model counts as "
+                    "practically as good as the best (default 0.02 = 2%%)")
     sc.add_argument("--no-combine", action="store_true", help="do not add the combination forecast (the average of "
                     "the models the data cannot rule out)")
     r = sub.add_parser("run", help="benchmark forecasters")
@@ -166,7 +168,7 @@ def main(argv=None):
             forecasts=a.forecasts, train=a.train, series=a.series, period=a.period, dataset=a.dataset,
             reference=a.reference, cost=a.cost, segment=a.segment, smape_zero=a.smape_zero, ladder=a.ladder or None,
             prefer=(a.prefer if a.prefer in (None, "simplest") else a.prefer.split(",")),
-            combine=False if a.no_combine else None, out=out).items()
+            combine=False if a.no_combine else None, tolerance=a.tolerance, out=out).items()
             if v is not None})
         if a.json:
             print(tools.dumps(res))

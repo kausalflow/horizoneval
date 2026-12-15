@@ -11,6 +11,12 @@ nothing is scored twice (the combination is a forecast column, scored like any o
 - ranks          Friedman test over series and the Nemenyi critical difference of mean ranks (Demsar 2006)
 - pick           the choice inside the set: the simplest (or your preferred) model the data cannot rule out, else the
                  lowest loss; its honest score is measured on data it was not chosen on
+- beats          which models beat your baseline (reference), controlling the chance of any false claim: Romano &
+                 Wolf's (2005) stepwise test, with the overall "does anything beat it?" p value of Hansen's (2005)
+                 test for superior predictive ability
+- equivalence    is a model practically as good as the best? Probability, over the bootstrap, that its loss is within a
+                 tolerance of the best loss (a region of practical equivalence, as in Benavoli et al. 2017). The rules
+                 "simplest" and "your preference" pick only a model shown to be practically as good.
 - horizons       does choosing one model for short horizons and another for long ones beat one model, on unseen data?
 - combination    the mean of the set's members, chosen without looking at the window (or series) it forecasts,
                  added to the frame as one more forecast
@@ -26,6 +32,8 @@ from horizoneval.stats import two_way_p
 
 ALPHA_SET = 0.1  # the set holds the best model with 90% confidence
 ALPHA_TEST = 0.05
+TOLERANCE = 0.02  # practically as good: loss within 2% of the best
+SURE = 0.95  # "shown to be practically as good" means with this probability
 COMBINATION = "combination"
 # Simplest first. The baselines of horizoneval and their names in statsforecast; anything else counts as complex.
 SIMPLE = ("naive", "Naive", "seasonal_naive", "SeasonalNaive", "mean", "HistoricAverage", "drift",
@@ -192,16 +200,67 @@ def ranks(L: np.ndarray, models: list[str], alpha=ALPHA_TEST) -> dict:
     return out
 
 
-def pick(in_set: list[str], mean: dict, prefer=None) -> tuple[str, str]:
-    """(model, rule): the set's lowest mean loss by default; with `prefer` = "simplest", the simplest baseline the
-    data cannot rule out; with `prefer` = a list (your order, e.g. cheapest first), the first of it in the set.
+def equivalence(B: np.ndarray, models: list[str], tolerance=TOLERANCE) -> dict:
+    """Per model: probability over the bootstrap that its mean loss is within `tolerance` (relative) of the best
+    model's in the same resample."""
+    best = B.min(axis=1, keepdims=True)
+    within = B <= best * (1 + tolerance) + 1e-12
+    return {m: float(within[:, j].mean()) for j, m in enumerate(models)}
 
-    The default is the lowest loss because a simpler model that cannot be ruled out is not shown to be as good either:
-    on few series a much worse baseline often stays in the set (verify: honest_pick)."""
+
+def beats(L: np.ndarray, models: list[str], reference: str, alpha=ALPHA_TEST, n_boot=1000, seed=0,
+          B: np.ndarray | None = None) -> dict:
+    """Which models have lower loss than `reference`, with the chance of any false claim at most alpha.
+
+    Romano & Wolf's (2005) StepM: t_m = (loss of reference - loss of m) / its two-way robust standard error (on the
+    normal scale, as in mcs); reject every model whose t exceeds the 1 - alpha quantile of the bootstrap maximum of
+    the standardized differences over the models not yet rejected, and repeat until none is. spa_p is the p value of
+    "no model beats the reference", Hansen's (2005) consistent SPA test: models clearly worse than the reference are
+    recentred at their own mean, so that poor or irrelevant models do not dilute the test."""
+    L = complete(L)
+    r = models.index(reference)
+    others = [j for j in range(len(models)) if j != r]
+    if not others:
+        return {"reference": reference, "better": [], "spa_p": np.nan, "t": {}}
+    D, SD, DF = pair_variance(L)
+    d = D[r, others]  # positive: the model has lower loss than the reference
+    with np.errstate(all="ignore"):
+        t = np.where(SD[r, others] > 0, d / SD[r, others], 0.0)
+    t = np.clip(np.nan_to_num(stats.norm.ppf(stats.t.cdf(t, DF))), -40, 40)
+    if B is None:
+        B = boot_means(L, n_boot, seed)
+    B = B[np.isfinite(B).all(axis=1)]
+    db = B[:, [r]] - B[:, others]
+    se = db.std(axis=0, ddof=1)
+    with np.errstate(all="ignore"):
+        z = np.where(se > 0, (db - db.mean(axis=0)) / se, 0.0)
+    n = max(int(np.isfinite(L[..., 0]).any(axis=0).sum()), 3)
+    poor = t <= -np.sqrt(2 * np.log(np.log(n)))
+    zc = z + np.where(poor, t, 0.0)  # Hansen's recentring of clearly worse models
+    spa_p = float(np.mean(zc.max(axis=1) >= t.max())) if len(zc) else np.nan
+    active, better = np.ones(len(others), bool), np.zeros(len(others), bool)
+    while active.any():
+        crit = np.quantile(z[:, active].max(axis=1), 1 - alpha) if len(z) else np.inf
+        new = active & (t > crit)
+        if not new.any():
+            break
+        better |= new
+        active &= ~new
+    return {"reference": reference, "better": [models[j] for j, b in zip(others, better) if b],
+            "spa_p": spa_p, "t": {models[j]: float(v) for j, v in zip(others, t)}}
+
+
+def pick(in_set: list[str], mean: dict, prefer=None, equiv: dict | None = None) -> tuple[str, str]:
+    """(model, rule): the set's lowest mean loss by default; with `prefer` = "simplest", the simplest baseline shown
+    to be practically as good as the best; with `prefer` = a list (your order, e.g. cheapest first), the first of it
+    shown to be practically as good. "Shown" means `equiv[m]` >= SURE (see equivalence); without `equiv`, being in the
+    set is enough.
+
+    Not being ruled out is not enough for these rules: on few series a much worse baseline often stays in the set."""
     if prefer:
         order = list(SIMPLE) if prefer == "simplest" else [prefer] if isinstance(prefer, str) else list(prefer)
         for m in order:
-            if m in in_set:
+            if m in in_set and (equiv is None or equiv.get(m, 0.0) >= SURE):
                 return m, "simplest" if prefer == "simplest" else "your preference"
     return min(in_set, key=lambda m: (mean[m], m.startswith(COMBINATION))), "lowest loss"
 
@@ -233,7 +292,8 @@ def honest_pick(L: np.ndarray, models: list[str], prefer=None, alpha=ALPHA_SET, 
         if not np.isfinite(block).any():
             continue
         st = mcs(block, models, alpha, n_boot, seed)
-        m, _ = pick(st["set"], st["mean"], prefer)
+        eq = equivalence(boot_means(block, n_boot, seed), models) if prefer else None
+        m, _ = pick(st["set"], st["mean"], prefer, eq)
         low = int(np.nanargmin(means(block)))
         row = 0 if W < 2 else r
         idx = np.flatnonzero(se)
@@ -290,14 +350,22 @@ def bucket_label(steps: np.ndarray) -> str:
     return f"steps {steps[0] + 1}-{steps[-1] + 1}" if len(steps) > 1 else f"step {steps[0] + 1}"
 
 
-def select(L: np.ndarray, models: list[str], prefer=None, horizon=None, n_boot=1000, seed=0) -> dict:
-    """The whole selection for one dataset: the set, the pairwise tests, the ranks, the pick and its honest score,
-    and (with `horizon` = (tensors, weights, labels)) the per-horizon check."""
+def select(L: np.ndarray, models: list[str], prefer=None, horizon=None, n_boot=1000, seed=0, reference=None,
+           tolerance=TOLERANCE) -> dict:
+    """The whole selection for one dataset: the set, the pairwise tests, the ranks, practical equivalence, the pick and
+    its honest score, which models beat the reference, and (with `horizon` = (tensors, weights, labels)) the
+    per-horizon check."""
     st = mcs(L, models, ALPHA_SET, n_boot, seed)
-    m, rule = pick(st["set"], st["mean"], prefer)
+    B = boot_means(complete(L), n_boot, seed + 1)
+    B = B[np.isfinite(B).all(axis=1)]
+    eq = equivalence(B, models, tolerance)
+    m, rule = pick(st["set"], st["mean"], prefer, eq)
     out = {"set": st, "pairs": pairs(L, models), "ranks": ranks(L, models), "pick": m, "rule": rule,
            "best_estimate": min(models, key=lambda x: st["mean"][x] if np.isfinite(st["mean"][x]) else np.inf),
-           "honest": honest_pick(L, models, prefer, seed=seed) if len(models) > 1 else None, "horizons": None}
+           "tolerance": tolerance, "practically_as_good": eq, "prefer": prefer,
+           "honest": honest_pick(L, models, prefer, seed=seed) if len(models) > 1 else None, "horizons": None,
+           "beats_reference": (beats(L, models, reference, B=B) if reference in models and len(models) > 1
+                               else None)}
     if horizon is not None and len(horizon[0]) > 1 and len(models) > 1:
         out["horizons"] = horizons(*horizon, models, seed=seed)
     return out
@@ -311,18 +379,39 @@ def sentence(s: dict, metric: str) -> tuple[str, str]:
     if len(kept) == 1:
         lead = f"It is the only model the data cannot rule out: with {conf} confidence it is the best by {metric}."
     else:
-        why = {"simplest": "the simplest of them", "your preference": "first of them in your order of preference",
+        tol = f"{100 * s.get('tolerance', TOLERANCE):.0f}%"
+        why = {"simplest": f"the simplest model shown to be practically as good as the best (within {tol})",
+               "your preference": f"first in your order among those shown to be practically as good (within {tol})",
                "lowest loss": "the one with the lowest loss"}[s["rule"]]
         lead = (f"The data cannot rule out {len(kept)} models ({', '.join(kept)}); with {conf} confidence the best "
                 f"by {metric} is among them, and {s['pick']} is {why}.")
         if s["pick"] != s["best_estimate"]:
             lead += f" {s['best_estimate']} has the lowest backtest loss, but not by enough to rule the others out."
         elif s["rule"] == "lowest loss" and simplest(kept) and simplest(kept) != s["pick"]:
-            lead += (f" The simpler {simplest(kept)} cannot be ruled out either (loss {st['mean'][simplest(kept)]:.3g} "
-                     f"against {st['mean'][s['pick']]:.3g}); ask for the simplest model to choose it.")
+            sm = simplest(kept)
+            p_eq = (s.get("practically_as_good") or {}).get(sm)
+            tol = f"{100 * s.get('tolerance', TOLERANCE):.0f}%"
+            if p_eq is not None and p_eq >= SURE:
+                lead += (f" The simpler {sm} is practically as good (within {tol} of the best with probability "
+                         f"{p_eq:.2f}); ask for the simplest model to choose it.")
+            else:
+                lead += (f" The simpler {sm} cannot be ruled out, but it is not shown to be practically as good "
+                         f"(within {tol} of the best with probability {p_eq if p_eq is not None else float('nan'):.2f}).")
+    if s.get("prefer") and s["rule"] == "lowest loss" and len(kept) > 1:
+        lead += (f" None of the {'simple baselines' if s['prefer'] == 'simplest' else 'models you prefer'} is shown to "
+                 f"be practically as good (within {100 * s.get('tolerance', TOLERANCE):.0f}% of the best with "
+                 f"probability {SURE:.2f}), so the pick is the lowest loss.")
     if dropped:
         lead += f" {', '.join(dropped)} {'is' if len(dropped) == 1 else 'are'} worse and can be dropped."
     tail = ""
+    bt = s.get("beats_reference")
+    if bt:
+        ref = bt["reference"]
+        if bt["better"]:
+            tail += (f" {', '.join(bt['better'])} {'beats' if len(bt['better']) == 1 else 'beat'} {ref}, with at most "
+                     f"a 5% chance that any such claim is false (stepwise test; p = {bt['spa_p']:.3g} that none does).")
+        else:
+            tail += f" No model is shown to beat {ref} (p = {bt['spa_p']:.2g} that none does)."
     h = s.get("honest")
     if h and s["pick"] != s["best_estimate"] and np.isfinite(h.get("rule_score", np.nan)) \
             and np.isfinite(h.get("lowest_score", np.nan)):

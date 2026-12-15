@@ -10,6 +10,10 @@ Each check draws many synthetic score tables with a known truth and reports how 
                       when all are equal, and shrinks to the best when it really is better (selection.mcs)
 - holm_fwer           equally good forecasters: the chance that any pair is called different stays near 5% or below
 - horizons            choosing per horizon is recommended rarely when one model leads everywhere, often when not
+- beats_reference     models no better than the reference are claimed to beat it in at most about 5% of simulations;
+                      a model that is better is found
+- equivalence         "simplest" picks a simpler model only when it is practically as good: rarely when it is 5% worse
+                      with a 2% tolerance, almost always when it is equally good
 - claims              equally good forecasters whose differences share a shock per window: the plain t test claims
                       winners far too often, the robust p value of stats.verify_claim does not
 
@@ -136,6 +140,33 @@ def horizons(n_sims=100, W=3, S=60, effect=0.0, seed=7) -> float:
     return hits / n_sims
 
 
+def beats_reference(n_sims=200, K=4, W=3, S=40, gap=0.0, seed=8) -> dict:
+    """Model 0 is the reference; models 1..K-1 have loss lower by `gap` (log scale) for model 1 only (gap 0: all equal).
+    Returns the share of simulations with any false claim (a model other than 1, or any model when gap is 0) and the
+    share in which model 1 is found."""
+    rng = np.random.default_rng(seed)
+    models = [f"m{j}" for j in range(K)]
+    false, found = 0, 0
+    for i in range(n_sims):
+        L = draw(rng, W, S, [0.0, -gap] + [0.0] * (K - 2))
+        b = selection.beats(L, models, "m0", n_boot=300, seed=i)["better"]
+        false += any(m != "m1" or gap == 0 for m in b)
+        found += "m1" in b
+    return {"any_false_claim": false / n_sims, "found": found / n_sims}
+
+
+def equivalence(n_sims=100, W=3, S=60, gap=0.05, tolerance=0.02, seed=9) -> float:
+    """Share of simulations in which prefer="simplest" picks naive by that rule (not merely as the lowest loss), when
+    naive is worse than the other model by `gap`."""
+    rng = np.random.default_rng(seed)
+    hits = 0
+    for i in range(n_sims):
+        s = selection.select(draw(rng, W, S, [gap, 0.0]), ["naive", "model"], prefer="simplest", n_boot=300, seed=i,
+                             tolerance=tolerance)
+        hits += s["pick"] == "naive" and s["rule"] == "simplest"
+    return hits / n_sims
+
+
 def run() -> dict:
     return {"p_best_null": p_best_null(), "p_best_calibration": p_best_calibration().to_dict(orient="records"),
             "winners_curse": winners_curse(), "segments_false_alarm_rate": segments(effect=0.0),
@@ -144,4 +175,6 @@ def run() -> dict:
             "mcs_one_better": mcs_coverage(gap=0.3),
             "mcs_all_equal_shared_shocks": mcs_coverage(W=6, shock=0.2), "holm_fwer": holm_fwer(), "holm_fwer_shared_shocks":
             holm_fwer(W=5, shock=0.3), "horizons_false_alarm_rate": horizons(effect=0.0),
-            "horizons_power": horizons(effect=0.3)}
+            "horizons_power": horizons(effect=0.3), "beats_reference_null": beats_reference(),
+            "beats_reference_power": beats_reference(gap=0.2), "simplest_when_5pct_worse": equivalence(gap=0.05),
+            "simplest_when_equal": equivalence(gap=0.0, S=400, tolerance=0.05)}

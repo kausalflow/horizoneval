@@ -209,7 +209,8 @@ def evaluate(forecasts: pd.DataFrame, train: pd.DataFrame | None = None, *, mode
              series: pd.DataFrame | None = None, period: int | None = None, dataset: str = "data",
              reference: str | None = "naive", config: dict | None = None, cost=None, segment: str | None = None,
              decide: bool = True, n_boot: int = 1000, seed: int = 0, smape_zero: str = "zero",
-             ladder: bool = False, combine: bool = True, prefer: str | list[str] | None = None) -> Evaluation:
+             ladder: bool = False, combine: bool = True, prefer: str | list[str] | None = None,
+             tolerance: float | None = None) -> Evaluation:
     """Score every model column of a forecast frame.
 
     cost      your own cost of a forecast ('linlin:0.9', 'pinball:0.95' or f(truth, point) -> per-series cost); it
@@ -224,7 +225,9 @@ def evaluate(forecasts: pd.DataFrame, train: pd.DataFrame | None = None, *, mode
     combine   with decide, add the `combination` forecast: the mean of the models the data cannot rule out, chosen
               without the window (or series) it forecasts, scored like every other model
     prefer    how to choose among the models the data cannot rule out: by default the lowest loss; "simplest" for the
-              simplest baseline among them; or your own order (e.g. cheapest first), the first of it among them
+              simplest baseline shown to be practically as good as the best; or your own order (e.g. cheapest
+              first), the first of it shown to be practically as good
+    tolerance relative loss within which a model counts as practically as good as the best (default 0.02: 2%)
     A model with quantiles but no point column (neuralforecast with MQLoss) is scored with its median as the point
     forecast and listed under config["point_from_median"].
     A model whose forecasts are missing or non-finite anywhere is dropped and listed under config["failures"].
@@ -294,6 +297,7 @@ def evaluate(forecasts: pd.DataFrame, train: pd.DataFrame | None = None, *, mode
            "train_sha256_16": fingerprint(train) if train is not None else None,
            "protocol_sha256_16": protocol(forecasts, meta, metric), "decide_by": metric, "smape_zero": smape_zero,
            "missing_targets": int(forecasts["y"].isna().sum()), "combination": combination, "prefer": prefer,
+           "tolerance": tolerance,
            "cost": cost if isinstance(cost, str) or cost is None else getattr(cost, "__name__", "custom"),
            "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "python": platform.python_version()}
     cfg["settings"] = settings_of(forecasts, train, meta, [m for m in models if m not in failures], reference,
@@ -309,7 +313,8 @@ def evaluate(forecasts: pd.DataFrame, train: pd.DataFrame | None = None, *, mode
     decision = None
     if decide:
         seg = meta.set_index("unique_id")[segment] if segment is not None else None
-        decision = choose.decide(sc, metric, seg, n_boot=n_boot, seed=seed, by_bucket=by_bucket, prefer=prefer)
+        decision = choose.decide(sc, metric, seg, n_boot=n_boot, seed=seed, by_bucket=by_bucket, prefer=prefer,
+                                 reference=reference, tolerance=tolerance)
     lad = None
     if ladder:
         from horizoneval.ladder import ladder as ladder_of

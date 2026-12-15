@@ -200,11 +200,13 @@ def _horizon_tensors(bb: pd.DataFrame | None, metric: str, windows, units, model
 
 
 def decide(scores: pd.DataFrame, metric: str, segment_of: pd.Series | None = None, n_boot=1000, seed=0,
-           alpha=0.05, by_bucket: pd.DataFrame | None = None, prefer=None) -> dict:
+           alpha=0.05, by_bucket: pd.DataFrame | None = None, prefer=None, reference=None,
+           tolerance=None) -> dict:
     """The decision report: per dataset (and pooled), the systematic selection (horizoneval.selection), confidence,
     winner's curse, and a verdict; plus segment and cost checks. `segment_of` maps series (unique_id) to a segment
     label; by default the datasets are the segments. `by_bucket` holds scores per horizon bucket; `prefer` is the
-    user's order of preference among models."""
+    user's order of preference among models; `reference` the baseline to beat; `tolerance` the relative loss
+    within which a model counts as practically as good (default selection.TOLERANCE)."""
     from horizoneval import selection
 
     conf, curse, verdicts, claims, sel = [], {}, {}, {}, {}
@@ -218,7 +220,9 @@ def decide(scores: pd.DataFrame, metric: str, segment_of: pd.Series | None = Non
         claims[ds] = cl = claim(L, models, c, alpha, seed) if len(models) > 1 else None
         bb = by_bucket[by_bucket["dataset"] == ds] if by_bucket is not None and ds != ALL else None
         sel[ds] = s = (selection.select(L, models, prefer, _horizon_tensors(bb, metric, windows, units, models),
-                                        n_boot, seed) if len(models) > 1 else None)
+                                        n_boot, seed, reference,
+                                        selection.TOLERANCE if tolerance is None else tolerance)
+                       if len(models) > 1 else None)
         verdicts[ds] = verdict(c, wc, metric, cl, s)
     out = {"metric": metric, "confidence": pd.concat(conf, ignore_index=True) if conf else pd.DataFrame(),
            "winners_curse": curse, "claims": claims, "selection": sel, "verdict": verdicts, "segments": None,
