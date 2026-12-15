@@ -121,7 +121,7 @@ def test_the_result_carries_the_selection():
     fc, train = nixtla_frames()
     ev = evaluate(fc, train, period=PERIOD, reference="Naive")
     doc = to_result(ev)
-    assert doc["horizoneval_result"] == RESULT_VERSION == "1.1"
+    assert doc["horizoneval_result"] == RESULT_VERSION
     c = doc["choice"]["data"]
     assert c["model"] == c["selection"]["pick"] and set(c["selection"]["set"]) <= set(c["selection"]["mean"])
     assert all({"a", "b", "p_holm", "better"} <= set(r) for r in c["selection"]["pairs"])

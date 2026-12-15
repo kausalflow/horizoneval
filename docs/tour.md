@@ -117,7 +117,7 @@ only from `explain` and to run the check before it replies.
 | `confidence.csv`, `decision.json` | how sure the choice is, and whether it holds up on later windows |
 | `tests.csv`, `ranks.json` | paired tests, bootstrap intervals, Friedman and Nemenyi |
 | `ladder_rungs.csv`, `ladder_models.csv` | where the skill comes from |
-| `explanation.json`, `result.json` | the plain-language answer and the full machine-readable result |
+| `explanation.horizoneval.json`, `result.horizoneval.json` | the plain-language answer and the full machine-readable result |
 | `forecasts.parquet`, `train.parquet`, `config.json` | everything needed to re-score and check the run |
 
 All files are described in [Outputs of a run](reference/outputs.md).

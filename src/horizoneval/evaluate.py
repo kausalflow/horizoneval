@@ -66,13 +66,14 @@ class Evaluation:
         if frames and self.series is not None:
             self.series.to_csv(out / "series.csv", index=False)
         (out / "config.json").write_text(json.dumps(self.config, indent=2, default=str) + "\n")
-        from horizoneval.result import dumps, to_result
+        from horizoneval import ledger
+        from horizoneval.explain import EXPLANATION_FILE, explain
+        from horizoneval.result import RESULT_FILE, dumps, to_result
 
         doc = to_result(self)
-        (out / "result.json").write_text(dumps(doc) + "\n")
-        from horizoneval.explain import explain
-
-        (out / "explanation.json").write_text(json.dumps(explain(doc), indent=2, allow_nan=False) + "\n")
+        (out / RESULT_FILE).write_text(dumps(doc) + "\n")
+        attempts = ledger.record(doc, out)
+        (out / EXPLANATION_FILE).write_text(json.dumps(explain(doc, attempts), indent=2, allow_nan=False) + "\n")
         if self.checks is not None:
             (out / "checks.json").write_text(json.dumps(self.checks, indent=2) + "\n")
         if self.decision is not None:
@@ -254,7 +255,10 @@ def evaluate(forecasts: pd.DataFrame, train: pd.DataFrame | None = None, *, mode
         train = standardize(train)[0]
     meta = _series_table(forecasts, series, period, dataset)
     models = validate(forecasts, models, meta.set_index("unique_id")["dataset"])
-    checks = preflight(forecasts, train, models, meta.set_index("unique_id")["dataset"])
+    stated = period is not None or (series is not None and "period" in series)
+    one_period = int(meta["period"].iloc[0]) if meta["period"].nunique() == 1 else None
+    checks = preflight(forecasts, train, models, meta.set_index("unique_id")["dataset"],
+                       period=one_period, period_stated=stated)
     if train is not None:
         lacking = set(forecasts["unique_id"].unique()) - set(train["unique_id"].unique())
         if lacking:
@@ -291,6 +295,8 @@ def evaluate(forecasts: pd.DataFrame, train: pd.DataFrame | None = None, *, mode
     cfg = {"models": [m for m in models if m not in failures], "reference": reference, "failures": failures,
            "h": _horizon(forecasts, meta),
            "windows": int(forecasts["cutoff"].nunique()), "rank_by": rank_by,
+           "series_sha256_16": hashlib.sha256("\n".join(sorted(map(str, forecasts["unique_id"].unique())))
+                                              .encode()).hexdigest()[:16],
            "datasets": {d: {"series": int(len(g)), "period": int(g["period"].iloc[0])}
                         for d, g in meta.groupby("dataset")},
            "forecasts_sha256_16": fingerprint(forecasts),

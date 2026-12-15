@@ -45,7 +45,7 @@ def test_explanation_carries_answer_caveats_trust_and_facts(run):
     assert "ladder.periodic.1.F" in ids and "choice.ar.p_best" in ids
     f = next(f for f in ex["facts"] if f["id"] == "ladder.periodic.1.F_plus_L")
     assert f["percent_lower_squared_error"] > 99 and f["ci95"][0] < f["value"] < f["ci95"][1]
-    assert json.loads((d / "explanation.json").read_text())["facts"] == json.loads(json.dumps(ex["facts"]))
+    assert json.loads((d / "explanation.horizoneval.json").read_text())["facts"] == json.loads(json.dumps(ex["facts"]))
 
 
 def test_invented_numbers_are_caught(run):
@@ -65,7 +65,9 @@ def test_every_front_door_explains_the_same(run):
     with contextlib.redirect_stdout(buf):
         main(["explain", str(d)])
     assert buf.getvalue().strip() == tools.call_json("explain", {"run": str(d)})
-    assert json.loads(buf.getvalue()) == json.loads(json.dumps(explain(doc)))
+    from horizoneval import ledger
+
+    assert json.loads(buf.getvalue()) == json.loads(json.dumps(explain(doc, ledger.load(d))))
     (d / "draft.txt").write_text("It is 37.4% better.")
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):

@@ -96,6 +96,21 @@ def write_report(run_dir) -> Path:
             out.append("<h2>Before you trust these numbers</h2>" + "".join(
                 f'<p class="{"bad" if c["severity"] == "error" else ""}">{html.escape(c["severity"].upper())}: '
                 f'{html.escape(c["message"])}</p>' for c in chk))
+    try:
+        from horizoneval.result import read as read_result
+
+        st = read_result(run_dir).get("status")
+    except FileNotFoundError:
+        st = None
+    att = json.loads((run_dir / "attempts.horizoneval.json").read_text()) if (
+        run_dir / "attempts.horizoneval.json").exists() else {}
+    if st:
+        head = {"ok": "You can act on this choice.", "caution": "Treat this choice as a best guess, for these reasons:",
+                "do_not_use": "Do not use these scores, because:"}[st["level"]]
+        msgs = [r["message"] for r in st["reasons"]] + ([att["message"]] if att.get("many_tries") else [])
+        out.append(f'<h2>Can you act on it?</h2><p class="{"bad" if st["level"] == "do_not_use" else ""}">'
+                   f"<b>{html.escape(head)}</b></p>" + ("<ul>" + "".join(f"<li>{html.escape(m)}</li>" for m in msgs)
+                                                        + "</ul>" if msgs else ""))
     if (run_dir / "decision.json").exists():
         dec = json.loads((run_dir / "decision.json").read_text())
         out.append("<h2>What to choose</h2>" + "".join(f"<p>{html.escape(t)}</p>" for t in dec.get("text", [])))
