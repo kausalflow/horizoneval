@@ -142,7 +142,7 @@ def test_statsforecast_and_mlforecast():
     ml = MLForecast(models={"lr": LinearRegression()}, freq="D", lags=[1, PERIOD])
     cvm = adapters.from_nixtla(ml.cross_validation(df, h=H, n_windows=WINDOWS, step_size=H))
     ev = evaluate(adapters.combine(cv, cvm, how="exact"), train=df, period=PERIOD, reference="SeasonalNaive")
-    assert set(ev.leaderboard["model"]) == {"SeasonalNaive", "AutoETS", "lr"}
+    assert set(ev.leaderboard["model"]) == {"SeasonalNaive", "AutoETS", "lr", "combination"}
     assert ev.summary["crps_scaled"].notna().sum() == 2  # the two models with intervals
 
 
@@ -229,7 +229,7 @@ def test_prophet():
     fr = adapters.from_prophet({"s0": cv})
     both = adapters.combine(fr, seasonal_naive_frame(df), how="exact")
     ev = evaluate(both, train=df, period=PERIOD, reference="snaive")
-    assert set(ev.leaderboard["model"]) == {"Prophet", "snaive"}
+    assert set(ev.leaderboard["model"]) == {"Prophet", "snaive", "combination"}
 
 
 def test_timecopilot_runs_a_horizoneval_forecaster():

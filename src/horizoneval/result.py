@@ -16,7 +16,7 @@ from importlib import resources
 import numpy as np
 import pandas as pd
 
-RESULT_VERSION = "1.0"
+RESULT_VERSION = "1.1"  # 1.1: choice.model is the pick of the systematic selection; choice.selection added
 CHECKS_VERSION = "1.0"
 _RUN_KEYS = ["decide_by", "rank_by", "reference", "smape_zero", "cost", "h", "windows", "datasets", "models",
              "missing_targets", "settings_sha256_16", "protocol_sha256_16", "forecasts_sha256_16", "train_sha256_16"]
@@ -47,6 +47,18 @@ def dumps(doc: dict) -> str:
     return json.dumps(clean(doc), sort_keys=True, separators=(",", ":"), allow_nan=False, ensure_ascii=False)
 
 
+def _selection(sel: dict | None) -> dict | None:
+    """The systematic selection of one dataset (horizoneval.selection), flattened for the result."""
+    if not sel:
+        return None
+    st = sel["set"]
+    return {"pick": sel["pick"], "rule": sel["rule"], "best_estimate": sel["best_estimate"], "set": st["set"],
+            "dropped": st["dropped"], "alpha": st["alpha"], "mcs_p_value": st["p_value"], "mean": st["mean"],
+            "pairs": sel["pairs"], "ranks": sel["ranks"], "honest": sel["honest"], "horizons": sel["horizons"],
+            "tolerance": sel.get("tolerance"), "practically_as_good": sel.get("practically_as_good"),
+            "beats_reference": sel.get("beats_reference")}
+
+
 def to_result(ev) -> dict:
     """The result document of an Evaluation."""
     d = ev.decision or {}
@@ -54,16 +66,18 @@ def to_result(ev) -> dict:
     choice = {}
     for ds, v in (d.get("verdict") or {}).items():
         c = conf[conf["dataset"] == ds].sort_values(["p_best", "mean"], ascending=[False, True])
+        sel = (d.get("selection") or {}).get(ds)
         if len(c):
-            top = c.iloc[0]
+            top = c[c["model"] == sel["pick"]].iloc[0] if sel else c.iloc[0]
             choice[ds] = {"model": top["model"], "p_best": top["p_best"], "expected_loss_rel": top["expected_loss_rel"],
                           "claim": (d.get("claims") or {}).get(ds), "winners_curse": (d.get("winners_curse") or {}).get(ds),
-                          "verdict": v}
+                          "selection": _selection(sel), "verdict": v}
     run = {k: ev.config.get(k) for k in _RUN_KEYS}
     doc = {"horizoneval_result": RESULT_VERSION, "verdict": d.get("text", []), "choice": choice,
            "confidence": conf, "segments": d.get("segments"), "cost_disagreement": d.get("disagreement", []),
            "leaderboard": ev.leaderboard, "summary": ev.summary, "checks": ev.checks or [],
-           "failures": ev.config.get("failures", {}), "run": run}
+           "failures": ev.config.get("failures", {}), "run": run,
+           "combination": ev.config.get("combination")}
     if getattr(ev, "ladder", None) is not None:
         from horizoneval.ladder import to_json
 

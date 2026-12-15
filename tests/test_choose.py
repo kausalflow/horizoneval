@@ -66,7 +66,7 @@ def test_the_oracle_model_is_chosen_with_confidence():
 
 def test_equal_models_are_reported_as_inseparable():
     fc, train = oracle_frames(noise=(1.0, 1.0, 1.0))
-    ev = evaluate(fc, train, period=PERIOD, reference=None)
+    ev = evaluate(fc, train, period=PERIOD, reference=None, combine=False)  # their mean would beat them all
     assert ev.decision["confidence"]["p_best"].max() < 0.9
     assert "cannot separate" in ev.decision["text"][0]
 
@@ -74,7 +74,7 @@ def test_equal_models_are_reported_as_inseparable():
 def test_your_cost_can_pick_another_model_and_we_say_so():
     fc, train = oracle_frames(noise=(0.5, 0.5, 0.5))
     fc["biased_up"] = fc["good"] + 1.5  # worse by MASE, but never short: cheap when shortfalls cost 19 times more
-    ev = evaluate(fc, train, period=PERIOD, reference=None, cost="linlin:0.95")
+    ev = evaluate(fc, train, period=PERIOD, reference=None, cost="linlin:0.95", combine=False)
     flips = ev.decision["disagreement"]
     assert flips and flips[0]["pick"] == "biased_up" and flips[0]["standard"] == "mase"
     assert ev.config["decide_by"] == "cost" and "cost" in ev.summary
@@ -160,7 +160,8 @@ def test_adding_a_model_leaves_the_others_untouched():
     fc, train = nixtla_frames()
     base = evaluate(fc, train, period=PERIOD, reference="Naive").scores
     more = evaluate(fc.assign(Extra=fc["Naive"] + 1), train, period=PERIOD, reference="Naive").scores
-    more = more[more["model"] != "Extra"].reset_index(drop=True)
+    more = more[~more["model"].isin(["Extra", "combination"])].reset_index(drop=True)
+    base = base[base["model"] != "combination"]
     pd.testing.assert_frame_equal(base.sort_values(["model", "series", "cutoff"]).reset_index(drop=True),
                                   more.sort_values(["model", "series", "cutoff"]).reset_index(drop=True))
 
@@ -221,7 +222,7 @@ def test_the_simulated_false_alarm_rate_flags_dependent_data():
 
 def test_the_verdict_states_whether_the_winner_is_confirmed():
     fc, train = oracle_frames()
-    ev = evaluate(fc, train, period=PERIOD, reference=None)
+    ev = evaluate(fc, train, period=PERIOD, reference=None, combine=False)
     cl = ev.decision["claims"]["data"]
     assert cl["better"] == "good" and cl["verified"] and "confirmed by simulating" in ev.decision["text"][0]
 

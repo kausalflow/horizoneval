@@ -42,6 +42,9 @@ Score a [forecast frame](frame.md) made by any tool. See
 | `--json` | off | print the result document instead of a table |
 | `--segment` | none | column of `--series` whose groups may each deserve their own model |
 | `--ladder` | off | split each model's skill into a simple rule, a linear model fitted on the history and what is left beyond linear ([explained here](../explain/skill-ladder.md)); needs `--train` |
+| `--prefer` | lowest loss | how to choose among the models the data cannot rule out: `simplest`, or your order of model names separated by commas ([explained here](../explain/choosing.md#which-models-can-you-rule-out)) |
+| `--tolerance` | 0.02 | relative loss within which a model counts as practically as good as the best; used by `--prefer` |
+| `--no-combine` | off | do not add the `combination` forecast (the average of the models the data cannot rule out) |
 
 ## `horizoneval explain RUN`
 
