@@ -8,9 +8,9 @@ path returns byte-identical results.
 
 import json
 import os
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable
 
 from horizoneval.result import CHECKS_VERSION, dumps, to_result
 

@@ -88,7 +88,7 @@ def honest_losses(L: np.ndarray, groups: np.ndarray | None = None, seed=0):
     that group's series only; groups without data fall back to the overall choice).
     Returns (losses per series, the choice made each time, the mode used).
     """
-    W, S, M = L.shape
+    W, S, _M = L.shape
     g = np.zeros(S, int) if groups is None else np.asarray(groups)
     labels = np.unique(g)
 
@@ -140,7 +140,7 @@ def segments(L: np.ndarray, models: list[str], labels: np.ndarray, alpha=0.05, s
     """Per-segment winners, and whether choosing per segment beats one overall choice on unseen data."""
     labels = np.asarray(labels)
     one, _, mode = honest_losses(L, None, seed)
-    per, choices, _ = honest_losses(L, labels, seed)
+    per, _choices, _ = honest_losses(L, labels, seed)
     ok = np.isfinite(one) & np.isfinite(per)
     d = per[ok] - one[ok]
     if len(d) >= 3 and d.std(ddof=1) > 0:

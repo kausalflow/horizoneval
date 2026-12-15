@@ -5,13 +5,12 @@ import io
 import json
 
 import pytest
+from test_frame import PERIOD, nixtla_frames
 
 from horizoneval import evaluate, tools
 from horizoneval.cli import main
 from horizoneval.frame import read
 from horizoneval.result import RESULT_VERSION, dumps, to_result, validate
-
-from test_frame import PERIOD, nixtla_frames
 
 
 @pytest.fixture(scope="module")

@@ -4,7 +4,15 @@ import numpy as np
 import pytest
 
 from horizoneval import evaluate, tools
-from horizoneval.ladder import _case, ar_differences, exact_ar, groups, log_flatness_ar, log_flatness_welch, nats_to_percent
+from horizoneval.ladder import (
+    _case,
+    ar_differences,
+    exact_ar,
+    groups,
+    log_flatness_ar,
+    log_flatness_welch,
+    nats_to_percent,
+)
 from horizoneval.result import dumps, to_result, validate
 
 H, W = 16, 8
@@ -69,7 +77,7 @@ def test_a_nonlinear_map_is_credited_beyond_linear():
     exactly a few steps ahead: the decision rule credits it in every horizon group."""
     rng, h, N = np.random.default_rng(3), 4, 30
     n = 512 + 24 * h + W * h
-    f = lambda x: 4 * x * (1 - x)  # noqa: E731
+    f = lambda x: 4 * x * (1 - x)
     X = np.empty((N, n))
     X[:, 0] = rng.uniform(0.1, 0.9, N)
     for t in range(1, n):
@@ -102,12 +110,13 @@ def test_too_little_history_is_skipped_with_a_reason():
 
 
 def test_ladder_through_every_front_door(tmp_path):
-    from horizoneval.cli import main
     import contextlib
     import io
 
+    from horizoneval.cli import main
+
     Y = ar_differences(10, 512 + 24 * 4 + 4 * 4, np.random.default_rng(5))
-    fc, tr, meta = _case(Y, {"exact": exact_ar, "Naive": naive}, 4, 4, "data")
+    fc, tr, _meta = _case(Y, {"exact": exact_ar, "Naive": naive}, 4, 4, "data")
     fc.to_csv(tmp_path / "cv.csv", index=False)
     tr.to_parquet(tmp_path / "train.parquet", index=False)
     from horizoneval.frame import read

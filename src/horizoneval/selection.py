@@ -77,7 +77,7 @@ def pair_variance(L: np.ndarray):
     uses (min(S, W) - 1; S - 1 with one window): with few windows a shock shared by a window is hard to tell from
     noise, so the set stays wide."""
     L = complete(L)
-    W, S, M = L.shape
+    W, S, _M = L.shape
     ok = np.isfinite(L[..., 0])
     N = ok.sum()
     L0 = np.where(ok[..., None], L, 0.0)
@@ -476,9 +476,9 @@ def combination_frame(forecasts: pd.DataFrame, scores: pd.DataFrame, metric: str
     for k, mem in enumerate(sets):
         rows = code == k
         point[rows] = df.loc[rows, list(mem)].to_numpy(float).mean(axis=1)
-        for q in qs:
+        for q, arr in qs.items():
             cols = [quantile_columns(df, m)[q] for m in mem]
-            qs[q][rows] = df.loc[rows, cols].to_numpy(float).mean(axis=1)
+            arr[rows] = df.loc[rows, cols].to_numpy(float).mean(axis=1)
     df[name] = point
     df.attrs["combination_members"] = [list(s) for s in sets]
     for q, v in qs.items():

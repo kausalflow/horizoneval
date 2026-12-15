@@ -38,7 +38,7 @@ Missing history values are filled with the last observed value.
 import numpy as np
 import pandas as pd
 
-from horizoneval.frame import FrameError, KEYS, windows
+from horizoneval.frame import KEYS, FrameError, windows
 
 CLASSICS = ["naive", "drift", "last_change", "mean", "seasonal_naive", "seasonal_drift"]
 RUNGS = ["ladder_naive", "ladder_classic", "ladder_linear"]
@@ -70,7 +70,7 @@ def nats_to_percent(x: float) -> float:
 
 def classics(Y: np.ndarray, h: int, period: int) -> dict[str, np.ndarray]:
     """Point forecasts (N, h) of the grade-0 classics (no fitted constant beyond a mean or a slope)."""
-    N, n = Y.shape
+    _N, n = Y.shape
     k = np.arange(1, h + 1)
     last = Y[:, -1:]
     out = {"naive": np.repeat(last, h, axis=1),
@@ -115,7 +115,7 @@ def lag_sets(period: int, n: int) -> dict[str, tuple[int, np.ndarray]]:
     if period > 1:
         m = period
         sets.update({f"ar{p}_sdiff{m}": (m, np.arange(1, p + 1)) for p in (4, 8, 16)})
-        around = lambda c, w=2: np.arange(max(1, c - w), c + w + 1)  # noqa: E731
+        around = lambda c, w=2: np.arange(max(1, c - w), c + w + 1)
         dil = np.unique(np.concatenate([np.arange(1, 9), around(m), around(2 * m)]))
         sets[f"dilated_{m}"] = (1, dil)
         sets[f"dilated_{m}_week"] = (1, np.unique(np.concatenate([dil, around(7 * m)])))
@@ -270,7 +270,7 @@ def rungs(forecasts: pd.DataFrame, train: pd.DataFrame, meta: pd.DataFrame, cont
         cl = classics(Ht, h, period)
         classic_fc = _pick(cl, names, choice[rows])
         lin = {"classic": classic_fc}
-        for c in set(cnames[b] for b in best) - {"classic"}:
+        for c in {cnames[b] for b in best} - {"classic"}:
             lin[c] = ar_forecast(Ht, h, *cands[c])
         linear_fc = np.stack([lin[cnames[best[k]]][:, k] for k in range(h)], axis=1)
         d = w.df[KEYS].copy()
@@ -395,7 +395,7 @@ def flags(lad: dict) -> list[dict]:
     out = []
     r, m = lad["rungs"], lad["models"]
     for ds_name, i in lad["datasets"].items():
-        def add(flag, severity, message, **values):
+        def add(flag, severity, message, ds_name=ds_name, **values):
             out.append({"dataset": ds_name, "flag": flag, "severity": severity, "message": message, "values": values})
 
         if "skipped" in i:

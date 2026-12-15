@@ -17,12 +17,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from horizoneval.frame import FrameError, scales, standardize, validate, windows
 from horizoneval import choose
-from horizoneval.metrics import cost as cost_of, scores, step_errors
+from horizoneval.checks import preflight
+from horizoneval.frame import FrameError, scales, standardize, validate, windows
+from horizoneval.metrics import cost as cost_of
+from horizoneval.metrics import scores, step_errors
 from horizoneval.prediction import Prediction
 from horizoneval.selection import COMBINATION, bucket_label, buckets, combination_frame
-from horizoneval.checks import preflight
 from horizoneval.settings import settings as settings_of
 from horizoneval.stats import comparisons, friedman_nemenyi
 
@@ -297,7 +298,7 @@ def evaluate(forecasts: pd.DataFrame, train: pd.DataFrame | None = None, *, mode
            "windows": int(forecasts["cutoff"].nunique()), "rank_by": rank_by,
            "series_sha256_16": hashlib.sha256("\n".join(sorted(map(str, forecasts["unique_id"].unique())))
                                               .encode()).hexdigest()[:16],
-           "datasets": {d: {"series": int(len(g)), "period": int(g["period"].iloc[0])}
+           "datasets": {d: {"series": len(g), "period": int(g["period"].iloc[0])}
                         for d, g in meta.groupby("dataset")},
            "forecasts_sha256_16": fingerprint(forecasts),
            "train_sha256_16": fingerprint(train) if train is not None else None,
