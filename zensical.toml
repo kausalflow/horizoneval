@@ -11,6 +11,7 @@ nav = [
   { "Home" = "index.md" },
   { "See it work" = "tour.md" },
   { "Quickstart" = "quickstart.md" },
+  { "The workflow" = "workflow.md" },
   { "Understand the results" = [
     { "Choosing a forecast" = "explain/choosing.md" },
     { "How the evaluation works" = "explain/evaluation.md" },
