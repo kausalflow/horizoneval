@@ -30,6 +30,7 @@ nav = [
     { "Command line" = "reference/cli.md" },
     { "Forecast frame" = "reference/frame.md" },
     { "Outputs of a run" = "reference/outputs.md" },
+    { "Result versions" = "reference/versions.md" },
     { "Python API" = "reference/api.md" },
   ] },
 ]

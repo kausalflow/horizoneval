@@ -179,7 +179,7 @@ def ladder_chart(rungs: pd.DataFrame) -> str:
 
 def explain_demo(run: Path) -> str:
     """The run's own plain-language answer, and the checker catching a number a draft made up."""
-    ex = json.loads((run / "explanation.json").read_text())
+    ex = json.loads(next(p for p in (run / "explanation.horizoneval.json", run / "explanation.json") if p.exists()).read_text())
     answer = next(a for a in ex["answer"] if a.startswith("(all)")).replace("(all): ", "")
     seg = next((a for a in ex["answer"] if "per segment" in a), "")
     draft = ("Seasonal naive is the best choice overall, with probability 1.00, and it has about 86% less squared "

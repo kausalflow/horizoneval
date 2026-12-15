@@ -113,7 +113,7 @@ the ones with missing values, within one part in a million. Runs: `results/repli
 
 One tool registry (`horizoneval.tools`) behind every front door: `horizoneval-mcp` (MCP server, `mcp` extra), the
 Agent Skill in `skills/horizoneval/`, `--json` on the command line, and function-calling definitions
-(`tools.definitions("anthropic" | "openai")`). All return the same versioned `result.json` document; a test checks
+(`tools.definitions("anthropic" | "openai")`). All return the same versioned `result.horizoneval.json` document; a test checks
 they are byte-identical. See [docs/guides/ai-assistants.md](docs/guides/ai-assistants.md).
 
 ## Add a forecaster
@@ -185,7 +185,7 @@ Add a suite in `src/horizoneval/data/__init__.py`.
 | `ranks.json` | Friedman test and Nemenyi critical difference |
 | `decision.json`, `confidence.csv` | which model to choose, the models the data cannot rule out, every pair tested, per-horizon winners, probability of best, expected loss, winner's curse, segments |
 | `ladder.json`, `ladder_rungs.csv`, `ladder_models.csv` | with `--ladder`: where each model's skill comes from |
-| `explanation.json` | what an AI assistant needs to explain the run: answer, how to read it, caveats, trust, quotable facts (`horizoneval explain`) |
+| `explanation.horizoneval.json` | what an AI assistant needs to explain the run: answer, how to read it, caveats, trust, quotable facts (`horizoneval explain`) |
 | `config.json` | settings, dataset fingerprints, failures |
 | `report.html` | everything above as one static page, light and dark |
 

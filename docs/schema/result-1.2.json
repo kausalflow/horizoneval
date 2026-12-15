@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kausalflow.com/horizoneval/schema/result-1.2.json",
+  "title": "horizoneval result",
+  "description": "One evaluation of forecasts: which model to choose, how sure that is, every score, and how it was computed.",
+  "type": "object",
+  "required": ["horizoneval_result", "verdict", "choice", "confidence", "leaderboard", "summary", "checks", "failures", "run", "status"],
+  "properties": {
+    "$schema": {"type": "string", "description": "URL of this schema, for editors and validators"},
+    "status": {
+      "type": "object",
+      "description": "whether the choice may be acted on, as fields: ok (act on it), caution (a best guess; say why), do_not_use (the scores mislead). Read this before the verdict.",
+      "required": ["level", "act_on_choice", "reasons", "datasets"],
+      "properties": {
+        "level": {"enum": ["ok", "caution", "do_not_use"]},
+        "act_on_choice": {"type": "boolean", "description": "true only when level is ok"},
+        "reasons": {"type": "array", "items": {"type": "object", "required": ["code", "severity", "message", "dataset", "models"],
+                    "properties": {"code": {"type": "string"}, "severity": {"enum": ["stop", "caution"]},
+                                   "dataset": {"type": ["string", "null"]}, "models": {"type": "array", "items": {"type": ["string", "null"]}},
+                                   "message": {"type": "string"}}}},
+        "datasets": {"type": "object", "additionalProperties": {"type": "object", "required": ["model", "verified", "tied_with"],
+                     "properties": {"model": {"type": "string"}, "verified": {"type": "boolean"}, "tied_with": {"type": "array", "items": {"type": "string"}}}}}
+      }
+    },
+    "horizoneval_result": {"const": "1.2", "description": "version of this contract"},
+    "verdict": {"type": "array", "items": {"type": "string"}, "description": "the decision in plain language, one line per dataset, plus segment and cost notes"},
+    "choice": {
+      "type": "object",
+      "description": "per dataset (and '(all)' when several): the model to choose",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["model", "p_best", "expected_loss_rel", "verdict"],
+        "properties": {
+          "model": {"type": "string"},
+          "p_best": {"type": ["number", "null"], "minimum": 0, "maximum": 1, "description": "probability that it is the best model, from a bootstrap over series"},
+          "expected_loss_rel": {"type": ["number", "null"], "description": "how much worse than the best it is on average over the bootstrap"},
+          "claim": {"type": ["object", "null"], "description": "winner against runner-up, verified by simulating equally good forecasters"},
+          "winners_curse": {"type": ["object", "null"], "description": "honest score of choosing this way on data the choice was not made on"},
+          "selection": {
+            "type": ["object", "null"],
+            "description": "systematic selection: the model confidence set (models the data cannot rule out), the pick inside it and the rule used, every pair of models tested with Holm's correction, Friedman/Nemenyi ranks over series, the honest score of choosing this way, and per-horizon winners",
+            "required": ["pick", "rule", "set", "dropped", "alpha", "pairs"],
+            "properties": {
+              "pick": {"type": "string"},
+              "rule": {"enum": ["simplest", "your preference", "lowest loss"]},
+              "best_estimate": {"type": "string", "description": "the model with the lowest backtest loss"},
+              "set": {"type": "array", "items": {"type": "string"}, "description": "contains the best model with probability 1 - alpha"},
+              "dropped": {"type": "array", "items": {"type": "string"}},
+              "alpha": {"type": "number"},
+              "mcs_p_value": {"type": "object", "additionalProperties": {"type": ["number", "null"]}},
+              "pairs": {"type": "array", "items": {"type": "object", "required": ["a", "b", "mean_diff", "p", "p_holm", "better"]}},
+              "ranks": {"type": "object"},
+              "honest": {"type": ["object", "null"]},
+              "horizons": {"type": ["object", "null"]},
+              "tolerance": {"type": ["number", "null"], "description": "relative loss within which a model counts as practically as good as the best"},
+              "practically_as_good": {"type": ["object", "null"], "description": "per model: probability that its loss is within the tolerance of the best"},
+              "beats_reference": {"type": ["object", "null"], "description": "models shown to beat the reference (Romano-Wolf stepwise test, familywise error 5%) and spa_p, Hansen's p value that none does"}
+            }
+          },
+          "verdict": {"type": "string"}
+        }
+      }
+    },
+    "confidence": {"type": "array", "items": {"type": "object", "required": ["model", "dataset", "p_best"]}},
+    "segments": {"type": ["object", "null"]},
+    "combination": {"type": ["object", "null"], "description": "the combination forecast (mean of the set's members, chosen without the data it forecasts): its column name and the members used in each round"},
+    "cost_disagreement": {"type": "array", "items": {"type": "object"}},
+    "leaderboard": {"type": "array", "items": {"type": "object", "required": ["model"]}},
+    "summary": {"type": "array", "items": {"type": "object", "required": ["model", "dataset"]}},
+    "checks": {"type": "array", "items": {"type": "object", "required": ["check", "severity", "message"],
+               "properties": {"severity": {"enum": ["error", "warning", "info"]}}}},
+    "failures": {"type": "object", "additionalProperties": {"type": "string"}},
+    "ladder": {
+      "type": "object",
+      "description": "present when the ladder was asked for: each model's skill over repeating the last value split into a simple rule (F), a linear model fitted on the history (L) and what is left beyond linear, with the verdict of the naive-forecaster paper's decision rule",
+      "required": ["rungs", "models", "credited", "datasets", "flags", "text"],
+      "properties": {
+        "rungs": {"type": "array", "items": {"type": "object", "required": ["dataset", "group", "F", "L"]}},
+        "models": {"type": "array", "items": {"type": "object", "required": ["dataset", "model", "group", "total", "beyond_linear"]}},
+        "credited": {"type": "object", "additionalProperties": {"type": "object", "additionalProperties": {"enum": ["beyond linear", "no better than linear", "not shown"]}}},
+        "datasets": {"type": "object"},
+        "flags": {"type": "array", "description": "sanity checks: warning = read with this caveat, info = an independent check that agrees, error = no ladder", "items": {"type": "object", "required": ["dataset", "flag", "severity", "message", "values"], "properties": {"severity": {"enum": ["info", "warning", "error"]}}}},
+        "text": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "run": {
+      "type": "object",
+      "required": ["decide_by", "smape_zero", "settings_sha256_16", "forecasts_sha256_16"],
+      "properties": {
+        "decide_by": {"type": "string"},
+        "smape_zero": {"enum": ["zero", "skip"]},
+        "settings_sha256_16": {"type": "string"},
+        "protocol_sha256_16": {"type": "string"},
+        "forecasts_sha256_16": {"type": "string"},
+        "series_sha256_16": {"type": "string", "description": "fingerprint of the set of series: the same question asked again"}
+      }
+    }
+  }
+}

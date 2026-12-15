@@ -34,6 +34,8 @@ def main(argv=None):
     ck = sub.add_parser("check", help="pre-flight checks on a forecast frame, without scoring it")
     ck.add_argument("forecasts")
     ck.add_argument("--train", default=None)
+    ck.add_argument("--period", type=int, default=None, help="seasonal period you will score with (checks the "
+                    "history does not repeat at another one)")
     ck.add_argument("--json", action="store_true", help="print the checks as JSON (horizoneval.tools 'check')")
     df = sub.add_parser("diff", help="say why two run folders disagree: every setting that differs, and the scores it moved")
     df.add_argument("run_a")
@@ -55,7 +57,11 @@ def main(argv=None):
                     "pinball:0.95; it decides the choice")
     sc.add_argument("--smape-zero", default="zero", choices=["zero", "skip"],
                     help="sMAPE where truth and forecast are both 0: zero (M4, utilsforecast) or skip (gluonts)")
-    sc.add_argument("--json", action="store_true", help="print the result document (result.json) instead of a table")
+    sc.add_argument("--json", action="store_true", help="print the result document (result.horizoneval.json) instead of a table")
+    sc.add_argument("--no-strict", action="store_true", help="score even when the scores would mislead (look-ahead, "
+                    "truth that disagrees with the history, an unstated seasonal period); the result says do_not_use")
+    sc.add_argument("--max-rows", type=int, default=None, help="refuse forecast tables with more rows than this "
+                    "(default 2,000,000)")
     sc.add_argument("--segment", default=None, help="column of --series whose groups may deserve different models")
     sc.add_argument("--ladder", action="store_true", help="say where each model's skill comes from: a simple rule, "
                     "a linear model fitted on the history, or beyond linear (needs --train)")
@@ -101,11 +107,13 @@ def main(argv=None):
         from horizoneval.checks import preflight, summary
         from horizoneval.frame import read
 
-        found = preflight(read(a.forecasts), read(a.train) if a.train else None)
+        found = preflight(read(a.forecasts), read(a.train) if a.train else None, period=a.period,
+                          period_stated=a.period is not None)
         if a.json:
             from horizoneval import tools
 
-            print(tools.call_json("check", {k: v for k, v in dict(forecasts=a.forecasts, train=a.train).items() if v}))
+            print(tools.call_json("check", {k: v for k, v in dict(forecasts=a.forecasts, train=a.train,
+                                                                  period=a.period).items() if v}))
             raise SystemExit(1 if any(c["severity"] == "error" for c in found) else 0)
         print(summary(found))
         for c in found:
@@ -164,17 +172,22 @@ def main(argv=None):
         from horizoneval import tools
 
         out = a.out or f"results/{time.strftime('%Y%m%d-%H%M%S')}"
-        res = tools.call("score", {k: v for k, v in dict(
-            forecasts=a.forecasts, train=a.train, series=a.series, period=a.period, dataset=a.dataset,
-            reference=a.reference, cost=a.cost, segment=a.segment, smape_zero=a.smape_zero, ladder=a.ladder or None,
-            prefer=(a.prefer if a.prefer in (None, "simplest") else a.prefer.split(",")),
-            combine=False if a.no_combine else None, tolerance=a.tolerance, out=out).items()
-            if v is not None})
+        try:
+            res = tools.call("score", {k: v for k, v in dict(
+                forecasts=a.forecasts, train=a.train, series=a.series, period=a.period, dataset=a.dataset,
+                reference=a.reference, cost=a.cost, segment=a.segment, smape_zero=a.smape_zero, ladder=a.ladder or None,
+                prefer=(a.prefer if a.prefer in (None, "simplest") else a.prefer.split(",")),
+                combine=False if a.no_combine else None, tolerance=a.tolerance, out=out,
+                strict=False if a.no_strict else None, max_rows=a.max_rows).items() if v is not None})
+        except tools.Refused as e:
+            raise SystemExit(f"horizoneval: refused: {e}")
         if a.json:
             print(tools.dumps(res))
             return
         with pd.option_context("display.width", 160, "display.float_format", "{:.3f}".format):
             print(pd.DataFrame(res["leaderboard"]).to_string(index=False))
+        st = res["status"]
+        print(f"\nstatus: {st['level']}" + "".join(f"\n- {r['message']}" for r in st["reasons"]))
         print("\n" + "\n".join(res["verdict"]))
         if "ladder" in res:
             print("\nWhere the skill comes from:\n" + "\n".join(res["ladder"]["text"]))

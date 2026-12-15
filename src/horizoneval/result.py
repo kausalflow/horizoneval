@@ -1,6 +1,6 @@
 """The result contract: one versioned JSON document per evaluation, the same from every entry point.
 
-The Python API (`to_result(ev)`), the run folder (`result.json`), the command line (`horizoneval score --json`), the
+The Python API (`to_result(ev)`), the run folder (`result.horizoneval.json`), the command line (`horizoneval score --json`), the
 tool registry (`horizoneval.tools`) and the MCP server (`horizoneval-mcp`) all return this document, serialised by
 `dumps`, so an AI assistant, a script and a person reading the report see the same numbers. It is validated against
 `schema/result.schema.json`; RESULT_VERSION changes when a field changes meaning or disappears.
@@ -12,14 +12,18 @@ byte-identical document wherever they are scored.
 import json
 import math
 from importlib import resources
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-RESULT_VERSION = "1.1"  # 1.1: choice.model is the pick of the systematic selection; choice.selection added
+RESULT_VERSION = "1.2"  # see docs/reference/versions.md for what changed in each version
+RESULT_FILE = "result.horizoneval.json"   # in every run folder; *.horizoneval.json are horizoneval's documents
+LEGACY_FILES = ("result.json",)            # read, never written (runs from before 1.2)
+SCHEMA_URL = f"https://kausalflow.com/horizoneval/schema/result-{RESULT_VERSION}.json"
 CHECKS_VERSION = "1.0"
 _RUN_KEYS = ["decide_by", "rank_by", "reference", "smape_zero", "cost", "h", "windows", "datasets", "models",
-             "missing_targets", "settings_sha256_16", "protocol_sha256_16", "forecasts_sha256_16", "train_sha256_16"]
+             "missing_targets", "series_sha256_16", "settings_sha256_16", "protocol_sha256_16", "forecasts_sha256_16", "train_sha256_16"]
 _DROP_COLUMNS = ("seconds",)  # run times differ between machines and runs
 
 
@@ -82,7 +86,26 @@ def to_result(ev) -> dict:
         from horizoneval.ladder import to_json
 
         doc["ladder"] = to_json(ev.ladder)
-    return json.loads(dumps(doc))
+    doc = json.loads(dumps(doc))
+    from horizoneval.status import status
+
+    doc["status"] = status(doc)
+    doc["$schema"] = SCHEMA_URL
+    return doc
+
+
+def path_of(run) -> Path:
+    """The result file of a run folder: result.horizoneval.json, or result.json in runs from before 1.2."""
+    run = Path(run)
+    for name in (RESULT_FILE, *LEGACY_FILES):
+        if (run / name).exists():
+            return run / name
+    raise FileNotFoundError(f"no {RESULT_FILE} (or {', '.join(LEGACY_FILES)}) in {run}")
+
+
+def read(run) -> dict:
+    """The result document of a run folder, whichever name it was written under."""
+    return json.loads(path_of(run).read_text())
 
 
 def schema() -> dict:

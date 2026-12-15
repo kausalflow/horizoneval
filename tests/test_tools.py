@@ -39,7 +39,7 @@ def test_every_path_returns_the_same_document(files, tmp_path):
     python = dumps(to_result(evaluate(read(files / "cv.csv"), read(files / "train.parquet"), period=PERIOD,
                                       reference="Naive")))
     registry = tools.call_json("score", _args(files, out=str(tmp_path / "run")))
-    folder = (tmp_path / "run" / "result.json").read_text().strip()
+    folder = (tmp_path / "run" / "result.horizoneval.json").read_text().strip()
     cli = _cli(["score", str(files / "cv.csv"), "--train", str(files / "train.parquet"), "--period", str(PERIOD),
                 "--reference", "Naive", "--out", str(tmp_path / "cli"), "--json"])
     assert python == registry == folder == cli
@@ -56,14 +56,20 @@ def test_the_mcp_server_returns_the_same_document(files):
     from horizoneval.mcp_server import build_server
 
     async def run():
-        async with Client(build_server()) as client:
+        async with Client(build_server(root=files)) as client:
             listed = await client.list_tools()
             names = {t.name for t in listed.tools}
             res = await client.call_tool("score", _args(files))
-            bad = await client.call_tool("score", {"forecasts": "/no/such/file.csv"})
-            return names, res, bad
+            bad = await client.call_tool("score", {"forecasts": str(files / "no-such-file.csv")})
+            outside = await client.call_tool("read_result", {"run": "/etc"})
+            escape = await client.call_tool("check", {"forecasts": "../../etc/passwd"})
+            return names, res, bad, outside, escape, listed
 
-    names, res, bad = anyio.run(run)
+    names, res, bad, outside, escape, listed = anyio.run(run)
+    assert outside.is_error and "outside the folder" in outside.content[0].text
+    assert escape.is_error and "outside the folder" in escape.content[0].text
+    hints = {t.name: t.annotations.read_only_hint for t in listed.tools}
+    assert hints["score"] is False and all(v for k, v in hints.items() if k != "score")
     assert names == set(tools.TOOLS)
     assert res.content[0].text == tools.call_json("score", _args(files))
     assert res.structured_content == tools.call("score", _args(files))

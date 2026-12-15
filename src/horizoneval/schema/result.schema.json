@@ -1,12 +1,28 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://kausalflow.com/horizoneval/schema/result-1.1.json",
+  "$id": "https://kausalflow.com/horizoneval/schema/result-1.2.json",
   "title": "horizoneval result",
   "description": "One evaluation of forecasts: which model to choose, how sure that is, every score, and how it was computed.",
   "type": "object",
-  "required": ["horizoneval_result", "verdict", "choice", "confidence", "leaderboard", "summary", "checks", "failures", "run"],
+  "required": ["horizoneval_result", "verdict", "choice", "confidence", "leaderboard", "summary", "checks", "failures", "run", "status"],
   "properties": {
-    "horizoneval_result": {"const": "1.1", "description": "version of this contract"},
+    "$schema": {"type": "string", "description": "URL of this schema, for editors and validators"},
+    "status": {
+      "type": "object",
+      "description": "whether the choice may be acted on, as fields: ok (act on it), caution (a best guess; say why), do_not_use (the scores mislead). Read this before the verdict.",
+      "required": ["level", "act_on_choice", "reasons", "datasets"],
+      "properties": {
+        "level": {"enum": ["ok", "caution", "do_not_use"]},
+        "act_on_choice": {"type": "boolean", "description": "true only when level is ok"},
+        "reasons": {"type": "array", "items": {"type": "object", "required": ["code", "severity", "message", "dataset", "models"],
+                    "properties": {"code": {"type": "string"}, "severity": {"enum": ["stop", "caution"]},
+                                   "dataset": {"type": ["string", "null"]}, "models": {"type": "array", "items": {"type": ["string", "null"]}},
+                                   "message": {"type": "string"}}}},
+        "datasets": {"type": "object", "additionalProperties": {"type": "object", "required": ["model", "verified", "tied_with"],
+                     "properties": {"model": {"type": "string"}, "verified": {"type": "boolean"}, "tied_with": {"type": "array", "items": {"type": "string"}}}}}
+      }
+    },
+    "horizoneval_result": {"const": "1.2", "description": "version of this contract"},
     "verdict": {"type": "array", "items": {"type": "string"}, "description": "the decision in plain language, one line per dataset, plus segment and cost notes"},
     "choice": {
       "type": "object",
@@ -75,7 +91,8 @@
         "smape_zero": {"enum": ["zero", "skip"]},
         "settings_sha256_16": {"type": "string"},
         "protocol_sha256_16": {"type": "string"},
-        "forecasts_sha256_16": {"type": "string"}
+        "forecasts_sha256_16": {"type": "string"},
+        "series_sha256_16": {"type": "string", "description": "fingerprint of the set of series: the same question asked again"}
       }
     }
   }

@@ -120,6 +120,6 @@ def test_ladder_through_every_front_door(tmp_path):
     with contextlib.redirect_stdout(buf):
         main(["score", str(tmp_path / "cv.csv"), "--train", str(tmp_path / "train.parquet"), "--ladder",
               "--out", str(tmp_path / "cli"), "--json"])
-    assert python == registry == buf.getvalue().strip() == (tmp_path / "run" / "result.json").read_text().strip()
+    assert python == registry == buf.getvalue().strip() == (tmp_path / "run" / "result.horizoneval.json").read_text().strip()
     assert (tmp_path / "run" / "ladder.json").exists() and "Where the skill comes from" in (
         tmp_path / "run" / "report.html").read_text()
