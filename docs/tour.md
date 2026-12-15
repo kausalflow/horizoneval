@@ -22,7 +22,7 @@ We have six kinds of series: a random walk, a noisy trend, a seasonal series wit
 how sure can we be?**
 
 Here horizoneval makes the forecasts itself. With your own forecasts you skip this step and hand over the table
-from statsforecast, TimeCopilot or anything else ([how](guides/score-forecasts.md)).
+from statsforecast, TimeCopilot, sktime, darts, GluonTS, Prophet or anything else ([how](guides/score-forecasts.md)).
 
 <div class="hz-stage"><b>2</b> Go back in time</div>
 

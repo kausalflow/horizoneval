@@ -51,6 +51,28 @@ def models_of(df: pd.DataFrame) -> list[str]:
     return [c for c in df.columns if c not in KEYS and _parse(c) is None]
 
 
+def standardize(df: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
+    """The frame as `evaluate` reads it, and the models whose point forecast was taken from their median.
+
+    Moves unique_id out of the index, turns non-string ids (categoricals, integers) into strings, and gives a
+    model that has quantiles but no point column (neuralforecast with MQLoss writes `<model>-median`) a point
+    column equal to its 0.5 quantile. A frame that needs none of this is returned as it is."""
+    d = df
+    if "unique_id" not in d.columns and "unique_id" in (d.index.names or []):
+        d = d.reset_index()
+    if "unique_id" in d.columns and not (d["unique_id"].dtype == object and
+                                         d["unique_id"].map(type).eq(str).all()):
+        d = d.assign(unique_id=d["unique_id"].astype(str))
+    derived = []
+    named = {p[0] for c in d.columns if (p := _parse(c))}
+    for m in sorted(named - set(d.columns)):
+        qc = quantile_columns(d, m)
+        if 0.5 in qc:
+            d = d.assign(**{m: d[qc[0.5]]})
+            derived.append(m)
+    return d, derived
+
+
 def quantile_columns(df: pd.DataFrame, model: str) -> dict[float, str]:
     """{level: column} of every quantile, interval or median column of `model`, sorted by level."""
     out = {}

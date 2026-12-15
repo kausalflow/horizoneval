@@ -48,7 +48,7 @@ from horizoneval import evaluate, Evaluation, FrameError, forecaster, available,
 
 ::: horizoneval.frame
     options:
-      members: [FrameError, validate, models_of, quantile_columns, read, to_intervals, windows, Windows]
+      members: [FrameError, standardize, validate, models_of, quantile_columns, read, to_intervals, windows, Windows]
 
 ## Scores
 
@@ -57,6 +57,10 @@ from horizoneval import evaluate, Evaluation, FrameError, forecaster, available,
 ## Formal comparisons
 
 ::: horizoneval.stats
+
+## Forecasts from other packages
+
+::: horizoneval.adapters
 
 ## Nixtla losses
 
