@@ -13,15 +13,48 @@ The marks are honest on purpose. This page is also the map we use to decide what
 | **Partly** | horizoneval helps, but you still do part of it by hand or with another tool. |
 | **Gap** | horizoneval does not do this yet. The page says what you can do meanwhile. |
 
-<div class="hz-flow" markdown>
-<div class="hz-flow-step"><b>1. Scope</b><span>what, how far ahead, what a miss costs</span><em class="hz-partly">Partly</em></div>
-<div class="hz-flow-arrow">→</div>
-<div class="hz-flow-step"><b>2. Make forecasters</b><span>invent, wrap, or use a package</span><em class="hz-partly">Partly</em></div>
-<div class="hz-flow-arrow">→</div>
-<div class="hz-flow-step"><b>3. Evaluate</b><span>replay the past, score every miss</span><em class="hz-built">Built</em></div>
-<div class="hz-flow-arrow">→</div>
-<div class="hz-flow-step"><b>4. Choose</b><span>which model, how sure</span><em class="hz-built">Built</em></div>
-</div>
+The diagram shows the four steps, the horizoneval modules in each one, and the gaps (red, dashed). The dotted arrow
+at the end is the loop you go round when new data arrives.
+
+```mermaid
+flowchart TB
+  subgraph S1["1. Scope: Partly"]
+    direction LR
+    s_cost["<b>cost=</b> · metrics.cost<br/>what a miss costs you"]
+    s_ser["<b>period= · segment=</b><br/>series table: seasons, groups"]
+    s_ref["<b>reference=</b><br/>the yardstick model"]
+    s_gap["GAP<br/>no data profile, no season detection,<br/>no advice on how many windows"]:::gap
+    s_cost ~~~ s_ser ~~~ s_ref ~~~ s_gap
+  end
+  subgraph S2["2. Make forecasters: Partly"]
+    direction LR
+    c_base["<b>baselines</b><br/>naive, seasonal naive, drift, mean"]
+    c_own["<b>registry · models/</b><br/>your own f(Y, h, period)"]
+    c_tsfm["<b>tsfm</b><br/>foundation models via TimeCopilot"]
+    c_pkg["<b>adapters.from_*</b><br/>statsforecast … Prophet backtests"]
+    c_gap["GAP<br/>backtest your forecaster on your data,<br/>outside inputs, counting tuning"]:::gap
+    c_base ~~~ c_own ~~~ c_tsfm ~~~ c_pkg ~~~ c_gap
+  end
+  subgraph S3["3. Evaluate: Built"]
+    direction LR
+    e_frame["<b>frame · checks</b><br/>one table, pre-flight checks"]
+    e_eval["<b>evaluate · metrics</b><br/>one scoring path"]
+    e_stats["<b>stats · ladder · settings</b><br/>is it real? where is the skill?"]
+    e_out["<b>report · result · tools · explain</b><br/>report.html, result.json, MCP"]
+    e_frame --> e_eval --> e_stats --> e_out
+  end
+  subgraph S4["4. Choose: Built, then Gap"]
+    direction LR
+    p_choose["<b>choose · verify</b><br/>probability of best,<br/>winner's curse, groups"]
+    p_sel["<b>model selection</b> (in review)<br/>confidence set, per horizon,<br/>combination"]:::review
+    p_gap["GAP<br/>from choice to forecast,<br/>watching after deploy"]:::gap
+    p_choose ~~~ p_sel ~~~ p_gap
+  end
+  S1 --> S2 --> S3 --> S4
+  S4 -. "new data arrives" .-> S3
+  classDef gap fill:#fde8e7,stroke:#b42318,stroke-width:1.5px,stroke-dasharray:5 3,color:#7a271a
+  classDef review fill:#fff6db,stroke:#b54708,color:#7a2e0e
+```
 
 ## The map at a glance
 
