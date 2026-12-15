@@ -6,7 +6,7 @@ Factories keep heavy models (checkpoints, GPUs) from loading until a benchmark a
 
 import importlib
 import pkgutil
-from typing import Callable
+from collections.abc import Callable
 
 import numpy as np
 
@@ -42,9 +42,9 @@ def _discover() -> None:
     if _DISCOVERED:
         return
     _DISCOVERED = True
-    import horizoneval.baselines  # noqa: F401
-    import horizoneval.tsfm  # noqa: F401
+    import horizoneval.baselines
     import horizoneval.models
+    import horizoneval.tsfm
 
     for mod in pkgutil.iter_modules(horizoneval.models.__path__):
         if not mod.name.startswith("_"):

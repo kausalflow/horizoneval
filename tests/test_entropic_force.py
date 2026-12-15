@@ -3,8 +3,8 @@ import pytest
 
 pytest.importorskip("torch")
 
-from horizoneval.models.entropic_force import EFNN, EFNNMLP, window_scale, windows  # noqa: E402
-from horizoneval.registry import load  # noqa: E402
+from horizoneval.models.entropic_force import EFNN, EFNNMLP, window_scale, windows
+from horizoneval.registry import load
 
 
 def test_windows_are_scaled_by_last_value_and_naive_error():

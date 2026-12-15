@@ -15,6 +15,8 @@ Three registered variants reproduce the paper's ablation (model comparison and e
 Needs the `physics` extra (torch). Plain torch replaces PyTorch Lightning; the network and loss are unchanged.
 """
 
+import itertools
+
 import numpy as np
 
 from horizoneval.registry import forecaster
@@ -75,7 +77,7 @@ class EntropicForecaster:
         class EFNN(nn.Module):
             def __init__(self, dims):
                 super().__init__()
-                self.layers = nn.ModuleList(nn.Linear(a, b) for a, b in zip(dims[:-1], dims[1:]))
+                self.layers = nn.ModuleList(nn.Linear(a, b) for a, b in itertools.pairwise(dims))
                 self.norms = nn.ModuleList(nn.BatchNorm1d(b) for b in dims[1:])
                 self.out = nn.Linear(dims[-1], h)
 
@@ -101,7 +103,7 @@ class EntropicForecaster:
         torch = self.torch
         torch.manual_seed(self.seed)
         rng = np.random.default_rng(self.seed)
-        N, n = Y.shape
+        _N, n = Y.shape
         L = self.lags(n, h, period)
         if L < 2:  # too little history for even one (input, target) window with a difference: fall back to naive
             return np.repeat(Y[:, -1:], h, axis=1).astype(float)

@@ -1,20 +1,17 @@
 """Systematic model selection: simulations with a known answer, exact small cases, and end-to-end behaviour."""
 
 import numpy as np
-import pandas as pd
+from test_choose import oracle_frames
+from test_frame import PERIOD, nixtla_frames
 
 from horizoneval import evaluate, selection, verify
 from horizoneval.result import RESULT_VERSION, to_result
 from horizoneval.stats import two_way_p
 
-from test_choose import oracle_frames
-from test_frame import PERIOD, nixtla_frames
-
-
 # ---- simulations with a known answer -------------------------------------------------------------------------------
 
 def test_the_set_keeps_equally_good_models_about_90_percent_of_the_time():
-    for kw in (dict(W=1), dict(W=3), dict(W=10, shock=0.2)):  # shock: a bad cutoff for one model, shared by all series
+    for kw in ({"W": 1}, {"W": 3}, {"W": 10, "shock": 0.2}):  # shock: a bad cutoff for one model, shared by all series
         r = verify.mcs_coverage(n_sims=150, **kw)
         assert r["keeps_all"] >= 0.82, (kw, r)
 

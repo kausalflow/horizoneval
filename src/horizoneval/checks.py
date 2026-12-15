@@ -13,7 +13,7 @@ that are the same model. `preflight` looks for each and says what it found, in p
 import numpy as np
 import pandas as pd
 
-from horizoneval.frame import FrameError, KEYS, models_of, quantile_columns, validate
+from horizoneval.frame import FrameError, quantile_columns, validate
 
 
 def _row(check, severity, message, model=None, share=None):
@@ -158,8 +158,7 @@ def preflight(forecasts: pd.DataFrame, train: pd.DataFrame | None = None, models
             out.append(_row("seasonality_unstated", "warning" if period_stated else "error",
                             msg + ("" if period_stated else ", or period=1 if the series really are not seasonal"),
                             share=a))
-    win = d.groupby(["unique_id", "cutoff"]).size().reset_index()
-    n_series, n_windows = d["unique_id"].nunique(), win.groupby("unique_id").size().max()
+    n_series = d["unique_id"].nunique()
     if n_series < 10:
         out.append(_row("few_series", "info", f"only {n_series} series: differences between models will rarely be "
                         "significant"))

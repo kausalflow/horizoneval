@@ -187,7 +187,7 @@ def explain_demo(run: Path) -> str:
     with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as fh:
         fh.write(draft)
     res = subprocess.run([sys.executable, "-m", "horizoneval.cli", "explain", str(run), "--check", fh.name],
-                         capture_output=True, text=True, cwd=ROOT)
+                         capture_output=True, text=True, cwd=ROOT, check=False)
     Path(fh.name).unlink()
     check = json.loads(res.stdout.strip().splitlines()[-1])
     marked = esc(draft)

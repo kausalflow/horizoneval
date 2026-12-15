@@ -51,8 +51,8 @@ def _line_chart(df: pd.DataFrame, models: list[str], w=320, h=180, pad=28) -> st
     """Scaled absolute error by forecast step, one line per model."""
     xs, ys = df["step"], df["mase"]
     x0, x1, y0, y1 = xs.min(), max(xs.max(), xs.min() + 1), 0.0, ys.max() * 1.05 or 1
-    sx = lambda x: pad + (x - x0) / (x1 - x0) * (w - pad - 8)  # noqa: E731
-    sy = lambda y: h - pad + 8 - (y - y0) / (y1 - y0) * (h - pad)  # noqa: E731
+    sx = lambda x: pad + (x - x0) / (x1 - x0) * (w - pad - 8)
+    sy = lambda y: h - pad + 8 - (y - y0) / (y1 - y0) * (h - pad)
     parts = [f'<line x1="{pad}" y1="{sy(0)}" x2="{w - 8}" y2="{sy(0)}" stroke="var(--line)"/>']
     for t in [0.0, y1 / 2, y1 / 1.05]:
         parts.append(f'<text x="2" y="{sy(t) + 3}">{t:.2f}</text>')
@@ -78,8 +78,8 @@ def write_report(run_dir) -> Path:
     ref = cfg["reference"]
 
     skill_cls = {"mean_skill": lambda v: "good" if v > 0 else "bad" if v < 0 else ""}
-    out = [f"<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
-           f"<title>Forecast benchmark</title><style>{CSS}</style></head><body>",
+    out = [(f"<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
+           f"<title>Forecast benchmark</title><style>{CSS}</style></head><body>"),
            f"<h1>Forecast benchmark</h1><p class=muted>{html.escape(run_dir.name)} · {cfg.get('created', '')} · "
            + (f"h={cfg['h']}, {cfg['windows']} windows every {cfg['step']}, context {cfg['context']}, "
               f"{cfg['n_series']} series per dataset, seed {cfg['seed']}" if "context" in cfg else

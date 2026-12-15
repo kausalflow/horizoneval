@@ -112,8 +112,8 @@ def main(argv=None):
         if a.json:
             from horizoneval import tools
 
-            print(tools.call_json("check", {k: v for k, v in dict(forecasts=a.forecasts, train=a.train,
-                                                                  period=a.period).items() if v}))
+            print(tools.call_json("check", {k: v for k, v in {"forecasts": a.forecasts, "train": a.train,
+                                                                  "period": a.period}.items() if v}))
             raise SystemExit(1 if any(c["severity"] == "error" for c in found) else 0)
         print(summary(found))
         for c in found:
@@ -173,12 +173,12 @@ def main(argv=None):
 
         out = a.out or f"results/{time.strftime('%Y%m%d-%H%M%S')}"
         try:
-            res = tools.call("score", {k: v for k, v in dict(
-                forecasts=a.forecasts, train=a.train, series=a.series, period=a.period, dataset=a.dataset,
-                reference=a.reference, cost=a.cost, segment=a.segment, smape_zero=a.smape_zero, ladder=a.ladder or None,
-                prefer=(a.prefer if a.prefer in (None, "simplest") else a.prefer.split(",")),
-                combine=False if a.no_combine else None, tolerance=a.tolerance, out=out,
-                strict=False if a.no_strict else None, max_rows=a.max_rows).items() if v is not None})
+            res = tools.call("score", {k: v for k, v in {
+                "forecasts": a.forecasts, "train": a.train, "series": a.series, "period": a.period, "dataset": a.dataset,
+                "reference": a.reference, "cost": a.cost, "segment": a.segment, "smape_zero": a.smape_zero, "ladder": a.ladder or None,
+                "prefer": (a.prefer if a.prefer in (None, "simplest") else a.prefer.split(",")),
+                "combine": False if a.no_combine else None, "tolerance": a.tolerance, "out": out,
+                "strict": False if a.no_strict else None, "max_rows": a.max_rows}.items() if v is not None})
         except tools.Refused as e:
             raise SystemExit(f"horizoneval: refused: {e}")
         if a.json:

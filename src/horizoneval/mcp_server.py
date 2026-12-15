@@ -37,7 +37,7 @@ def build_server(root=None):
     async def call_tool(ctx, params):
         try:
             doc = await anyio.to_thread.run_sync(lambda: tools.call(params.name, params.arguments or {}, root=root))
-        except Exception as e:  # the assistant sees the reason and can fix its call
+        except Exception as e:  # noqa: BLE001 - the assistant sees the reason and can fix its call
             return types.CallToolResult(content=[types.TextContent(type="text", text=f"{type(e).__name__}: {e}")],
                                         is_error=True)
         return types.CallToolResult(content=[types.TextContent(type="text", text=tools.dumps(doc))],

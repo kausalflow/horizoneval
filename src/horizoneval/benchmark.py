@@ -81,11 +81,11 @@ def run(models, datasets, h=12, windows=5, step=None, context=256, n_series=30, 
     train = pd.concat([history(ds.Y, series_ids(ds)) for ds in loaded], ignore_index=True)
     series = pd.concat([pd.DataFrame({"unique_id": series_ids(ds), "dataset": ds.name, "period": ds.period or 1})
                         for ds in loaded], ignore_index=True)
-    config = dict(models=names, datasets={d.name: {"period": d.period, "shape": list(d.Y.shape),
+    config = {"models": names, "datasets": {d.name: {"period": d.period, "shape": list(d.Y.shape),
                                                    "sha256_16": fingerprint(d.Y)} for d in loaded},
-                  h=h, windows=windows, step=step, context=context, n_series=n_series, seed=seed,
-                  reference=reference, failures=failures, created=time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-                  python=platform.python_version())
+                  "h": h, "windows": windows, "step": step, "context": context, "n_series": n_series, "seed": seed,
+                  "reference": reference, "failures": failures, "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+                  "python": platform.python_version()}
     ev = evaluate_frame(fc, train, series=series, reference=reference, config=config, ladder=ladder)
     ev.leaderboard = ev.leaderboard.merge(pd.DataFrame(timings), on="model", how="left")
     if out:

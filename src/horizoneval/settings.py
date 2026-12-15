@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from horizoneval.frame import KEYS, quantile_columns
+from horizoneval.frame import quantile_columns
 
 CONVENTIONS = {
     "mase_scale": "in-sample MAE of the seasonal naive on the history up to each cutoff; pairs with a missing value "
@@ -110,8 +110,8 @@ def diff(a, b, metrics=("mase", "smape", "crps_scaled")) -> dict:
     if A is None or B is None:
         which = " and ".join(n for n, x in [("the first run", A), ("the second run", B)] if x is None)
         return {"same_settings": None, "causes": [], "moved": [], "text": [
-            f"Cannot compare settings: {which} recorded none (made before horizoneval recorded them). Re-score it "
-            "from its forecasts.parquet with `horizoneval score` to compare."]}
+            (f"Cannot compare settings: {which} recorded none (made before horizoneval recorded them). Re-score it "
+            "from its forecasts.parquet with `horizoneval score` to compare.")]}
     causes = []
 
     def add(key, where, va, vb):

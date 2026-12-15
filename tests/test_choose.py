@@ -4,12 +4,10 @@ utilsforecast, metamorphic tests (changes that must not, or must predictably, ch
 import numpy as np
 import pandas as pd
 import pytest
+from test_frame import PERIOD, nixtla_frames
 
 from horizoneval import choose, evaluate, verify
 from horizoneval.evaluate import fingerprint
-
-from test_frame import PERIOD, nixtla_frames
-
 
 # ---- simulations with a known answer -------------------------------------------------------------------------------
 
