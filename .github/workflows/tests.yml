@@ -21,3 +21,21 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - run: uv sync --python 3.12 --extra integrations
       - run: uv run pytest -q tests/test_adapters.py
+
+  # the package as pip users get it: the built wheel, installed with the newest dependencies (pandas 3 and so on),
+  # on the oldest and newest Python (src/ is not on the path, so the tests import the installed wheel)
+  package:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv build
+      - run: uvx twine check --strict dist/*
+      - run: |
+          uv venv /tmp/pkg --python ${{ matrix.python }}
+          VIRTUAL_ENV=/tmp/pkg uv pip install dist/*.whl pytest jsonschema utilsforecast
+          /tmp/pkg/bin/horizoneval --version
+          /tmp/pkg/bin/python -m pytest -q -p no:cacheprovider tests --ignore=tests/test_adapters.py
