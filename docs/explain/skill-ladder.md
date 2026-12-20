@@ -99,6 +99,28 @@ At one step ahead, the paper gives values read from the history alone, without f
 These are values to compare with, not ceilings: on nearly deterministic series (smooth physical systems) the linear
 gain has no finite bound.
 
+## How skill should fade with the step: the horizon law
+
+Repeating the last value misses by the sum of all the changes between now and the target step, so its error grows
+with the step. The part of that sum the past can predict stays bounded. So on a series whose changes have short
+memory, the best possible skill over repeating the last value fades like one over the step (the paper's Result 6):
+`step × skill` tends to a constant. On a series that keeps returning to its mean, skill tends to log 2 = 0.693 nats
+instead (forecasting the mean halves the error of a stale last value).
+
+horizoneval fits this law on the history of each dataset (an autoregression on the levels or on the changes,
+turned into its exact best-skill curve) and adds it to every ladder:
+
+- `ladder.horizon`: for the rungs and every model, skill per step with its standard error and `step × skill`, next to
+  `expected_best_linear`, the best linear skill the law expects at that step;
+- `ladder.datasets[...].horizon_law`: `regime` (stationary or integrated), `limit`, and `drift_share`.
+
+It drives three flags. `horizon_wrong_symmetry` marks a model that is worse than repeating the last value at the far
+steps: the law says the best skill there fades towards zero but never below it, so a persistent loss means the model
+assumes a trend, a mean reversion or a season that does not continue. `horizon_drift` says the law does not apply
+because a trend dominates the error of repeating the last value. `check_horizon` is an independent check, like the
+step-1 checks: the linear rung's measured skill per step against the law's curve (`values.agrees`). On nonlinear or
+nearly deterministic series the two differ, and the law is only a rough guide there.
+
 ## Checked against the paper
 
 `horizoneval replicate ladder` runs the paper's calibration case, series whose differences are AR(1) with
@@ -112,6 +134,10 @@ coefficient 0.5, with the exact optimal forecaster scored as a model, over 12 se
 | price of naivety, periodogram | 0.255 | 0.256 | biased down |
 | offset at steps 1 / 2–4 / 5+ | 0.001 / 0.014 / 0.033 | 0.008 / 0.027 / 0.046 | |
 | exact model credited beyond linear | 0 of 12 seeds | | never |
+
+`horizoneval paper` runs this together with the paper's other checkable predictions (the identity's symmetries,
+phase blindness, the horizon law) and diagnoses your own models with the same instrument: see
+[Test a model against the naive-forecaster paper](paper-benchmark.md).
 
 Our offsets are below the paper's, so the paper's thresholds are conservative here. The tests
 (`tests/test_ladder.py`) add a random walk, where every rung is zero, and the logistic map, whose spectrum is nearly

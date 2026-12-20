@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://kausalflow.com/horizoneval/schema/result-1.2.json",
+  "$id": "https://kausalflow.com/horizoneval/schema/result-1.3.json",
   "title": "horizoneval result",
   "description": "One evaluation of forecasts: which model to choose, how sure that is, every score, and how it was computed.",
   "type": "object",
@@ -22,7 +22,7 @@
                      "properties": {"model": {"type": "string"}, "verified": {"type": "boolean"}, "tied_with": {"type": "array", "items": {"type": "string"}}}}}
       }
     },
-    "horizoneval_result": {"const": "1.2", "description": "version of this contract"},
+    "horizoneval_result": {"const": "1.3", "description": "version of this contract"},
     "verdict": {"type": "array", "items": {"type": "string"}, "description": "the decision in plain language, one line per dataset, plus segment and cost notes"},
     "choice": {
       "type": "object",
@@ -80,7 +80,9 @@
         "credited": {"type": "object", "additionalProperties": {"type": "object", "additionalProperties": {"enum": ["beyond linear", "no better than linear", "not shown"]}}},
         "datasets": {"type": "object"},
         "flags": {"type": "array", "description": "sanity checks: warning = read with this caveat, info = an independent check that agrees, error = no ladder", "items": {"type": "object", "required": ["dataset", "flag", "severity", "message", "values"], "properties": {"severity": {"enum": ["info", "warning", "error"]}}}},
-        "text": {"type": "array", "items": {"type": "string"}}
+        "text": {"type": "array", "items": {"type": "string"}},
+        "horizon": {"type": "array", "description": "the horizon law (1.3): skill over repeating the last value at every step for the rungs and the models, next to the best linear skill the law expects from the history (expected_best_linear); the law's fit per dataset is in datasets.<name>.horizon_law",
+                    "items": {"type": "object", "required": ["dataset", "model", "step", "skill", "skill_se", "h_times_skill"]}}
       }
     },
     "run": {

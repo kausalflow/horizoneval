@@ -7,6 +7,18 @@ changes meaning or disappears breaks them quietly. Every such change gets a new 
 
 If you read results in your own code, check `horizoneval_result` first and refuse versions you do not know.
 
+## 1.3
+
+- New `ladder.horizon` (present when the ladder was asked for): the horizon law of the naive-forecaster paper. One
+  row per dataset, model and forecast step with `skill` over repeating the last value (nats, mean over series),
+  `skill_se`, `h_times_skill` and `expected_best_linear`, the best skill a linear forecaster can reach at that step
+  according to the law fitted on the history. The rungs `ladder_classic` and `ladder_linear` are included.
+- New `ladder.datasets.<name>.horizon_law`: the law's fit (`regime` stationary or integrated, `limit` and what it
+  is the limit of, `drift`, `drift_share`, `expected`).
+- New ladder flags: `horizon_wrong_symmetry` (a model worse than repeating the last value at the far steps),
+  `horizon_drift` (the law does not apply) and `check_horizon` (an independent check of the linear rung against the
+  law; `values.agrees`).
+
 ## 1.2
 
 - The file is now called `result.horizoneval.json` (and `explanation.horizoneval.json`), so it cannot be mistaken

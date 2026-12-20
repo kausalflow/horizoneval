@@ -1,0 +1,2778 @@
+{
+  "metric": "mase",
+  "winners_curse": {
+    "synthetic:ar_differences": {
+      "winner": "linear_ar",
+      "backtest_score": 3.757689859202847,
+      "honest_score": 3.757689859202847,
+      "optimism_rel": 0.0,
+      "same_choice_share": 1.0,
+      "mode": "later windows",
+      "rounds": 4
+    },
+    "synthetic:lorenz": {
+      "winner": "analogues",
+      "backtest_score": 0.24997048360113644,
+      "honest_score": 0.24997048360113647,
+      "optimism_rel": 2.220446049250313e-16,
+      "same_choice_share": 1.0,
+      "mode": "later windows",
+      "rounds": 4
+    },
+    "synthetic:random_walk": {
+      "winner": "naive",
+      "backtest_score": 2.44045464288601,
+      "honest_score": 2.44045464288601,
+      "optimism_rel": 0.0,
+      "same_choice_share": 1.0,
+      "mode": "later windows",
+      "rounds": 4
+    },
+    "synthetic:rossler": {
+      "winner": "analogues",
+      "backtest_score": 0.1518399289440469,
+      "honest_score": 0.1518399289440469,
+      "optimism_rel": 0.0,
+      "same_choice_share": 1.0,
+      "mode": "later windows",
+      "rounds": 4
+    },
+    "synthetic:seasonal_trend": {
+      "winner": "linear_ar",
+      "backtest_score": 0.5650286844093765,
+      "honest_score": 0.5650286844093766,
+      "optimism_rel": 2.220446049250313e-16,
+      "same_choice_share": 1.0,
+      "mode": "later windows",
+      "rounds": 4
+    },
+    "synthetic:van_der_pol": {
+      "winner": "linear_ar",
+      "backtest_score": 0.42945780761368163,
+      "honest_score": 0.4884129726870245,
+      "optimism_rel": 0.13727813076896234,
+      "same_choice_share": 0.5,
+      "mode": "later windows",
+      "rounds": 4
+    },
+    "(all)": {
+      "winner": "linear_ar",
+      "backtest_score": 1.4283872607591772,
+      "honest_score": 1.4870813366814515,
+      "optimism_rel": 0.04109115051269696,
+      "same_choice_share": 1.0,
+      "mode": "later windows",
+      "rounds": 4
+    }
+  },
+  "claims": {
+    "synthetic:ar_differences": {
+      "better": "linear_ar",
+      "than": "drift",
+      "mean_diff": -0.0733837136619014,
+      "t": -0.9327316313461178,
+      "p_t": 0.35865975046733467,
+      "false_alarm_rate": 0.092,
+      "p_robust": 0.4415419632034262,
+      "df_robust": 4,
+      "verified": false,
+      "windows": 5,
+      "series": 30
+    },
+    "synthetic:lorenz": {
+      "better": "analogues",
+      "than": "combination",
+      "mean_diff": -0.2803745392347263,
+      "t": -15.143348176833978,
+      "p_t": 2.6275798566827725e-15,
+      "false_alarm_rate": 0.6277665995975855,
+      "p_robust": 0.06949112295887142,
+      "df_robust": 4,
+      "verified": false,
+      "windows": 5,
+      "series": 30
+    },
+    "synthetic:random_walk": {
+      "better": "seasonal_naive",
+      "than": "naive",
+      "identical": true,
+      "verified": false
+    },
+    "synthetic:rossler": {
+      "better": "analogues",
+      "than": "combination",
+      "mean_diff": -0.4261883066686324,
+      "t": -19.77696146576374,
+      "p_t": 2.2244903394404044e-18,
+      "false_alarm_rate": 0.72,
+      "p_robust": 0.17594685975351146,
+      "df_robust": 4,
+      "verified": false,
+      "windows": 5,
+      "series": 30
+    },
+    "synthetic:seasonal_trend": {
+      "better": "linear_ar",
+      "than": "seasonal_naive",
+      "mean_diff": -0.4383226182131308,
+      "t": -8.454022993361754,
+      "p_t": 2.5742111849529886e-09,
+      "false_alarm_rate": 0.078,
+      "p_robust": 0.0008020242957673216,
+      "df_robust": 4,
+      "verified": true,
+      "windows": 5,
+      "series": 30
+    },
+    "synthetic:van_der_pol": {
+      "better": "linear_ar",
+      "than": "analogues",
+      "mean_diff": -0.010251158462318812,
+      "t": -0.6327350821199803,
+      "p_t": 0.5318645738581995,
+      "false_alarm_rate": 0.1,
+      "p_robust": 0.5080563285575667,
+      "df_robust": 4,
+      "verified": false,
+      "windows": 5,
+      "series": 30
+    },
+    "(all)": {
+      "better": "linear_ar",
+      "than": "seasonal_naive",
+      "mean_diff": -0.2453899808311378,
+      "t": -10.426784715951127,
+      "p_t": 3.429201104105437e-20,
+      "false_alarm_rate": 0.058,
+      "p_robust": 0.0001844178691774626,
+      "df_robust": 4,
+      "verified": true,
+      "windows": 5,
+      "series": 180
+    }
+  },
+  "selection": {
+    "synthetic:ar_differences": {
+      "set": {
+        "alpha": 0.1,
+        "set": [
+          "linear_ar",
+          "drift",
+          "damped_drift",
+          "combination",
+          "naive",
+          "seasonal_naive"
+        ],
+        "dropped": [
+          "analogues"
+        ],
+        "p_value": {
+          "analogues": 0.073,
+          "combination": 0.575,
+          "damped_drift": 0.61,
+          "drift": 0.61,
+          "linear_ar": 1.0,
+          "naive": 0.594,
+          "seasonal_naive": 0.594
+        },
+        "mean": {
+          "analogues": 5.2688125395963885,
+          "combination": 3.9305197337674613,
+          "damped_drift": 3.913007808966522,
+          "drift": 3.901748408073676,
+          "linear_ar": 3.828364694411775,
+          "naive": 3.952404133276988,
+          "seasonal_naive": 3.952404133276988
+        },
+        "series": 30,
+        "windows": 5
+      },
+      "pairs": [
+        {
+          "a": "analogues",
+          "b": "combination",
+          "mean_diff": 1.338292805828928,
+          "p": 0.00873454252326771,
+          "p_holm": 0.1834253929886219,
+          "better": null
+        },
+        {
+          "a": "analogues",
+          "b": "damped_drift",
+          "mean_diff": 1.3558047306298653,
+          "p": 0.011038448701294216,
+          "p_holm": 0.20719261370543707,
+          "better": null
+        },
+        {
+          "a": "analogues",
+          "b": "drift",
+          "mean_diff": 1.3670641315227128,
+          "p": 0.010824283137063557,
+          "p_holm": 0.20719261370543707,
+          "better": null
+        },
+        {
+          "a": "analogues",
+          "b": "linear_ar",
+          "mean_diff": 1.440447845184614,
+          "p": 0.011781235377511114,
+          "p_holm": 0.20719261370543707,
+          "better": null
+        },
+        {
+          "a": "analogues",
+          "b": "naive",
+          "mean_diff": 1.3164084063194001,
+          "p": 0.010359630685271853,
+          "p_holm": 0.20719261370543707,
+          "better": null
+        },
+        {
+          "a": "analogues",
+          "b": "seasonal_naive",
+          "mean_diff": 1.3164084063194001,
+          "p": 0.010359630685271853,
+          "p_holm": 0.20719261370543707,
+          "better": null
+        },
+        {
+          "a": "combination",
+          "b": "damped_drift",
+          "mean_diff": 0.01751192480093745,
+          "p": 0.731856490135463,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "combination",
+          "b": "drift",
+          "mean_diff": 0.028771325693784745,
+          "p": 0.5940898261544538,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "combination",
+          "b": "linear_ar",
+          "mean_diff": 0.10215503935568614,
+          "p": 0.1895449344435688,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "combination",
+          "b": "naive",
+          "mean_diff": -0.021884399509527704,
+          "p": 0.6586185464789771,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "combination",
+          "b": "seasonal_naive",
+          "mean_diff": -0.021884399509527704,
+          "p": 0.6586185464789771,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "damped_drift",
+          "b": "drift",
+          "mean_diff": 0.011259400892847283,
+          "p": 0.5055501405026741,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "damped_drift",
+          "b": "linear_ar",
+          "mean_diff": 0.0846431145547487,
+          "p": 0.38249536362256203,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "damped_drift",
+          "b": "naive",
+          "mean_diff": -0.03939632431046516,
+          "p": 0.4051847630437384,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "damped_drift",
+          "b": "seasonal_naive",
+          "mean_diff": -0.03939632431046516,
+          "p": 0.4051847630437384,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "drift",
+          "b": "linear_ar",
+          "mean_diff": 0.0733837136619014,
+          "p": 0.4415419632034262,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "drift",
+          "b": "naive",
+          "mean_diff": -0.050655725203312435,
+          "p": 0.33948510179084385,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "drift",
+          "b": "seasonal_naive",
+          "mean_diff": -0.050655725203312435,
+          "p": 0.33948510179084385,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "linear_ar",
+          "b": "naive",
+          "mean_diff": -0.12403943886521385,
+          "p": 0.2626532080874794,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "linear_ar",
+          "b": "seasonal_naive",
+          "mean_diff": -0.12403943886521385,
+          "p": 0.2626532080874794,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "naive",
+          "b": "seasonal_naive",
+          "mean_diff": 0.0,
+          "p": 1.0,
+          "p_holm": 1.0,
+          "better": null
+        }
+      ],
+      "ranks": {
+        "series": 30,
+        "models": 7,
+        "mean_ranks": {
+          "linear_ar": 3.433333333333333,
+          "drift": 3.5,
+          "combination": 3.566666666666667,
+          "damped_drift": 3.6666666666666665,
+          "naive": 3.8,
+          "seasonal_naive": 3.8,
+          "analogues": 6.233333333333333
+        },
+        "friedman_stat": 39.58518518518519,
+        "friedman_p": 5.49511678397698e-07,
+        "critical_difference": 1.6444943360648825
+      },
+      "pick": "linear_ar",
+      "rule": "lowest loss",
+      "best_estimate": "linear_ar",
+      "tolerance": 0.02,
+      "practically_as_good": {
+        "analogues": 0.0,
+        "combination": 0.279,
+        "damped_drift": 0.408,
+        "drift": 0.442,
+        "linear_ar": 0.855,
+        "naive": 0.269,
+        "seasonal_naive": 0.269
+      },
+      "prefer": null,
+      "honest": {
+        "rule_score": 3.757689859202847,
+        "lowest_score": 3.757689859202847,
+        "p_value": 1.0,
+        "picks": [
+          "linear_ar",
+          "linear_ar",
+          "linear_ar",
+          "linear_ar"
+        ],
+        "mode": "later windows"
+      },
+      "horizons": {
+        "buckets": [
+          {
+            "steps": "steps 1-4",
+            "winner": "linear_ar",
+            "mean": {
+              "analogues": 3.3302858047059947,
+              "combination": 2.054621431481524,
+              "damped_drift": 2.0196022854369216,
+              "drift": 2.021894028444542,
+              "linear_ar": 1.9399342796320047,
+              "naive": 2.021788545613668,
+              "seasonal_naive": 2.021788545613668
+            }
+          },
+          {
+            "steps": "steps 5-8",
+            "winner": "linear_ar",
+            "mean": {
+              "analogues": 5.48064770371488,
+              "combination": 4.168125924207438,
+              "damped_drift": 4.134201075136257,
+              "drift": 4.125031582688805,
+              "linear_ar": 4.094739216261502,
+              "naive": 4.1822222518301695,
+              "seasonal_naive": 4.1822222518301695
+            }
+          },
+          {
+            "steps": "steps 9-12",
+            "winner": "linear_ar",
+            "mean": {
+              "analogues": 6.995504110368291,
+              "combination": 5.5688118456134195,
+              "damped_drift": 5.58522006632639,
+              "drift": 5.558319613087681,
+              "linear_ar": 5.450420587341816,
+              "naive": 5.653201602387127,
+              "seasonal_naive": 5.653201602387127
+            }
+          }
+        ],
+        "one_model_score": 3.757689859202847,
+        "per_horizon_score": 3.757689859202847,
+        "gain_rel": 0.0,
+        "p_value": 0.03894556195135481,
+        "recommend": false,
+        "mode": "later windows"
+      },
+      "beats_reference": {
+        "reference": "naive",
+        "better": [],
+        "spa_p": 0.261,
+        "t": {
+          "analogues": -2.563588431105913,
+          "combination": 0.44182126885001805,
+          "damped_drift": 0.8323972335731414,
+          "drift": 0.9551831175458532,
+          "linear_ar": 1.1201421107143792,
+          "seasonal_naive": 0.0
+        }
+      }
+    },
+    "synthetic:lorenz": {
+      "set": {
+        "alpha": 0.1,
+        "set": [
+          "analogues"
+        ],
+        "dropped": [
+          "linear_ar",
+          "damped_drift",
+          "naive",
+          "drift",
+          "seasonal_naive",
+          "combination"
+        ],
+        "p_value": {
+          "analogues": 1.0,
+          "combination": 0.068,
+          "damped_drift": 0.003,
+          "drift": 0.003,
+          "linear_ar": 0.003,
+          "naive": 0.003,
+          "seasonal_naive": 0.003
+        },
+        "mean": {
+          "analogues": 0.23561417094401396,
+          "combination": 0.5159887101787404,
+          "damped_drift": 0.839207770713005,
+          "drift": 0.843220618860908,
+          "linear_ar": 0.7952783326517363,
+          "naive": 0.839207770713005,
+          "seasonal_naive": 1.0260322231958774
+        },
+        "series": 30,
+        "windows": 5
+      },
+      "pairs": [
+        {
+          "a": "analogues",
+          "b": "combination",
+          "mean_diff": -0.2803745392347263,
+          "p": 0.06949112295887142,
+          "p_holm": 0.7097824307613793,
+          "better": null
+        },
+        {
+          "a": "analogues",
+          "b": "damped_drift",
+          "mean_diff": -0.6035935997689912,
+          "p": 0.0001240119324153953,
+          "p_holm": 0.0024802386483079057,
+          "better": "analogues"
+        },
+        {
+          "a": "analogues",
+          "b": "drift",
+          "mean_diff": -0.6076064479168941,
+          "p": 0.00012521849915370548,
+          "p_holm": 0.0024802386483079057,
+          "better": "analogues"
+        },
+        {
+          "a": "analogues",
+          "b": "linear_ar",
+          "mean_diff": -0.5596641617077223,
+          "p": 7.851494809372877e-05,
+          "p_holm": 0.001648813909968304,
+          "better": "analogues"
+        },
+        {
+          "a": "analogues",
+          "b": "naive",
+          "mean_diff": -0.6035935997689912,
+          "p": 0.0001240119324153953,
+          "p_holm": 0.0024802386483079057,
+          "better": "analogues"
+        },
+        {
+          "a": "analogues",
+          "b": "seasonal_naive",
+          "mean_diff": -0.7904180522518633,
+          "p": 0.0003599485933129714,
+          "p_holm": 0.006119126086320514,
+          "better": "analogues"
+        },
+        {
+          "a": "combination",
+          "b": "damped_drift",
+          "mean_diff": -0.32321906053426486,
+          "p": 0.07275184418466522,
+          "p_holm": 0.7097824307613793,
+          "better": null
+        },
+        {
+          "a": "combination",
+          "b": "drift",
+          "mean_diff": -0.3272319086821678,
+          "p": 0.07091690060921342,
+          "p_holm": 0.7097824307613793,
+          "better": null
+        },
+        {
+          "a": "combination",
+          "b": "linear_ar",
+          "mean_diff": -0.27928962247299594,
+          "p": 0.0521979334721306,
+          "p_holm": 0.6263752016655673,
+          "better": null
+        },
+        {
+          "a": "combination",
+          "b": "naive",
+          "mean_diff": -0.32321906053426486,
+          "p": 0.07275184418466522,
+          "p_holm": 0.7097824307613793,
+          "better": null
+        },
+        {
+          "a": "combination",
+          "b": "seasonal_naive",
+          "mean_diff": -0.5100435130171369,
+          "p": 0.008098778741682612,
+          "p_holm": 0.11338290238355657,
+          "better": null
+        },
+        {
+          "a": "damped_drift",
+          "b": "drift",
+          "mean_diff": -0.004012848147902854,
+          "p": 0.004671985578421271,
+          "p_holm": 0.07475176925474034,
+          "better": null
+        },
+        {
+          "a": "damped_drift",
+          "b": "linear_ar",
+          "mean_diff": 0.04392943806126896,
+          "p": 0.4859460123875895,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "damped_drift",
+          "b": "naive",
+          "mean_diff": 0.0,
+          "p": 1.0,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "damped_drift",
+          "b": "seasonal_naive",
+          "mean_diff": -0.18682445248287208,
+          "p": 0.06452567552376175,
+          "p_holm": 0.7097824307613793,
+          "better": null
+        },
+        {
+          "a": "drift",
+          "b": "linear_ar",
+          "mean_diff": 0.047942286209171826,
+          "p": 0.4526448314069954,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "drift",
+          "b": "naive",
+          "mean_diff": 0.004012848147902854,
+          "p": 0.004671985578421271,
+          "p_holm": 0.07475176925474034,
+          "better": null
+        },
+        {
+          "a": "drift",
+          "b": "seasonal_naive",
+          "mean_diff": -0.1828116043349692,
+          "p": 0.06997901312079148,
+          "p_holm": 0.7097824307613793,
+          "better": null
+        },
+        {
+          "a": "linear_ar",
+          "b": "naive",
+          "mean_diff": -0.04392943806126896,
+          "p": 0.4859460123875895,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "linear_ar",
+          "b": "seasonal_naive",
+          "mean_diff": -0.23075389054414103,
+          "p": 0.026363567638381602,
+          "p_holm": 0.3427263792989608,
+          "better": null
+        },
+        {
+          "a": "naive",
+          "b": "seasonal_naive",
+          "mean_diff": -0.18682445248287208,
+          "p": 0.06452567552376175,
+          "p_holm": 0.7097824307613793,
+          "better": null
+        }
+      ],
+      "ranks": {
+        "series": 30,
+        "models": 7,
+        "mean_ranks": {
+          "analogues": 1.0,
+          "combination": 2.033333333333333,
+          "damped_drift": 4.4,
+          "naive": 4.4,
+          "linear_ar": 4.633333333333334,
+          "drift": 5.533333333333333,
+          "seasonal_naive": 6.0
+        },
+        "friedman_stat": 130.51636363636368,
+        "friedman_p": 1.0006442031703945e-25,
+        "critical_difference": 1.6444943360648825
+      },
+      "pick": "analogues",
+      "rule": "lowest loss",
+      "best_estimate": "analogues",
+      "tolerance": 0.02,
+      "practically_as_good": {
+        "analogues": 1.0,
+        "combination": 0.014,
+        "damped_drift": 0.0,
+        "drift": 0.0,
+        "linear_ar": 0.0,
+        "naive": 0.0,
+        "seasonal_naive": 0.0
+      },
+      "prefer": null,
+      "honest": {
+        "rule_score": 0.24997048360113647,
+        "lowest_score": 0.24997048360113647,
+        "p_value": 1.0,
+        "picks": [
+          "analogues",
+          "analogues",
+          "analogues",
+          "analogues"
+        ],
+        "mode": "later windows"
+      },
+      "horizons": {
+        "buckets": [
+          {
+            "steps": "steps 1-4",
+            "winner": "analogues",
+            "mean": {
+              "analogues": 0.09731339620950955,
+              "combination": 0.37509762326563956,
+              "damped_drift": 0.6736843107793902,
+              "drift": 0.6734420754006951,
+              "linear_ar": 0.470977619201164,
+              "naive": 0.6736843107793902,
+              "seasonal_naive": 1.0276723239464796
+            }
+          },
+          {
+            "steps": "steps 5-8",
+            "winner": "analogues",
+            "mean": {
+              "analogues": 0.24759842567309098,
+              "combination": 0.6617295232525681,
+              "damped_drift": 1.0957547464446733,
+              "drift": 1.1006727354242407,
+              "linear_ar": 1.0569895802638631,
+              "naive": 1.0957547464446733,
+              "seasonal_naive": 1.3019650507264067
+            }
+          },
+          {
+            "steps": "steps 9-12",
+            "winner": "analogues",
+            "mean": {
+              "analogues": 0.3619306909494415,
+              "combination": 0.5111389840180135,
+              "damped_drift": 0.7481842549149524,
+              "drift": 0.7555470457577881,
+              "linear_ar": 0.8578677984901818,
+              "naive": 0.7481842549149524,
+              "seasonal_naive": 0.7484592949147456
+            }
+          }
+        ],
+        "one_model_score": 0.24997048360113644,
+        "per_horizon_score": 0.24997048360113644,
+        "gain_rel": 0.0,
+        "p_value": 0.036902855998838295,
+        "recommend": false,
+        "mode": "later windows"
+      },
+      "beats_reference": {
+        "reference": "naive",
+        "better": [
+          "analogues"
+        ],
+        "spa_p": 0.003,
+        "t": {
+          "analogues": 3.8380565382297864,
+          "combination": 1.7943843432215918,
+          "damped_drift": 0.0,
+          "drift": -2.8288207675786032,
+          "linear_ar": 0.6967711680031736,
+          "seasonal_naive": -1.848530228851654
+        }
+      }
+    },
+    "synthetic:random_walk": {
+      "set": {
+        "alpha": 0.1,
+        "set": [
+          "naive",
+          "seasonal_naive",
+          "drift",
+          "combination",
+          "damped_drift",
+          "linear_ar",
+          "analogues"
+        ],
+        "dropped": [],
+        "p_value": {
+          "analogues": 0.156,
+          "combination": 0.817,
+          "damped_drift": 0.539,
+          "drift": 0.817,
+          "linear_ar": 0.539,
+          "naive": 1.0,
+          "seasonal_naive": 1.0
+        },
+        "mean": {
+          "analogues": 3.067015163811782,
+          "combination": 2.3868589611091653,
+          "damped_drift": 2.3889921888768324,
+          "drift": 2.3804668083215756,
+          "linear_ar": 2.4078997034873098,
+          "naive": 2.3710073368355276,
+          "seasonal_naive": 2.3710073368355276
+        },
+        "series": 30,
+        "windows": 5
+      },
+      "pairs": [
+        {
+          "a": "analogues",
+          "b": "combination",
+          "mean_diff": 0.6801562027026159,
+          "p": 0.02385975980050985,
+          "p_holm": 0.5010549558107069,
+          "better": null
+        },
+        {
+          "a": "analogues",
+          "b": "damped_drift",
+          "mean_diff": 0.6780229749349492,
+          "p": 0.029005230860885772,
+          "p_holm": 0.5407920714904957,
+          "better": null
+        },
+        {
+          "a": "analogues",
+          "b": "drift",
+          "mean_diff": 0.6865483554902057,
+          "p": 0.026889331814650565,
+          "p_holm": 0.5377866362930113,
+          "better": null
+        },
+        {
+          "a": "analogues",
+          "b": "linear_ar",
+          "mean_diff": 0.6591154603244717,
+          "p": 0.02846274060476293,
+          "p_holm": 0.5407920714904957,
+          "better": null
+        },
+        {
+          "a": "analogues",
+          "b": "naive",
+          "mean_diff": 0.6960078269762542,
+          "p": 0.03082275496345937,
+          "p_holm": 0.5407920714904957,
+          "better": null
+        },
+        {
+          "a": "analogues",
+          "b": "seasonal_naive",
+          "mean_diff": 0.6960078269762542,
+          "p": 0.03082275496345937,
+          "p_holm": 0.5407920714904957,
+          "better": null
+        },
+        {
+          "a": "combination",
+          "b": "damped_drift",
+          "mean_diff": -0.00213322776766649,
+          "p": 0.9283592930870201,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "combination",
+          "b": "drift",
+          "mean_diff": 0.006392152787589855,
+          "p": 0.7931321992342735,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "combination",
+          "b": "linear_ar",
+          "mean_diff": -0.021040742378144173,
+          "p": 0.5052092992314248,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "combination",
+          "b": "naive",
+          "mean_diff": 0.015851624273638336,
+          "p": 0.595524714300069,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "combination",
+          "b": "seasonal_naive",
+          "mean_diff": 0.015851624273638336,
+          "p": 0.595524714300069,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "damped_drift",
+          "b": "drift",
+          "mean_diff": 0.008525380555256347,
+          "p": 0.2637581282089551,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "damped_drift",
+          "b": "linear_ar",
+          "mean_diff": -0.018907514610477676,
+          "p": 0.39103375588994266,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "damped_drift",
+          "b": "naive",
+          "mean_diff": 0.017984852041304827,
+          "p": 0.19617379687023334,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "damped_drift",
+          "b": "seasonal_naive",
+          "mean_diff": 0.017984852041304827,
+          "p": 0.19617379687023334,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "drift",
+          "b": "linear_ar",
+          "mean_diff": -0.027432895165734023,
+          "p": 0.2980569955121604,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "drift",
+          "b": "naive",
+          "mean_diff": 0.009459471486048478,
+          "p": 0.5985432747759822,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "drift",
+          "b": "seasonal_naive",
+          "mean_diff": 0.009459471486048478,
+          "p": 0.5985432747759822,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "linear_ar",
+          "b": "naive",
+          "mean_diff": 0.036892366651782506,
+          "p": 0.17305316324507494,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "linear_ar",
+          "b": "seasonal_naive",
+          "mean_diff": 0.036892366651782506,
+          "p": 0.17305316324507494,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "naive",
+          "b": "seasonal_naive",
+          "mean_diff": 0.0,
+          "p": 1.0,
+          "p_holm": 1.0,
+          "better": null
+        }
+      ],
+      "ranks": {
+        "series": 30,
+        "models": 7,
+        "mean_ranks": {
+          "combination": 3.5,
+          "naive": 3.55,
+          "seasonal_naive": 3.55,
+          "drift": 3.7666666666666666,
+          "damped_drift": 3.9,
+          "linear_ar": 4.066666666666666,
+          "analogues": 5.666666666666667
+        },
+        "friedman_stat": 23.740112994350238,
+        "friedman_p": 0.0005829682942004186,
+        "critical_difference": 1.6444943360648825
+      },
+      "pick": "naive",
+      "rule": "lowest loss",
+      "best_estimate": "naive",
+      "tolerance": 0.02,
+      "practically_as_good": {
+        "analogues": 0.001,
+        "combination": 0.73,
+        "damped_drift": 0.817,
+        "drift": 0.821,
+        "linear_ar": 0.477,
+        "naive": 0.914,
+        "seasonal_naive": 0.914
+      },
+      "prefer": null,
+      "honest": {
+        "rule_score": 2.44045464288601,
+        "lowest_score": 2.44045464288601,
+        "p_value": 1.0,
+        "picks": [
+          "naive",
+          "naive",
+          "naive",
+          "naive"
+        ],
+        "mode": "later windows"
+      },
+      "horizons": {
+        "buckets": [
+          {
+            "steps": "steps 1-4",
+            "winner": "drift",
+            "mean": {
+              "analogues": 2.116446081078627,
+              "combination": 1.4880812577352123,
+              "damped_drift": 1.4562805034079134,
+              "drift": 1.4483041986589222,
+              "linear_ar": 1.4603369740916152,
+              "naive": 1.4546109021579492,
+              "seasonal_naive": 1.4546109021579492
+            }
+          },
+          {
+            "steps": "steps 5-8",
+            "winner": "combination",
+            "mean": {
+              "analogues": 3.0928925642183227,
+              "combination": 2.466784517629956,
+              "damped_drift": 2.5078684870041275,
+              "drift": 2.4897453978925026,
+              "linear_ar": 2.535222650916654,
+              "naive": 2.487856475596743,
+              "seasonal_naive": 2.487856475596743
+            }
+          },
+          {
+            "steps": "steps 9-12",
+            "winner": "naive",
+            "mean": {
+              "analogues": 3.991706846138394,
+              "combination": 3.205711107962328,
+              "damped_drift": 3.2028275762184553,
+              "drift": 3.2033508284133023,
+              "linear_ar": 3.2281394854536605,
+              "naive": 3.1705546327518896,
+              "seasonal_naive": 3.1705546327518896
+            }
+          }
+        ],
+        "one_model_score": 2.44045464288601,
+        "per_horizon_score": 2.457519229587004,
+        "gain_rel": -0.006992380190608216,
+        "p_value": 0.2904478208985959,
+        "recommend": false,
+        "mode": "later windows"
+      },
+      "beats_reference": {
+        "reference": "naive",
+        "better": [],
+        "spa_p": 1.0,
+        "t": {
+          "analogues": -2.1593534680949675,
+          "combination": -0.530847134530055,
+          "damped_drift": -1.2925296148136285,
+          "drift": -0.5264965120949012,
+          "linear_ar": -1.3624587197850702,
+          "seasonal_naive": 0.0
+        }
+      }
+    },
+    "synthetic:rossler": {
+      "set": {
+        "alpha": 0.1,
+        "set": [
+          "analogues",
+          "combination"
+        ],
+        "dropped": [
+          "linear_ar",
+          "seasonal_naive",
+          "drift",
+          "damped_drift",
+          "naive"
+        ],
+        "p_value": {
+          "analogues": 1.0,
+          "combination": 0.162,
+          "damped_drift": 0.001,
+          "drift": 0.001,
+          "linear_ar": 0.0,
+          "naive": 0.001,
+          "seasonal_naive": 0.001
+        },
+        "mean": {
+          "analogues": 0.1525525246425127,
+          "combination": 0.5787408313111451,
+          "damped_drift": 2.2698706065269993,
+          "drift": 2.299509149949804,
+          "linear_ar": 0.8375693612804053,
+          "naive": 2.2698706065269993,
+          "seasonal_naive": 1.0429957321127803
+        },
+        "series": 30,
+        "windows": 5
+      },
+      "pairs": [
+        {
+          "a": "analogues",
+          "b": "combination",
+          "mean_diff": -0.4261883066686324,
+          "p": 0.17594685975351146,
+          "p_holm": 0.5366426666395164,
+          "better": null
+        },
+        {
+          "a": "analogues",
+          "b": "damped_drift",
+          "mean_diff": -2.1173180818844863,
+          "p": 1.422924675741922e-05,
+          "p_holm": 0.0002628222965280658,
+          "better": "analogues"
+        },
+        {
+          "a": "analogues",
+          "b": "drift",
+          "mean_diff": -2.146956625307291,
+          "p": 1.3832752448845569e-05,
+          "p_holm": 0.0002628222965280658,
+          "better": "analogues"
+        },
+        {
+          "a": "analogues",
+          "b": "linear_ar",
+          "mean_diff": -0.6850168366378926,
+          "p": 1.9847637863890377e-06,
+          "p_holm": 4.168003951416979e-05,
+          "better": "analogues"
+        },
+        {
+          "a": "analogues",
+          "b": "naive",
+          "mean_diff": -2.1173180818844863,
+          "p": 1.422924675741922e-05,
+          "p_holm": 0.0002628222965280658,
+          "better": "analogues"
+        },
+        {
+          "a": "analogues",
+          "b": "seasonal_naive",
+          "mean_diff": -0.8904432074702676,
+          "p": 8.819326606374507e-06,
+          "p_holm": 0.00017638653212749013,
+          "better": "analogues"
+        },
+        {
+          "a": "combination",
+          "b": "damped_drift",
+          "mean_diff": -1.691129775215854,
+          "p": 0.005499608798815039,
+          "p_holm": 0.03631886298958202,
+          "better": "combination"
+        },
+        {
+          "a": "combination",
+          "b": "drift",
+          "mean_diff": -1.7207683186386584,
+          "p": 0.005188408998511717,
+          "p_holm": 0.03631886298958202,
+          "better": "combination"
+        },
+        {
+          "a": "combination",
+          "b": "linear_ar",
+          "mean_diff": -0.25882852996926026,
+          "p": 0.36683127883658473,
+          "p_holm": 0.7336625576731695,
+          "better": null
+        },
+        {
+          "a": "combination",
+          "b": "naive",
+          "mean_diff": -1.691129775215854,
+          "p": 0.005499608798815039,
+          "p_holm": 0.03631886298958202,
+          "better": "combination"
+        },
+        {
+          "a": "combination",
+          "b": "seasonal_naive",
+          "mean_diff": -0.46425490080163534,
+          "p": 0.1341606666598791,
+          "p_holm": 0.5366426666395164,
+          "better": null
+        },
+        {
+          "a": "damped_drift",
+          "b": "drift",
+          "mean_diff": -0.029638543422805017,
+          "p": 6.472073316618944e-05,
+          "p_holm": 0.001035531730659031,
+          "better": "damped_drift"
+        },
+        {
+          "a": "damped_drift",
+          "b": "linear_ar",
+          "mean_diff": 1.4323012452465935,
+          "p": 8.200153393212356e-05,
+          "p_holm": 0.0010943435834772728,
+          "better": "linear_ar"
+        },
+        {
+          "a": "damped_drift",
+          "b": "naive",
+          "mean_diff": 0.0,
+          "p": 1.0,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "damped_drift",
+          "b": "seasonal_naive",
+          "mean_diff": 1.2268748744142186,
+          "p": 0.00023892462048513336,
+          "p_holm": 0.0024737973271625824,
+          "better": "seasonal_naive"
+        },
+        {
+          "a": "drift",
+          "b": "linear_ar",
+          "mean_diff": 1.4619397886693986,
+          "p": 7.81673988198052e-05,
+          "p_holm": 0.0010943435834772728,
+          "better": "linear_ar"
+        },
+        {
+          "a": "drift",
+          "b": "naive",
+          "mean_diff": 0.029638543422805017,
+          "p": 6.472073316618944e-05,
+          "p_holm": 0.001035531730659031,
+          "better": "naive"
+        },
+        {
+          "a": "drift",
+          "b": "seasonal_naive",
+          "mean_diff": 1.2565134178370236,
+          "p": 0.0002248906661056893,
+          "p_holm": 0.0024737973271625824,
+          "better": "seasonal_naive"
+        },
+        {
+          "a": "linear_ar",
+          "b": "naive",
+          "mean_diff": -1.4323012452465935,
+          "p": 8.200153393212356e-05,
+          "p_holm": 0.0010943435834772728,
+          "better": "linear_ar"
+        },
+        {
+          "a": "linear_ar",
+          "b": "seasonal_naive",
+          "mean_diff": -0.20542637083237508,
+          "p": 0.0009561475335798013,
+          "p_holm": 0.00764918026863841,
+          "better": "linear_ar"
+        },
+        {
+          "a": "naive",
+          "b": "seasonal_naive",
+          "mean_diff": 1.2268748744142186,
+          "p": 0.00023892462048513336,
+          "p_holm": 0.0024737973271625824,
+          "better": "seasonal_naive"
+        }
+      ],
+      "ranks": {
+        "series": 30,
+        "models": 7,
+        "mean_ranks": {
+          "analogues": 1.0,
+          "combination": 2.0,
+          "linear_ar": 3.033333333333333,
+          "seasonal_naive": 3.966666666666667,
+          "damped_drift": 5.5,
+          "naive": 5.5,
+          "drift": 7.0
+        },
+        "friedman_stat": 179.57818181818178,
+        "friedman_p": 4.170453735160616e-36,
+        "critical_difference": 1.6444943360648825
+      },
+      "pick": "analogues",
+      "rule": "lowest loss",
+      "best_estimate": "analogues",
+      "tolerance": 0.02,
+      "practically_as_good": {
+        "analogues": 1.0,
+        "combination": 0.077,
+        "damped_drift": 0.0,
+        "drift": 0.0,
+        "linear_ar": 0.0,
+        "naive": 0.0,
+        "seasonal_naive": 0.0
+      },
+      "prefer": null,
+      "honest": {
+        "rule_score": 0.1518399289440469,
+        "lowest_score": 0.1518399289440469,
+        "p_value": 1.0,
+        "picks": [
+          "analogues",
+          "analogues",
+          "analogues",
+          "analogues"
+        ],
+        "mode": "later windows"
+      },
+      "horizons": {
+        "buckets": [
+          {
+            "steps": "steps 1-4",
+            "winner": "analogues",
+            "mean": {
+              "analogues": 0.1557845851631963,
+              "combination": 0.40618542517022366,
+              "damped_drift": 1.122979694659375,
+              "drift": 1.1268669440937227,
+              "linear_ar": 0.8506109272834063,
+              "naive": 1.122979694659375,
+              "seasonal_naive": 1.3493386568471228
+            }
+          },
+          {
+            "steps": "steps 5-8",
+            "winner": "analogues",
+            "mean": {
+              "analogues": 0.122691631670547,
+              "combination": 0.8595916901717783,
+              "damped_drift": 3.9370484225307623,
+              "drift": 3.978669238264538,
+              "linear_ar": 0.8335490236302422,
+              "naive": 3.9370484225307623,
+              "seasonal_naive": 1.0277877743468162
+            }
+          },
+          {
+            "steps": "steps 9-12",
+            "winner": "analogues",
+            "mean": {
+              "analogues": 0.1791813570937949,
+              "combination": 0.4704453785914334,
+              "damped_drift": 1.7495837023908594,
+              "drift": 1.7929912674911521,
+              "linear_ar": 0.8285481329275673,
+              "naive": 1.7495837023908594,
+              "seasonal_naive": 0.7518607651444021
+            }
+          }
+        ],
+        "one_model_score": 0.1518399289440469,
+        "per_horizon_score": 0.1518399289440469,
+        "gain_rel": 0.0,
+        "p_value": 0.7254744510373821,
+        "recommend": false,
+        "mode": "later windows"
+      },
+      "beats_reference": {
+        "reference": "naive",
+        "better": [
+          "analogues",
+          "combination",
+          "linear_ar",
+          "seasonal_naive"
+        ],
+        "spa_p": 0.0,
+        "t": {
+          "analogues": 4.340293600181001,
+          "combination": 2.776213460193144,
+          "damped_drift": 0.0,
+          "drift": -3.994903044447449,
+          "linear_ar": 3.9384738360751137,
+          "seasonal_naive": 3.6738482944803708
+        }
+      }
+    },
+    "synthetic:seasonal_trend": {
+      "set": {
+        "alpha": 0.1,
+        "set": [
+          "linear_ar",
+          "combination"
+        ],
+        "dropped": [
+          "naive",
+          "damped_drift",
+          "drift",
+          "seasonal_naive",
+          "analogues"
+        ],
+        "p_value": {
+          "analogues": 0.007,
+          "combination": 0.172,
+          "damped_drift": 0.007,
+          "drift": 0.007,
+          "linear_ar": 1.0,
+          "naive": 0.007,
+          "seasonal_naive": 0.007
+        },
+        "mean": {
+          "analogues": 2.0420537600496558,
+          "combination": 1.1771414783400747,
+          "damped_drift": 3.9031455221377276,
+          "drift": 3.860548032365811,
+          "linear_ar": 0.5469108308131818,
+          "naive": 3.904920652692205,
+          "seasonal_naive": 0.9852334490263123
+        },
+        "series": 30,
+        "windows": 5
+      },
+      "pairs": [
+        {
+          "a": "analogues",
+          "b": "combination",
+          "mean_diff": 0.8649122817095809,
+          "p": 0.10288324436161972,
+          "p_holm": 0.6172994661697183,
+          "better": null
+        },
+        {
+          "a": "analogues",
+          "b": "damped_drift",
+          "mean_diff": -1.8610917620880718,
+          "p": 0.008183314224494179,
+          "p_holm": 0.07324056535710513,
+          "better": null
+        },
+        {
+          "a": "analogues",
+          "b": "drift",
+          "mean_diff": -1.8184942723161555,
+          "p": 0.009303817456312346,
+          "p_holm": 0.07324056535710513,
+          "better": null
+        },
+        {
+          "a": "analogues",
+          "b": "linear_ar",
+          "mean_diff": 1.4951429292364737,
+          "p": 0.0008764522562891871,
+          "p_holm": 0.014899688356916182,
+          "better": "linear_ar"
+        },
+        {
+          "a": "analogues",
+          "b": "naive",
+          "mean_diff": -1.8628668926425491,
+          "p": 0.008137840595233904,
+          "p_holm": 0.07324056535710513,
+          "better": null
+        },
+        {
+          "a": "analogues",
+          "b": "seasonal_naive",
+          "mean_diff": 1.056820311023343,
+          "p": 0.002167518607319151,
+          "p_holm": 0.02817774189514896,
+          "better": "seasonal_naive"
+        },
+        {
+          "a": "combination",
+          "b": "damped_drift",
+          "mean_diff": -2.726004043797653,
+          "p": 0.004045363165554663,
+          "p_holm": 0.04854435798665595,
+          "better": "combination"
+        },
+        {
+          "a": "combination",
+          "b": "drift",
+          "mean_diff": -2.683406554025736,
+          "p": 0.004312468789665161,
+          "p_holm": 0.04854435798665595,
+          "better": "combination"
+        },
+        {
+          "a": "combination",
+          "b": "linear_ar",
+          "mean_diff": 0.630230647526893,
+          "p": 0.17550798751934651,
+          "p_holm": 0.8775399375967325,
+          "better": null
+        },
+        {
+          "a": "combination",
+          "b": "naive",
+          "mean_diff": -2.72777917435213,
+          "p": 0.004059126673480794,
+          "p_holm": 0.04854435798665595,
+          "better": "combination"
+        },
+        {
+          "a": "combination",
+          "b": "seasonal_naive",
+          "mean_diff": 0.19190802931376214,
+          "p": 0.641229555156529,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "damped_drift",
+          "b": "drift",
+          "mean_diff": 0.04259748977191657,
+          "p": 0.32105883134886526,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "damped_drift",
+          "b": "linear_ar",
+          "mean_diff": 3.356234691324546,
+          "p": 0.0004577774897577303,
+          "p_holm": 0.009552498074722906,
+          "better": "linear_ar"
+        },
+        {
+          "a": "damped_drift",
+          "b": "naive",
+          "mean_diff": -0.0017751305544771593,
+          "p": 0.7205968894907362,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "damped_drift",
+          "b": "seasonal_naive",
+          "mean_diff": 2.9179120731114154,
+          "p": 0.0009602510996240044,
+          "p_holm": 0.015249365869948345,
+          "better": "seasonal_naive"
+        },
+        {
+          "a": "drift",
+          "b": "linear_ar",
+          "mean_diff": 3.313637201552629,
+          "p": 0.0004920120296496121,
+          "p_holm": 0.009552498074722906,
+          "better": "linear_ar"
+        },
+        {
+          "a": "drift",
+          "b": "naive",
+          "mean_diff": -0.04437262032639372,
+          "p": 0.31324849579712816,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "drift",
+          "b": "seasonal_naive",
+          "mean_diff": 2.8753145833394984,
+          "p": 0.0010417822267674481,
+          "p_holm": 0.015249365869948345,
+          "better": "seasonal_naive"
+        },
+        {
+          "a": "linear_ar",
+          "b": "naive",
+          "mean_diff": -3.358009821879023,
+          "p": 0.0004548808607010908,
+          "p_holm": 0.009552498074722906,
+          "better": "linear_ar"
+        },
+        {
+          "a": "linear_ar",
+          "b": "seasonal_naive",
+          "mean_diff": -0.4383226182131308,
+          "p": 0.0008020242957673216,
+          "p_holm": 0.014436437323811788,
+          "better": "linear_ar"
+        },
+        {
+          "a": "naive",
+          "b": "seasonal_naive",
+          "mean_diff": 2.9196872036658923,
+          "p": 0.0009530853668717716,
+          "p_holm": 0.015249365869948345,
+          "better": "seasonal_naive"
+        }
+      ],
+      "ranks": {
+        "series": 30,
+        "models": 7,
+        "mean_ranks": {
+          "linear_ar": 1.1333333333333333,
+          "seasonal_naive": 2.433333333333333,
+          "combination": 2.9,
+          "analogues": 4.466666666666667,
+          "damped_drift": 5.616666666666666,
+          "naive": 5.683333333333334,
+          "drift": 5.766666666666667
+        },
+        "friedman_stat": 135.03811252268602,
+        "friedman_p": 1.1156595475085005e-26,
+        "critical_difference": 1.6444943360648825
+      },
+      "pick": "linear_ar",
+      "rule": "lowest loss",
+      "best_estimate": "linear_ar",
+      "tolerance": 0.02,
+      "practically_as_good": {
+        "analogues": 0.0,
+        "combination": 0.077,
+        "damped_drift": 0.0,
+        "drift": 0.0,
+        "linear_ar": 1.0,
+        "naive": 0.0,
+        "seasonal_naive": 0.0
+      },
+      "prefer": null,
+      "honest": {
+        "rule_score": 0.5650286844093766,
+        "lowest_score": 0.5650286844093766,
+        "p_value": 1.0,
+        "picks": [
+          "linear_ar",
+          "linear_ar",
+          "linear_ar",
+          "linear_ar"
+        ],
+        "mode": "later windows"
+      },
+      "horizons": {
+        "buckets": [
+          {
+            "steps": "steps 1-4",
+            "winner": "linear_ar",
+            "mean": {
+              "analogues": 2.1443846741171457,
+              "combination": 1.0304907275951996,
+              "damped_drift": 4.010671290723901,
+              "drift": 4.028975903012237,
+              "linear_ar": 0.3443613000347443,
+              "naive": 4.006936823863992,
+              "seasonal_naive": 0.9940521491906369
+            }
+          },
+          {
+            "steps": "steps 5-8",
+            "winner": "linear_ar",
+            "mean": {
+              "analogues": 2.2528791786085973,
+              "combination": 1.21392868804433,
+              "damped_drift": 4.017009149494634,
+              "drift": 3.9942337427320185,
+              "linear_ar": 0.5988554931609477,
+              "naive": 4.030221855755176,
+              "seasonal_naive": 0.9964465078328082
+            }
+          },
+          {
+            "steps": "steps 9-12",
+            "winner": "linear_ar",
+            "mean": {
+              "analogues": 1.7288974274232236,
+              "combination": 1.2870050193806943,
+              "damped_drift": 3.681756126194647,
+              "drift": 3.5584344513531763,
+              "linear_ar": 0.6975156992438534,
+              "naive": 3.6776032784574464,
+              "seasonal_naive": 0.9652016900554922
+            }
+          }
+        ],
+        "one_model_score": 0.5650286844093766,
+        "per_horizon_score": 0.5650286844093766,
+        "gain_rel": 0.0,
+        "p_value": 0.5015034668273775,
+        "recommend": false,
+        "mode": "later windows"
+      },
+      "beats_reference": {
+        "reference": "naive",
+        "better": [
+          "analogues",
+          "combination",
+          "linear_ar",
+          "seasonal_naive"
+        ],
+        "spa_p": 0.002,
+        "t": {
+          "analogues": 2.6462966941760557,
+          "combination": 2.8735298893628896,
+          "damped_drift": 0.35766117760048,
+          "drift": 1.0084291269834187,
+          "linear_ar": 3.5060084019256452,
+          "seasonal_naive": 3.30402145869082
+        }
+      }
+    },
+    "synthetic:van_der_pol": {
+      "set": {
+        "alpha": 0.1,
+        "set": [
+          "linear_ar",
+          "analogues",
+          "combination"
+        ],
+        "dropped": [
+          "seasonal_naive",
+          "damped_drift",
+          "naive",
+          "drift"
+        ],
+        "p_value": {
+          "analogues": 0.705,
+          "combination": 0.705,
+          "damped_drift": 0.001,
+          "drift": 0.001,
+          "linear_ar": 1.0,
+          "naive": 0.001,
+          "seasonal_naive": 0.001
+        },
+        "mean": {
+          "analogues": 0.4872523895769395,
+          "combination": 5.1088682584585845,
+          "damped_drift": 47.92330770746727,
+          "drift": 48.06311369539634,
+          "linear_ar": 0.4770012311146206,
+          "naive": 47.92330770746727,
+          "seasonal_naive": 0.9876911642983691
+        },
+        "series": 30,
+        "windows": 5
+      },
+      "pairs": [
+        {
+          "a": "analogues",
+          "b": "combination",
+          "mean_diff": -4.621615868881645,
+          "p": 0.3744451167026732,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "analogues",
+          "b": "damped_drift",
+          "mean_diff": -47.43605531789033,
+          "p": 1.2262628437423767e-06,
+          "p_holm": 2.374216009227408e-05,
+          "better": "analogues"
+        },
+        {
+          "a": "analogues",
+          "b": "drift",
+          "mean_diff": -47.5758613058194,
+          "p": 1.3584464685103954e-06,
+          "p_holm": 2.374216009227408e-05,
+          "better": "analogues"
+        },
+        {
+          "a": "analogues",
+          "b": "linear_ar",
+          "mean_diff": 0.010251158462318812,
+          "p": 0.5080563285575667,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "analogues",
+          "b": "naive",
+          "mean_diff": -47.43605531789033,
+          "p": 1.2262628437423767e-06,
+          "p_holm": 2.374216009227408e-05,
+          "better": "analogues"
+        },
+        {
+          "a": "analogues",
+          "b": "seasonal_naive",
+          "mean_diff": -0.50043877472143,
+          "p": 6.0347659595358e-06,
+          "p_holm": 6.63824255548938e-05,
+          "better": "analogues"
+        },
+        {
+          "a": "combination",
+          "b": "damped_drift",
+          "mean_diff": -42.81443944900869,
+          "p": 0.0008646937869394291,
+          "p_holm": 0.00859334731007447,
+          "better": "combination"
+        },
+        {
+          "a": "combination",
+          "b": "drift",
+          "mean_diff": -42.954245436937754,
+          "p": 0.0008593347310074471,
+          "p_holm": 0.00859334731007447,
+          "better": "combination"
+        },
+        {
+          "a": "combination",
+          "b": "linear_ar",
+          "mean_diff": 4.631867027343965,
+          "p": 0.3725745795100796,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "combination",
+          "b": "naive",
+          "mean_diff": -42.81443944900869,
+          "p": 0.0008646937869394291,
+          "p_holm": 0.00859334731007447,
+          "better": "combination"
+        },
+        {
+          "a": "combination",
+          "b": "seasonal_naive",
+          "mean_diff": 4.121177094160216,
+          "p": 0.4228266849627562,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "damped_drift",
+          "b": "drift",
+          "mean_diff": -0.13980598792907234,
+          "p": 0.013174582279021364,
+          "p_holm": 0.09222207595314955,
+          "better": null
+        },
+        {
+          "a": "damped_drift",
+          "b": "linear_ar",
+          "mean_diff": 47.44630647635265,
+          "p": 1.187108004613704e-06,
+          "p_holm": 2.374216009227408e-05,
+          "better": "linear_ar"
+        },
+        {
+          "a": "damped_drift",
+          "b": "naive",
+          "mean_diff": 0.0,
+          "p": 1.0,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "damped_drift",
+          "b": "seasonal_naive",
+          "mean_diff": 46.935616543168905,
+          "p": 1.2408167278355972e-06,
+          "p_holm": 2.374216009227408e-05,
+          "better": "seasonal_naive"
+        },
+        {
+          "a": "drift",
+          "b": "linear_ar",
+          "mean_diff": 47.586112464281726,
+          "p": 1.3165430747823078e-06,
+          "p_holm": 2.374216009227408e-05,
+          "better": "linear_ar"
+        },
+        {
+          "a": "drift",
+          "b": "naive",
+          "mean_diff": 0.13980598792907234,
+          "p": 0.013174582279021364,
+          "p_holm": 0.09222207595314955,
+          "better": null
+        },
+        {
+          "a": "drift",
+          "b": "seasonal_naive",
+          "mean_diff": 47.07542253109797,
+          "p": 1.3759584344339102e-06,
+          "p_holm": 2.374216009227408e-05,
+          "better": "seasonal_naive"
+        },
+        {
+          "a": "linear_ar",
+          "b": "naive",
+          "mean_diff": -47.44630647635265,
+          "p": 1.187108004613704e-06,
+          "p_holm": 2.374216009227408e-05,
+          "better": "linear_ar"
+        },
+        {
+          "a": "linear_ar",
+          "b": "seasonal_naive",
+          "mean_diff": -0.5106899331837487,
+          "p": 5.314832999153915e-07,
+          "p_holm": 1.116114929822322e-05,
+          "better": "linear_ar"
+        },
+        {
+          "a": "naive",
+          "b": "seasonal_naive",
+          "mean_diff": 46.935616543168905,
+          "p": 1.2408167278355972e-06,
+          "p_holm": 2.374216009227408e-05,
+          "better": "seasonal_naive"
+        }
+      ],
+      "ranks": {
+        "series": 30,
+        "models": 7,
+        "mean_ranks": {
+          "analogues": 1.4,
+          "linear_ar": 1.6,
+          "seasonal_naive": 3.0,
+          "combination": 4.0,
+          "damped_drift": 5.766666666666667,
+          "naive": 5.766666666666667,
+          "drift": 6.466666666666667
+        },
+        "friedman_stat": 169.17818181818183,
+        "friedman_p": 6.718784345305114e-34,
+        "critical_difference": 1.6444943360648825
+      },
+      "pick": "linear_ar",
+      "rule": "lowest loss",
+      "best_estimate": "linear_ar",
+      "tolerance": 0.02,
+      "practically_as_good": {
+        "analogues": 0.404,
+        "combination": 0.316,
+        "damped_drift": 0.0,
+        "drift": 0.0,
+        "linear_ar": 0.518,
+        "naive": 0.0,
+        "seasonal_naive": 0.0
+      },
+      "prefer": null,
+      "honest": {
+        "rule_score": 0.4884129726870245,
+        "lowest_score": 0.4884129726870245,
+        "p_value": 1.0,
+        "picks": [
+          "analogues",
+          "analogues",
+          "linear_ar",
+          "linear_ar"
+        ],
+        "mode": "later windows"
+      },
+      "horizons": {
+        "buckets": [
+          {
+            "steps": "steps 1-4",
+            "winner": "linear_ar",
+            "mean": {
+              "analogues": 0.5062371088844448,
+              "combination": 4.4875367176070675,
+              "damped_drift": 41.09610903844155,
+              "drift": 41.31749008231325,
+              "linear_ar": 0.4443101236912779,
+              "naive": 41.09610903844155,
+              "seasonal_naive": 1.0473362047915438
+            }
+          },
+          {
+            "steps": "steps 5-8",
+            "winner": "linear_ar",
+            "mean": {
+              "analogues": 0.48847861795497105,
+              "combination": 7.908726256825512,
+              "damped_drift": 76.43816030519282,
+              "drift": 76.86242816561516,
+              "linear_ar": 0.4598017354391705,
+              "naive": 76.43816030519282,
+              "seasonal_naive": 0.9195881505663298
+            }
+          },
+          {
+            "steps": "steps 9-12",
+            "winner": "analogues",
+            "mean": {
+              "analogues": 0.46704144189140245,
+              "combination": 2.930341800943175,
+              "damped_drift": 26.23565377876745,
+              "drift": 26.009422838260615,
+              "linear_ar": 0.5268918342134135,
+              "naive": 26.23565377876745,
+              "seasonal_naive": 0.9961491375372347
+            }
+          }
+        ],
+        "one_model_score": 0.4884129726870245,
+        "per_horizon_score": 0.46244586328713044,
+        "gain_rel": 0.053166297481893054,
+        "p_value": 0.029793367592767343,
+        "recommend": true,
+        "mode": "later windows"
+      },
+      "beats_reference": {
+        "reference": "naive",
+        "better": [
+          "analogues",
+          "combination",
+          "linear_ar",
+          "seasonal_naive"
+        ],
+        "spa_p": 0.0,
+        "t": {
+          "analogues": 4.851346196138628,
+          "combination": 3.3312098880405063,
+          "damped_drift": 0.0,
+          "drift": -2.4790148449673386,
+          "linear_ar": 4.857777330126663,
+          "seasonal_naive": 4.849005993236463
+        }
+      }
+    },
+    "(all)": {
+      "set": {
+        "alpha": 0.1,
+        "set": [
+          "linear_ar",
+          "combination"
+        ],
+        "dropped": [
+          "seasonal_naive",
+          "naive",
+          "damped_drift",
+          "drift",
+          "analogues"
+        ],
+        "p_value": {
+          "analogues": 0.022,
+          "combination": 0.521,
+          "damped_drift": 0.017,
+          "drift": 0.017,
+          "linear_ar": 1.0,
+          "naive": 0.017,
+          "seasonal_naive": 0.004
+        },
+        "mean": {
+          "analogues": 1.875550091436882,
+          "combination": 2.2830196621941954,
+          "damped_drift": 10.20625526744806,
+          "drift": 10.224767785494686,
+          "linear_ar": 1.4821706922931712,
+          "naive": 10.210119701251998,
+          "seasonal_naive": 1.7275606731243092
+        },
+        "series": 180,
+        "windows": 5
+      },
+      "pairs": [
+        {
+          "a": "analogues",
+          "b": "combination",
+          "mean_diff": -0.4074695707573133,
+          "p": 0.6597347843415963,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "analogues",
+          "b": "damped_drift",
+          "mean_diff": -8.330705176011177,
+          "p": 0.002176895473320975,
+          "p_holm": 0.03493804780922038,
+          "better": "analogues"
+        },
+        {
+          "a": "analogues",
+          "b": "drift",
+          "mean_diff": -8.349217694057804,
+          "p": 0.0021883289149128558,
+          "p_holm": 0.03493804780922038,
+          "better": "analogues"
+        },
+        {
+          "a": "analogues",
+          "b": "linear_ar",
+          "mean_diff": 0.3933793991437105,
+          "p": 0.010171490236246531,
+          "p_holm": 0.08137192188997225,
+          "better": null
+        },
+        {
+          "a": "analogues",
+          "b": "naive",
+          "mean_diff": -8.334569609815116,
+          "p": 0.002172684178475833,
+          "p_holm": 0.03493804780922038,
+          "better": "analogues"
+        },
+        {
+          "a": "analogues",
+          "b": "seasonal_naive",
+          "mean_diff": 0.14798941831257276,
+          "p": 0.1559189762145245,
+          "p_holm": 0.935513857287147,
+          "better": null
+        },
+        {
+          "a": "combination",
+          "b": "damped_drift",
+          "mean_diff": -7.923235605253864,
+          "p": 0.004379280142518816,
+          "p_holm": 0.04817208156770698,
+          "better": "combination"
+        },
+        {
+          "a": "combination",
+          "b": "drift",
+          "mean_diff": -7.94174812330049,
+          "p": 0.0043908456713656445,
+          "p_holm": 0.04817208156770698,
+          "better": "combination"
+        },
+        {
+          "a": "combination",
+          "b": "linear_ar",
+          "mean_diff": 0.8008489699010238,
+          "p": 0.40631097588768705,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "combination",
+          "b": "naive",
+          "mean_diff": -7.927100039057804,
+          "p": 0.004392988255378083,
+          "p_holm": 0.04817208156770698,
+          "better": "combination"
+        },
+        {
+          "a": "combination",
+          "b": "seasonal_naive",
+          "mean_diff": 0.5554589890698861,
+          "p": 0.5528450433521198,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "damped_drift",
+          "b": "drift",
+          "mean_diff": -0.018512518046626666,
+          "p": 0.12212586783379466,
+          "p_holm": 0.8548810748365626,
+          "better": null
+        },
+        {
+          "a": "damped_drift",
+          "b": "linear_ar",
+          "mean_diff": 8.724084575154889,
+          "p": 0.0017502286797825147,
+          "p_holm": 0.03493804780922038,
+          "better": "linear_ar"
+        },
+        {
+          "a": "damped_drift",
+          "b": "naive",
+          "mean_diff": -0.0038644338039395807,
+          "p": 0.6585092716568219,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "damped_drift",
+          "b": "seasonal_naive",
+          "mean_diff": 8.47869459432375,
+          "p": 0.00189889908964191,
+          "p_holm": 0.03493804780922038,
+          "better": "seasonal_naive"
+        },
+        {
+          "a": "drift",
+          "b": "linear_ar",
+          "mean_diff": 8.742597093201514,
+          "p": 0.0017599359223756895,
+          "p_holm": 0.03493804780922038,
+          "better": "linear_ar"
+        },
+        {
+          "a": "drift",
+          "b": "naive",
+          "mean_diff": 0.01464808424268709,
+          "p": 0.3305283449504467,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "drift",
+          "b": "seasonal_naive",
+          "mean_diff": 8.497207112370377,
+          "p": 0.0019092725007564492,
+          "p_holm": 0.03493804780922038,
+          "better": "seasonal_naive"
+        },
+        {
+          "a": "linear_ar",
+          "b": "naive",
+          "mean_diff": -8.727949008958827,
+          "p": 0.001746902390461019,
+          "p_holm": 0.03493804780922038,
+          "better": "linear_ar"
+        },
+        {
+          "a": "linear_ar",
+          "b": "seasonal_naive",
+          "mean_diff": -0.2453899808311378,
+          "p": 0.0001844178691774626,
+          "p_holm": 0.0038727752527267143,
+          "better": "linear_ar"
+        },
+        {
+          "a": "naive",
+          "b": "seasonal_naive",
+          "mean_diff": 8.482559028127689,
+          "p": 0.0018949882459174084,
+          "p_holm": 0.03493804780922038,
+          "better": "seasonal_naive"
+        }
+      ],
+      "ranks": {
+        "series": 180,
+        "models": 7,
+        "mean_ranks": {
+          "linear_ar": 2.9833333333333334,
+          "combination": 3.0,
+          "analogues": 3.2944444444444443,
+          "seasonal_naive": 3.7916666666666665,
+          "naive": 4.783333333333333,
+          "damped_drift": 4.808333333333334,
+          "drift": 5.338888888888889
+        },
+        "friedman_stat": 223.1742053789738,
+        "friedman_p": 2.1893671689266125e-45,
+        "critical_difference": 0.6713620013759937
+      },
+      "pick": "linear_ar",
+      "rule": "lowest loss",
+      "best_estimate": "linear_ar",
+      "tolerance": 0.02,
+      "practically_as_good": {
+        "analogues": 0.0,
+        "combination": 0.262,
+        "damped_drift": 0.0,
+        "drift": 0.0,
+        "linear_ar": 0.787,
+        "naive": 0.0,
+        "seasonal_naive": 0.0
+      },
+      "prefer": null,
+      "honest": {
+        "rule_score": 1.4870813366814515,
+        "lowest_score": 1.4870813366814515,
+        "p_value": 1.0,
+        "picks": [
+          "linear_ar",
+          "linear_ar",
+          "linear_ar",
+          "linear_ar"
+        ],
+        "mode": "later windows"
+      },
+      "horizons": null,
+      "beats_reference": {
+        "reference": "naive",
+        "better": [
+          "analogues",
+          "combination",
+          "linear_ar",
+          "seasonal_naive"
+        ],
+        "spa_p": 0.009,
+        "t": {
+          "analogues": 3.065552241189084,
+          "combination": 2.84847081352081,
+          "damped_drift": 0.44197227095181835,
+          "drift": -0.9730502163442034,
+          "linear_ar": 3.130195101306697,
+          "seasonal_naive": 3.106215085872185
+        }
+      }
+    }
+  },
+  "verdict": {
+    "synthetic:ar_differences": "Choose linear_ar. The data cannot rule out 6 models (linear_ar, drift, damped_drift, combination, naive, seasonal_naive); with 90% confidence the best by mase is among them, and linear_ar is the one with the lowest loss. The simpler naive cannot be ruled out, but it is not shown to be practically as good (within 2% of the best with probability 0.27). analogues is worse and can be dropped. By mase, linear_ar is the best model with probability 0.79; counting the cases where another model is better, picking it costs on average 0.2% more than picking the best would. linear_ar and drift are not significantly different (p = 0.36). Choosing this way holds up on later windows (within under 0.1%). No model is shown to beat naive (p = 0.26 that none does). Tested one pair at a time, the stricter test, corrected for the number of pairs (Holm), separates 0 of 21 pairs.",
+    "synthetic:lorenz": "Choose analogues. It is the only model the data cannot rule out: with 90% confidence it is the best by mase. linear_ar, damped_drift, naive, drift, seasonal_naive, combination are worse and can be dropped. By mase, analogues is the best model with probability 1.00, in every resample of your series. The usual test says analogues beats combination (p = 2.63e-15), but on your data that test raises false alarms in 63% of simulations of equally good forecasters; the difference is not confirmed (p = 0.069 once that is accounted for). Choosing this way holds up on later windows (within under 0.1%). analogues beats naive, with at most a 5% chance that any such claim is false (stepwise test; p = 0.003 that none does). Tested one pair at a time, the stricter test, corrected for the number of pairs (Holm), separates 5 of 21 pairs.",
+    "synthetic:random_walk": "Choose naive. The data cannot rule out 7 models (naive, seasonal_naive, drift, combination, damped_drift, linear_ar, analogues); with 90% confidence the best by mase is among them, and naive is the one with the lowest loss. By mase, naive is the best model with probability 0.47; counting the cases where another model is better, picking it costs on average 0.4% more than picking the best would. drift, combination could also be best: the data cannot separate them yet. seasonal_naive and naive give identical forecasts here. Choosing this way holds up on later windows (within under 0.1%). No model is shown to beat naive (p = 1 that none does). Tested one pair at a time, the stricter test, corrected for the number of pairs (Holm), separates 0 of 21 pairs. Different models lead at different horizons (steps 1-4: drift, steps 5-8: combination, steps 9-12: naive), but choosing per horizon is not a reliable gain on later windows (p = 0.29); one model for every horizon is enough.",
+    "synthetic:rossler": "Choose analogues. The data cannot rule out 2 models (analogues, combination); with 90% confidence the best by mase is among them, and analogues is the one with the lowest loss. linear_ar, seasonal_naive, drift, damped_drift, naive are worse and can be dropped. By mase, analogues is the best model with probability 1.00, in every resample of your series. The usual test says analogues beats combination (p = 2.22e-18), but on your data that test raises false alarms in 72% of simulations of equally good forecasters; the difference is not confirmed (p = 0.18 once that is accounted for). Choosing this way holds up on later windows (within under 0.1%). analogues, combination, linear_ar, seasonal_naive beat naive, with at most a 5% chance that any such claim is false (stepwise test; p = 0 that none does). Tested one pair at a time, the stricter test, corrected for the number of pairs (Holm), separates 17 of 21 pairs.",
+    "synthetic:seasonal_trend": "Choose linear_ar. The data cannot rule out 2 models (linear_ar, combination); with 90% confidence the best by mase is among them, and linear_ar is the one with the lowest loss. naive, damped_drift, drift, seasonal_naive, analogues are worse and can be dropped. By mase, linear_ar is the best model with probability 1.00, in every resample of your series. linear_ar beats seasonal_naive (p = 0.000802, confirmed by simulating equally good forecasters on your data). Choosing this way holds up on later windows (within under 0.1%). analogues, combination, linear_ar, seasonal_naive beat naive, with at most a 5% chance that any such claim is false (stepwise test; p = 0.002 that none does). Tested one pair at a time, the stricter test, corrected for the number of pairs (Holm), separates 12 of 21 pairs.",
+    "synthetic:van_der_pol": "Choose linear_ar. The data cannot rule out 3 models (linear_ar, analogues, combination); with 90% confidence the best by mase is among them, and linear_ar is the one with the lowest loss. seasonal_naive, damped_drift, naive, drift are worse and can be dropped. By mase, linear_ar is the best model with probability 0.76; counting the cases where another model is better, picking it costs on average 0.4% more than picking the best would. analogues could also be best: the data cannot separate them yet. linear_ar and analogues are not significantly different (p = 0.53). Backtests flatter the winner: choosing this way scores 0.488 on later windows, not 0.429 (13.7% worse). analogues, combination, linear_ar, seasonal_naive beat naive, with at most a 5% chance that any such claim is false (stepwise test; p = 0 that none does). Tested one pair at a time, the stricter test, corrected for the number of pairs (Holm), separates 14 of 21 pairs. Choose per horizon (steps 1-4: linear_ar, steps 5-8: linear_ar, steps 9-12: analogues): 5.3% better than one model on later windows (p = 0.030).",
+    "(all)": "Choose linear_ar. The data cannot rule out 2 models (linear_ar, combination); with 90% confidence the best by mase is among them, and linear_ar is the one with the lowest loss. seasonal_naive, naive, damped_drift, drift, analogues are worse and can be dropped. By mase, linear_ar is the best model with probability 1.00, in every resample of your series. linear_ar beats seasonal_naive (p = 0.000184, confirmed by simulating equally good forecasters on your data). Backtests flatter the winner: choosing this way scores 1.49 on later windows, not 1.43 (4.1% worse). analogues, combination, linear_ar, seasonal_naive beat naive, with at most a 5% chance that any such claim is false (stepwise test; p = 0.009 that none does). Tested one pair at a time, the stricter test, corrected for the number of pairs (Holm), separates 13 of 21 pairs."
+  },
+  "segments": {
+    "winners": {
+      "synthetic:ar_differences": "linear_ar",
+      "synthetic:lorenz": "analogues",
+      "synthetic:random_walk": "naive",
+      "synthetic:rossler": "analogues",
+      "synthetic:seasonal_trend": "linear_ar",
+      "synthetic:van_der_pol": "linear_ar"
+    },
+    "one_model_score": 1.4870813366814515,
+    "per_segment_score": 1.275566095288407,
+    "gain_rel": 0.14223515296416722,
+    "p_value": 1.525045980070998e-15,
+    "recommend": true,
+    "mode": "later windows"
+  },
+  "disagreement": [],
+  "text": [
+    "synthetic:ar_differences: Choose linear_ar. The data cannot rule out 6 models (linear_ar, drift, damped_drift, combination, naive, seasonal_naive); with 90% confidence the best by mase is among them, and linear_ar is the one with the lowest loss. The simpler naive cannot be ruled out, but it is not shown to be practically as good (within 2% of the best with probability 0.27). analogues is worse and can be dropped. By mase, linear_ar is the best model with probability 0.79; counting the cases where another model is better, picking it costs on average 0.2% more than picking the best would. linear_ar and drift are not significantly different (p = 0.36). Choosing this way holds up on later windows (within under 0.1%). No model is shown to beat naive (p = 0.26 that none does). Tested one pair at a time, the stricter test, corrected for the number of pairs (Holm), separates 0 of 21 pairs.",
+    "synthetic:lorenz: Choose analogues. It is the only model the data cannot rule out: with 90% confidence it is the best by mase. linear_ar, damped_drift, naive, drift, seasonal_naive, combination are worse and can be dropped. By mase, analogues is the best model with probability 1.00, in every resample of your series. The usual test says analogues beats combination (p = 2.63e-15), but on your data that test raises false alarms in 63% of simulations of equally good forecasters; the difference is not confirmed (p = 0.069 once that is accounted for). Choosing this way holds up on later windows (within under 0.1%). analogues beats naive, with at most a 5% chance that any such claim is false (stepwise test; p = 0.003 that none does). Tested one pair at a time, the stricter test, corrected for the number of pairs (Holm), separates 5 of 21 pairs.",
+    "synthetic:random_walk: Choose naive. The data cannot rule out 7 models (naive, seasonal_naive, drift, combination, damped_drift, linear_ar, analogues); with 90% confidence the best by mase is among them, and naive is the one with the lowest loss. By mase, naive is the best model with probability 0.47; counting the cases where another model is better, picking it costs on average 0.4% more than picking the best would. drift, combination could also be best: the data cannot separate them yet. seasonal_naive and naive give identical forecasts here. Choosing this way holds up on later windows (within under 0.1%). No model is shown to beat naive (p = 1 that none does). Tested one pair at a time, the stricter test, corrected for the number of pairs (Holm), separates 0 of 21 pairs. Different models lead at different horizons (steps 1-4: drift, steps 5-8: combination, steps 9-12: naive), but choosing per horizon is not a reliable gain on later windows (p = 0.29); one model for every horizon is enough.",
+    "synthetic:rossler: Choose analogues. The data cannot rule out 2 models (analogues, combination); with 90% confidence the best by mase is among them, and analogues is the one with the lowest loss. linear_ar, seasonal_naive, drift, damped_drift, naive are worse and can be dropped. By mase, analogues is the best model with probability 1.00, in every resample of your series. The usual test says analogues beats combination (p = 2.22e-18), but on your data that test raises false alarms in 72% of simulations of equally good forecasters; the difference is not confirmed (p = 0.18 once that is accounted for). Choosing this way holds up on later windows (within under 0.1%). analogues, combination, linear_ar, seasonal_naive beat naive, with at most a 5% chance that any such claim is false (stepwise test; p = 0 that none does). Tested one pair at a time, the stricter test, corrected for the number of pairs (Holm), separates 17 of 21 pairs.",
+    "synthetic:seasonal_trend: Choose linear_ar. The data cannot rule out 2 models (linear_ar, combination); with 90% confidence the best by mase is among them, and linear_ar is the one with the lowest loss. naive, damped_drift, drift, seasonal_naive, analogues are worse and can be dropped. By mase, linear_ar is the best model with probability 1.00, in every resample of your series. linear_ar beats seasonal_naive (p = 0.000802, confirmed by simulating equally good forecasters on your data). Choosing this way holds up on later windows (within under 0.1%). analogues, combination, linear_ar, seasonal_naive beat naive, with at most a 5% chance that any such claim is false (stepwise test; p = 0.002 that none does). Tested one pair at a time, the stricter test, corrected for the number of pairs (Holm), separates 12 of 21 pairs.",
+    "synthetic:van_der_pol: Choose linear_ar. The data cannot rule out 3 models (linear_ar, analogues, combination); with 90% confidence the best by mase is among them, and linear_ar is the one with the lowest loss. seasonal_naive, damped_drift, naive, drift are worse and can be dropped. By mase, linear_ar is the best model with probability 0.76; counting the cases where another model is better, picking it costs on average 0.4% more than picking the best would. analogues could also be best: the data cannot separate them yet. linear_ar and analogues are not significantly different (p = 0.53). Backtests flatter the winner: choosing this way scores 0.488 on later windows, not 0.429 (13.7% worse). analogues, combination, linear_ar, seasonal_naive beat naive, with at most a 5% chance that any such claim is false (stepwise test; p = 0 that none does). Tested one pair at a time, the stricter test, corrected for the number of pairs (Holm), separates 14 of 21 pairs. Choose per horizon (steps 1-4: linear_ar, steps 5-8: linear_ar, steps 9-12: analogues): 5.3% better than one model on later windows (p = 0.030).",
+    "(all): Choose linear_ar. The data cannot rule out 2 models (linear_ar, combination); with 90% confidence the best by mase is among them, and linear_ar is the one with the lowest loss. seasonal_naive, naive, damped_drift, drift, analogues are worse and can be dropped. By mase, linear_ar is the best model with probability 1.00, in every resample of your series. linear_ar beats seasonal_naive (p = 0.000184, confirmed by simulating equally good forecasters on your data). Backtests flatter the winner: choosing this way scores 1.49 on later windows, not 1.43 (4.1% worse). analogues, combination, linear_ar, seasonal_naive beat naive, with at most a 5% chance that any such claim is false (stepwise test; p = 0.009 that none does). Tested one pair at a time, the stricter test, corrected for the number of pairs (Holm), separates 13 of 21 pairs.",
+    "Choose per segment (synthetic:ar_differences: linear_ar, synthetic:lorenz: analogues, synthetic:random_walk: naive, synthetic:rossler: analogues, synthetic:seasonal_trend: linear_ar, synthetic:van_der_pol: linear_ar): 14.2% better than one model on later windows (p = 0.000)."
+  ],
+  "confidence": [
+    {
+      "model": "linear_ar",
+      "mean": 3.8283646944117744,
+      "p_best": 0.79,
+      "expected_loss": 0.008455751234171388,
+      "expected_loss_rel": 0.0021917881874125886,
+      "series": 30,
+      "dataset": "synthetic:ar_differences"
+    },
+    {
+      "model": "drift",
+      "mean": 3.9017484080736753,
+      "p_best": 0.142,
+      "expected_loss": 0.08073907829571247,
+      "expected_loss_rel": 0.021234546895236836,
+      "series": 30,
+      "dataset": "synthetic:ar_differences"
+    },
+    {
+      "model": "damped_drift",
+      "mean": 3.913007808966523,
+      "p_best": 0.015,
+      "expected_loss": 0.09246616016437428,
+      "expected_loss_rel": 0.024340339936546516,
+      "series": 30,
+      "dataset": "synthetic:ar_differences"
+    },
+    {
+      "model": "combination",
+      "mean": 3.9305197337674618,
+      "p_best": 0.03,
+      "expected_loss": 0.11090454789989022,
+      "expected_loss_rel": 0.029182612294449854,
+      "series": 30,
+      "dataset": "synthetic:ar_differences"
+    },
+    {
+      "model": "seasonal_naive",
+      "mean": 3.952404133276988,
+      "p_best": 0.0,
+      "expected_loss": 0.13136515555327835,
+      "expected_loss_rel": 0.03468428460402855,
+      "series": 30,
+      "dataset": "synthetic:ar_differences"
+    },
+    {
+      "model": "naive",
+      "mean": 3.952404133276988,
+      "p_best": 0.023,
+      "expected_loss": 0.13136515555327835,
+      "expected_loss_rel": 0.03468428460402855,
+      "series": 30,
+      "dataset": "synthetic:ar_differences"
+    },
+    {
+      "model": "analogues",
+      "mean": 5.2688125395963885,
+      "p_best": 0.0,
+      "expected_loss": 1.4660523211846221,
+      "expected_loss_rel": 0.38312215565452057,
+      "series": 30,
+      "dataset": "synthetic:ar_differences"
+    },
+    {
+      "model": "analogues",
+      "mean": 0.235614170944014,
+      "p_best": 1.0,
+      "expected_loss": 0.0,
+      "expected_loss_rel": 0.0,
+      "series": 30,
+      "dataset": "synthetic:lorenz"
+    },
+    {
+      "model": "combination",
+      "mean": 0.5159887101787404,
+      "p_best": 0.0,
+      "expected_loss": 0.2798870048641892,
+      "expected_loss_rel": 1.1936344669641537,
+      "series": 30,
+      "dataset": "synthetic:lorenz"
+    },
+    {
+      "model": "linear_ar",
+      "mean": 0.7952783326517363,
+      "p_best": 0.0,
+      "expected_loss": 0.5591611929932394,
+      "expected_loss_rel": 2.383752593525494,
+      "series": 30,
+      "dataset": "synthetic:lorenz"
+    },
+    {
+      "model": "damped_drift",
+      "mean": 0.8392077707130051,
+      "p_best": 0.0,
+      "expected_loss": 0.6016615219913536,
+      "expected_loss_rel": 2.5660456949718515,
+      "series": 30,
+      "dataset": "synthetic:lorenz"
+    },
+    {
+      "model": "naive",
+      "mean": 0.8392077707130051,
+      "p_best": 0.0,
+      "expected_loss": 0.6016615219913536,
+      "expected_loss_rel": 2.5660456949718515,
+      "series": 30,
+      "dataset": "synthetic:lorenz"
+    },
+    {
+      "model": "drift",
+      "mean": 0.8432206188609082,
+      "p_best": 0.0,
+      "expected_loss": 0.6056621877933862,
+      "expected_loss_rel": 2.583142574198232,
+      "series": 30,
+      "dataset": "synthetic:lorenz"
+    },
+    {
+      "model": "seasonal_naive",
+      "mean": 1.0260322231958772,
+      "p_best": 0.0,
+      "expected_loss": 0.7892174385205997,
+      "expected_loss_rel": 3.3634920879194516,
+      "series": 30,
+      "dataset": "synthetic:lorenz"
+    },
+    {
+      "model": "seasonal_naive",
+      "mean": 2.371007336835527,
+      "p_best": 0.0,
+      "expected_loss": 0.008255952934313287,
+      "expected_loss_rel": 0.0035135593741849394,
+      "series": 30,
+      "dataset": "synthetic:random_walk"
+    },
+    {
+      "model": "naive",
+      "mean": 2.371007336835527,
+      "p_best": 0.471,
+      "expected_loss": 0.008255952934313287,
+      "expected_loss_rel": 0.0035135593741849394,
+      "series": 30,
+      "dataset": "synthetic:random_walk"
+    },
+    {
+      "model": "drift",
+      "mean": 2.3804668083215756,
+      "p_best": 0.237,
+      "expected_loss": 0.017681774659783465,
+      "expected_loss_rel": 0.0073996351306580286,
+      "series": 30,
+      "dataset": "synthetic:random_walk"
+    },
+    {
+      "model": "combination",
+      "mean": 2.3868589611091644,
+      "p_best": 0.237,
+      "expected_loss": 0.02291210886094468,
+      "expected_loss_rel": 0.009736419036671301,
+      "series": 30,
+      "dataset": "synthetic:random_walk"
+    },
+    {
+      "model": "damped_drift",
+      "mean": 2.388992188876833,
+      "p_best": 0.0,
+      "expected_loss": 0.026273813106876154,
+      "expected_loss_rel": 0.0110913430990088,
+      "series": 30,
+      "dataset": "synthetic:random_walk"
+    },
+    {
+      "model": "linear_ar",
+      "mean": 2.407899703487309,
+      "p_best": 0.055,
+      "expected_loss": 0.04409129777191527,
+      "expected_loss_rel": 0.01871932587388112,
+      "series": 30,
+      "dataset": "synthetic:random_walk"
+    },
+    {
+      "model": "analogues",
+      "mean": 3.0670151638117824,
+      "p_best": 0.0,
+      "expected_loss": 0.6987685527379585,
+      "expected_loss_rel": 0.2961066378200996,
+      "series": 30,
+      "dataset": "synthetic:random_walk"
+    },
+    {
+      "model": "analogues",
+      "mean": 0.1525525246425127,
+      "p_best": 1.0,
+      "expected_loss": 0.0,
+      "expected_loss_rel": 0.0,
+      "series": 30,
+      "dataset": "synthetic:rossler"
+    },
+    {
+      "model": "combination",
+      "mean": 0.578740831311145,
+      "p_best": 0.0,
+      "expected_loss": 0.4260684872200679,
+      "expected_loss_rel": 2.822585966204047,
+      "series": 30,
+      "dataset": "synthetic:rossler"
+    },
+    {
+      "model": "linear_ar",
+      "mean": 0.8375693612804055,
+      "p_best": 0.0,
+      "expected_loss": 0.6852693646334374,
+      "expected_loss_rel": 4.530776702320757,
+      "series": 30,
+      "dataset": "synthetic:rossler"
+    },
+    {
+      "model": "seasonal_naive",
+      "mean": 1.0429957321127803,
+      "p_best": 0.0,
+      "expected_loss": 0.8909493323647463,
+      "expected_loss_rel": 5.8936672033108515,
+      "series": 30,
+      "dataset": "synthetic:rossler"
+    },
+    {
+      "model": "naive",
+      "mean": 2.269870606526999,
+      "p_best": 0.0,
+      "expected_loss": 2.1149257025352504,
+      "expected_loss_rel": 13.997922083313556,
+      "series": 30,
+      "dataset": "synthetic:rossler"
+    },
+    {
+      "model": "damped_drift",
+      "mean": 2.269870606526999,
+      "p_best": 0.0,
+      "expected_loss": 2.1149257025352504,
+      "expected_loss_rel": 13.997922083313556,
+      "series": 30,
+      "dataset": "synthetic:rossler"
+    },
+    {
+      "model": "drift",
+      "mean": 2.2995091499498046,
+      "p_best": 0.0,
+      "expected_loss": 2.1445889243804888,
+      "expected_loss_rel": 14.193771596271405,
+      "series": 30,
+      "dataset": "synthetic:rossler"
+    },
+    {
+      "model": "linear_ar",
+      "mean": 0.5469108308131818,
+      "p_best": 1.0,
+      "expected_loss": 0.0,
+      "expected_loss_rel": 0.0,
+      "series": 30,
+      "dataset": "synthetic:seasonal_trend"
+    },
+    {
+      "model": "seasonal_naive",
+      "mean": 0.9852334490263124,
+      "p_best": 0.0,
+      "expected_loss": 0.4369305404159814,
+      "expected_loss_rel": 0.8053621770620952,
+      "series": 30,
+      "dataset": "synthetic:seasonal_trend"
+    },
+    {
+      "model": "combination",
+      "mean": 1.1771414783400747,
+      "p_best": 0.0,
+      "expected_loss": 0.630287557897339,
+      "expected_loss_rel": 1.153497041175268,
+      "series": 30,
+      "dataset": "synthetic:seasonal_trend"
+    },
+    {
+      "model": "analogues",
+      "mean": 2.0420537600496553,
+      "p_best": 0.0,
+      "expected_loss": 1.4944881939583525,
+      "expected_loss_rel": 2.748835645431483,
+      "series": 30,
+      "dataset": "synthetic:seasonal_trend"
+    },
+    {
+      "model": "drift",
+      "mean": 3.86054803236581,
+      "p_best": 0.0,
+      "expected_loss": 3.3179303786388528,
+      "expected_loss_rel": 6.066027067942353,
+      "series": 30,
+      "dataset": "synthetic:seasonal_trend"
+    },
+    {
+      "model": "damped_drift",
+      "mean": 3.903145522137728,
+      "p_best": 0.0,
+      "expected_loss": 3.359178636968225,
+      "expected_loss_rel": 6.143740376905761,
+      "series": 30,
+      "dataset": "synthetic:seasonal_trend"
+    },
+    {
+      "model": "naive",
+      "mean": 3.904920652692206,
+      "p_best": 0.0,
+      "expected_loss": 3.36089452915945,
+      "expected_loss_rel": 6.146945617090571,
+      "series": 30,
+      "dataset": "synthetic:seasonal_trend"
+    },
+    {
+      "model": "linear_ar",
+      "mean": 0.4770012311146205,
+      "p_best": 0.761,
+      "expected_loss": 0.002009671211518285,
+      "expected_loss_rel": 0.0043262794947845655,
+      "series": 30,
+      "dataset": "synthetic:van_der_pol"
+    },
+    {
+      "model": "analogues",
+      "mean": 0.4872523895769395,
+      "p_best": 0.239,
+      "expected_loss": 0.013221492433730482,
+      "expected_loss_rel": 0.027779285500505572,
+      "series": 30,
+      "dataset": "synthetic:van_der_pol"
+    },
+    {
+      "model": "seasonal_naive",
+      "mean": 0.9876911642983692,
+      "p_best": 0.0,
+      "expected_loss": 0.512523878231056,
+      "expected_loss_rel": 1.079750259907202,
+      "series": 30,
+      "dataset": "synthetic:van_der_pol"
+    },
+    {
+      "model": "combination",
+      "mean": 5.108868258458585,
+      "p_best": 0.0,
+      "expected_loss": 4.630897568050465,
+      "expected_loss_rel": 9.754985238372909,
+      "series": 30,
+      "dataset": "synthetic:van_der_pol"
+    },
+    {
+      "model": "naive",
+      "mean": 47.92330770746727,
+      "p_best": 0.0,
+      "expected_loss": 47.41216614189154,
+      "expected_loss_rel": 99.873124189576,
+      "series": 30,
+      "dataset": "synthetic:van_der_pol"
+    },
+    {
+      "model": "damped_drift",
+      "mean": 47.92330770746727,
+      "p_best": 0.0,
+      "expected_loss": 47.41216614189154,
+      "expected_loss_rel": 99.873124189576,
+      "series": 30,
+      "dataset": "synthetic:van_der_pol"
+    },
+    {
+      "model": "drift",
+      "mean": 48.063113695396325,
+      "p_best": 0.0,
+      "expected_loss": 47.55081113428065,
+      "expected_loss_rel": 100.16518608617233,
+      "series": 30,
+      "dataset": "synthetic:van_der_pol"
+    },
+    {
+      "model": "linear_ar",
+      "mean": 1.4821706922931712,
+      "p_best": 1.0,
+      "expected_loss": 0.0,
+      "expected_loss_rel": 0.0,
+      "series": 180,
+      "dataset": "(all)"
+    },
+    {
+      "model": "seasonal_naive",
+      "mean": 1.7275606731243098,
+      "p_best": 0.0,
+      "expected_loss": 0.24475405916262688,
+      "expected_loss_rel": 0.1667150248817946,
+      "series": 180,
+      "dataset": "(all)"
+    },
+    {
+      "model": "analogues",
+      "mean": 1.8755500914368817,
+      "p_best": 0.0,
+      "expected_loss": 0.38894228799321284,
+      "expected_loss_rel": 0.2627965665470292,
+      "series": 180,
+      "dataset": "(all)"
+    },
+    {
+      "model": "combination",
+      "mean": 2.283019662194196,
+      "p_best": 0.0,
+      "expected_loss": 0.8031595066779001,
+      "expected_loss_rel": 0.5475999749479621,
+      "series": 180,
+      "dataset": "(all)"
+    },
+    {
+      "model": "damped_drift",
+      "mean": 10.20625526744806,
+      "p_best": 0.0,
+      "expected_loss": 8.749898395009952,
+      "expected_loss_rel": 5.964871274679598,
+      "series": 180,
+      "dataset": "(all)"
+    },
+    {
+      "model": "naive",
+      "mean": 10.210119701252001,
+      "p_best": 0.0,
+      "expected_loss": 8.753410482061105,
+      "expected_loss_rel": 5.967292719180783,
+      "series": 180,
+      "dataset": "(all)"
+    },
+    {
+      "model": "drift",
+      "mean": 10.224767785494686,
+      "p_best": 0.0,
+      "expected_loss": 8.769138603395085,
+      "expected_loss_rel": 5.977954190650666,
+      "series": 180,
+      "dataset": "(all)"
+    }
+  ]
+}

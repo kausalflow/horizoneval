@@ -66,6 +66,39 @@ def seasonal_trend(n, N, rng, period=12):
     return 10 + trend + 2 * season + noise
 
 
+def logistic(n, N, rng, burn=100):
+    """The logistic map x -> 4x(1-x): spectrally white, yet a deterministic function of its last value (all of its
+    predictability is in the phases; the paper's case for the surrogate test)."""
+    x = rng.uniform(0.05, 0.95, size=N)
+    out = np.empty((N, n))
+    for t in range(burn + n):
+        x = 4 * x * (1 - x)
+        x = np.where((x <= 0) | (x >= 1), rng.uniform(0.05, 0.95, size=N), x)  # leave the fixed points
+        if t >= burn:
+            out[:, t - burn] = x
+    return out
+
+
+def henon(n, N, rng, burn=100):
+    """First coordinate of the Henon map (a = 1.4, b = 0.3): not white, invertible, deterministic."""
+    x, y = rng.uniform(-0.1, 0.1, size=N), rng.uniform(-0.1, 0.1, size=N)
+    out = np.empty((N, n))
+    for t in range(burn + n):
+        x, y = 1 - 1.4 * x**2 + y, 0.3 * x
+        if t >= burn:
+            out[:, t - burn] = x
+    return out
+
+
+def gaussian_ar2(n, N, rng, burn=100):
+    """Stationary Gaussian AR(2), y_t = 1.2 y_{t-1} - 0.5 y_{t-2} + e_t: the linear null (no phase skill to find)."""
+    e = rng.normal(size=(N, n + burn))
+    y = np.zeros_like(e)
+    for t in range(2, e.shape[1]):
+        y[:, t] = 1.2 * y[:, t - 1] - 0.5 * y[:, t - 2] + e[:, t]
+    return y[:, burn:]
+
+
 # name -> (generator(n, N, rng), period)
 SYNTHETIC = {
     "random_walk": (random_walk, None),
@@ -74,4 +107,11 @@ SYNTHETIC = {
     "lorenz": (lambda n, N, rng: sample_ode("lorenz", n, N, rng), 12),
     "rossler": (lambda n, N, rng: sample_ode("rossler", n, N, rng), 12),
     "van_der_pol": (lambda n, N, rng: sample_ode("van_der_pol", n, N, rng), 12),
+}
+
+# the paper's maps (Result 4(c), phase blindness); reachable as synthetic:<name>, not part of the `synthetic` suite
+MAPS = {
+    "logistic": (logistic, None),
+    "henon": (henon, None),
+    "gaussian_ar2": (gaussian_ar2, None),
 }

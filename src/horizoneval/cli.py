@@ -5,6 +5,7 @@ Examples:
     uv run horizoneval run --models seasonal_naive drift damped_drift --data synthetic
     uv run --extra tsfm horizoneval run --models chronos_bolt_small auto_ets damped_drift --data synthetic --out results/first-look
     uv run horizoneval index            # results/index.html over all runs
+    uv run horizoneval paper --models damped_drift   # the naive-forecaster paper as a benchmark
     uv run horizoneval score cv.parquet --train train.parquet --period 24 --reference SeasonalNaive --out results/x
 """
 
@@ -31,6 +32,14 @@ def main(argv=None):
     rp = sub.add_parser("replicate", help="reproduce published results with horizoneval's scoring (needs --extra replicate)")
     rp.add_argument("benchmark", choices=["m4", "gift-eval", "ladder"])
     rp.add_argument("--out", default=None, help="results folder (default: results/replication-<benchmark>)")
+    pp = sub.add_parser("paper", help="the naive-forecaster paper as a benchmark: replicate its results and probe your "
+                        "models' symmetries, phase skill, skill ladder and horizon law")
+    pp.add_argument("--models", nargs="*", default=[], help="forecasters to diagnose (controls linear_ar and "
+                    "analogues are always added)")
+    pp.add_argument("--out", default="results/paper-naive")
+    pp.add_argument("--quick", action="store_true", help="fewer seeds and series: a smoke test, not a result to cite")
+    pp.add_argument("--seed", type=int, default=0)
+    pp.add_argument("--no-ladder", action="store_true", help="skip the skill ladder run on the synthetic datasets")
     ck = sub.add_parser("check", help="pre-flight checks on a forecast frame, without scoring it")
     ck.add_argument("forecasts")
     ck.add_argument("--train", default=None)
@@ -103,6 +112,17 @@ def main(argv=None):
         print(build_index(a.results_dir))
         return
 
+    if a.cmd == "paper":
+        from horizoneval.paper import run as run_paper
+
+        doc = run_paper(a.models, out=a.out, quick=a.quick, seed=a.seed, ladder=not a.no_ladder)
+        r = doc["replication"]
+        print(f"\nReplication: {r['passed']} of {r['checks']} checks agree with the paper.")
+        for row in r["rows"]:
+            if not row["passed"]:
+                print(f"  DIFFERS  {row['prediction']} {row['check']}: paper {row['paper']}, ours {row['horizoneval']}")
+        print("\n" + "\n".join(doc["text"]))
+        raise SystemExit(0 if r["passed"] == r["checks"] else 1)
     if a.cmd == "check":
         from horizoneval.checks import preflight, summary
         from horizoneval.frame import read
