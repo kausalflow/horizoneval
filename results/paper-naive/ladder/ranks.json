@@ -1,0 +1,17 @@
+{
+  "metric": "mase",
+  "datasets": 6,
+  "models": 7,
+  "mean_ranks": {
+    "linear_ar": 2.5,
+    "combination": 3.1666666666666665,
+    "analogues": 3.6666666666666665,
+    "seasonal_naive": 3.8333333333333335,
+    "naive": 4.916666666666667,
+    "damped_drift": 4.916666666666667,
+    "drift": 5.0
+  },
+  "friedman_stat": 7.522658610271895,
+  "friedman_p": 0.27519998839760723,
+  "critical_difference": 3.6772011240544606
+}

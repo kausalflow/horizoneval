@@ -24,6 +24,16 @@ from horizoneval import evaluate, Evaluation, FrameError, forecaster, available,
 
 ::: horizoneval.ladder
 
+::: horizoneval.horizon
+
+## The naive-forecaster benchmark
+
+::: horizoneval.paper
+
+::: horizoneval.probes
+
+::: horizoneval.surrogate
+
 ## Result contract and tools
 
 ::: horizoneval.result

@@ -1,0 +1,1843 @@
+{
+  "horizoneval_paper": "1.0",
+  "paper": "Ma, Naive forecasters: an operator theory of what a forecast trusts",
+  "code": "https://github.com/emptymalei/extrapolation-as-forecasts/tree/main/paper_naive",
+  "quick": false,
+  "seed": 0,
+  "models": [
+    "linear_ar",
+    "analogues",
+    "damped_drift",
+    "drift",
+    "seasonal_naive"
+  ],
+  "controls": [
+    "linear_ar",
+    "analogues"
+  ],
+  "replication": {
+    "passed": 47,
+    "checks": 47,
+    "rows": [
+      {
+        "prediction": "P1",
+        "check": "naive: no memory (window 1) and no units (affine), Result 1",
+        "paper": true,
+        "horizoneval": true,
+        "tolerance": "exact",
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P1",
+        "check": "naive: equivariant under a log map",
+        "paper": true,
+        "horizoneval": true,
+        "tolerance": "exact",
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P1",
+        "check": "last_change: no memory (window 1) and no units (affine), Result 1",
+        "paper": false,
+        "horizoneval": false,
+        "tolerance": "exact",
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P1",
+        "check": "last_change: unchanged on every window down to 2 values, not 1",
+        "paper": 2,
+        "horizoneval": 2,
+        "tolerance": "exact",
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P1",
+        "check": "drift: no memory (window 1) and no units (affine), Result 1",
+        "paper": false,
+        "horizoneval": false,
+        "tolerance": "exact",
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P1",
+        "check": "mean: no memory (window 1) and no units (affine), Result 1",
+        "paper": false,
+        "horizoneval": false,
+        "tolerance": "exact",
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P2",
+        "check": "naive: response ratio to an added level at step 3",
+        "paper": 1.0,
+        "horizoneval": 1.0,
+        "tolerance": 1e-09,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P2",
+        "check": "naive: response ratio to an added line at step 3",
+        "paper": 0.0,
+        "horizoneval": 0.0,
+        "tolerance": 1e-09,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P2",
+        "check": "last_change: response ratio to an added level at step 3",
+        "paper": 1.0,
+        "horizoneval": 1.0,
+        "tolerance": 1e-09,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P2",
+        "check": "last_change: response ratio to an added line at step 3",
+        "paper": 1.0,
+        "horizoneval": 1.0,
+        "tolerance": 1e-09,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P2",
+        "check": "drift: response ratio to an added level at step 3",
+        "paper": 1.0,
+        "horizoneval": 1.0,
+        "tolerance": 1e-09,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P2",
+        "check": "drift: response ratio to an added line at step 3",
+        "paper": 1.0,
+        "horizoneval": 0.9999999999999999,
+        "tolerance": 1e-09,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P2",
+        "check": "mean: response ratio to an added level at step 3",
+        "paper": 1.0,
+        "horizoneval": 1.0,
+        "tolerance": 1e-09,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P2",
+        "check": "mean: response ratio to an added line at step 3",
+        "paper": -10.5,
+        "horizoneval": -10.5,
+        "tolerance": 1e-09,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P2",
+        "check": "seasonal_naive: response ratio to an added level at step 3",
+        "paper": 1.0,
+        "horizoneval": 1.0,
+        "tolerance": 1e-09,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P2",
+        "check": "seasonal_naive: response ratio to an added line at step 3",
+        "paper": -3.0,
+        "horizoneval": -3.0,
+        "tolerance": 1e-09,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P4",
+        "check": "logistic: fixed linear filter scores the same on data, surrogate and reversal (largest difference, MSE / variance)",
+        "paper": 0.0,
+        "horizoneval": 0.0,
+        "tolerance": 1e-09,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P4",
+        "check": "logistic: linear MSE / variance",
+        "paper": 0.9991,
+        "horizoneval": 0.9987210680254902,
+        "tolerance": 0.03,
+        "passed": true,
+        "note": "a sample property: our draw of the map, not the paper's"
+      },
+      {
+        "prediction": "P4",
+        "check": "logistic: analogues near 0 on the data and near 1 on the surrogate (MSE / variance)",
+        "paper": "0.0001 / 1.19",
+        "horizoneval": "0.0001 / 1.248",
+        "tolerance": "qualitative",
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P4",
+        "check": "logistic: analogues on the reversal (two-to-one map: unpredictable)",
+        "paper": 1.22,
+        "horizoneval": 1.2172,
+        "tolerance": "qualitative",
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P4",
+        "check": "henon: fixed linear filter scores the same on data, surrogate and reversal (largest difference, MSE / variance)",
+        "paper": 0.0,
+        "horizoneval": 1.1102230246251565e-16,
+        "tolerance": 1e-09,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P4",
+        "check": "henon: linear MSE / variance",
+        "paper": 0.7261,
+        "horizoneval": 0.7282370972528477,
+        "tolerance": 0.03,
+        "passed": true,
+        "note": "a sample property: our draw of the map, not the paper's"
+      },
+      {
+        "prediction": "P4",
+        "check": "henon: analogues near 0 on the data and near 1 on the surrogate (MSE / variance)",
+        "paper": "0.0003 / 0.95",
+        "horizoneval": "0.0003 / 1.012",
+        "tolerance": "qualitative",
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P4",
+        "check": "henon: analogues on the reversal (invertible map: stays predictable)",
+        "paper": 0.0037,
+        "horizoneval": 0.0037,
+        "tolerance": "qualitative",
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P4",
+        "check": "gaussian_ar2: fixed linear filter scores the same on data, surrogate and reversal (largest difference, MSE / variance)",
+        "paper": 0.0,
+        "horizoneval": 1.1102230246251565e-16,
+        "tolerance": 1e-09,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P4",
+        "check": "gaussian_ar2: linear MSE / variance",
+        "paper": 0.2879,
+        "horizoneval": 0.26275336538873695,
+        "tolerance": 0.03,
+        "passed": true,
+        "note": "a sample property: our draw of the map, not the paper's"
+      },
+      {
+        "prediction": "P4",
+        "check": "gaussian_ar2: analogues no better than the linear filter, alike on all three (no phase skill to find)",
+        "paper": "0.366 / 0.366 / 0.373",
+        "horizoneval": "0.318 / 0.323 / 0.314",
+        "tolerance": "qualitative",
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P9",
+        "check": "ARIMA(1,1,0) phi=0.5: h x skill at h = 1",
+        "paper": 0.2877,
+        "horizoneval": 0.2876820724517809,
+        "tolerance": 0.0005,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P9",
+        "check": "ARIMA(1,1,0) phi=0.5: h x skill at h = 4",
+        "paper": 0.4506,
+        "horizoneval": 0.4505883978304075,
+        "tolerance": 0.0005,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P9",
+        "check": "ARIMA(1,1,0) phi=0.5: h x skill at h = 16",
+        "paper": 0.3678,
+        "horizoneval": 0.36782042017123795,
+        "tolerance": 0.0005,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P9",
+        "check": "ARIMA(1,1,0) phi=0.5: h x skill at h = 64",
+        "paper": 0.3413,
+        "horizoneval": 0.3413341424232052,
+        "tolerance": 0.0005,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P9",
+        "check": "ARIMA(1,1,0) phi=0.5: h x skill at h = 256",
+        "paper": 0.3353,
+        "horizoneval": 0.3352980178082524,
+        "tolerance": 0.0005,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P9",
+        "check": "ARIMA(1,1,0) phi=0.8: h x skill at h = 1",
+        "paper": 1.0217,
+        "horizoneval": 1.0216512475319814,
+        "tolerance": 0.0005,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P9",
+        "check": "ARIMA(1,1,0) phi=0.8: h x skill at h = 2",
+        "paper": 1.716,
+        "horizoneval": 1.7160436475003586,
+        "tolerance": 0.0005,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P9",
+        "check": "ARIMA(1,1,0) phi=0.8: h x skill at h = 4",
+        "paper": 2.3939,
+        "horizoneval": 2.3939061147089804,
+        "tolerance": 0.0005,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P9",
+        "check": "ARIMA(1,1,0) phi=0.8: h x skill at h = 16",
+        "paper": 2.4831,
+        "horizoneval": 2.4831055108560642,
+        "tolerance": 0.0005,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P9",
+        "check": "ARIMA(1,1,0) phi=0.8: h x skill at h = 64",
+        "paper": 1.9395,
+        "horizoneval": 1.9395398032428943,
+        "tolerance": 0.0005,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P9",
+        "check": "ARIMA(1,1,0) phi=0.8: h x skill at h = 256",
+        "paper": 1.8156,
+        "horizoneval": 1.8156104472299153,
+        "tolerance": 0.0005,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P9",
+        "check": "ARIMA(1,1,0) phi=0.5: limit of h x skill, phi^2 / (1 - phi^2)",
+        "paper": 0.3333333333333333,
+        "horizoneval": 0.3333333333333333,
+        "tolerance": 1e-09,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P9",
+        "check": "ARIMA(1,1,0) phi=0.8: limit of h x skill, phi^2 / (1 - phi^2)",
+        "paper": 1.7777777777777788,
+        "horizoneval": 1.7777777777777777,
+        "tolerance": 1e-09,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P9",
+        "check": "stationary AR(1) phi=0.5: skill at h = 16 (tends to log 2)",
+        "paper": 0.6931,
+        "horizoneval": 0.693131921887297,
+        "tolerance": 0.0005,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P9",
+        "check": "stationary AR(1) phi=0.8: skill at h = 64 (tends to log 2)",
+        "paper": 0.6931,
+        "horizoneval": 0.6931465528499688,
+        "tolerance": 0.0005,
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P6",
+        "check": "L at step 1 on AR(1) differences (population 0.288)",
+        "paper": "0.309 (se 0.078)",
+        "horizoneval": 0.2980334307782228,
+        "tolerance": "2 se",
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P6",
+        "check": "offset of the exact model beyond the fitted linear rung, steps 1",
+        "paper": 0.008,
+        "horizoneval": 0.0010504755291112372,
+        "tolerance": "2 se + 0.02",
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P6",
+        "check": "offset of the exact model beyond the fitted linear rung, steps 2-4",
+        "paper": 0.027,
+        "horizoneval": 0.014092769536977334,
+        "tolerance": "2 se + 0.02",
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P6",
+        "check": "offset of the exact model beyond the fitted linear rung, steps 5+",
+        "paper": 0.046,
+        "horizoneval": 0.03304009888402374,
+        "tolerance": "2 se + 0.02",
+        "passed": true,
+        "note": ""
+      },
+      {
+        "prediction": "P6",
+        "check": "exact model credited beyond linear (of 12 seeds)",
+        "paper": 0,
+        "horizoneval": 0,
+        "tolerance": "exact",
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "calibration": {
+      "seeds": 12,
+      "series": 30,
+      "h": 16,
+      "windows": 8,
+      "context": 512,
+      "mean": {
+        "L_ar_h1": 0.4169223987128916,
+        "L_welch_h1": 0.2546069436919082,
+        "F_1": 0.00324553647275925,
+        "L_1": 0.2980334307782228,
+        "offset_1": 0.0010504755291112372,
+        "F_2-4": -0.015334186954373578,
+        "L_2-4": 0.16951734305785857,
+        "offset_2-4": 0.014092769536977334,
+        "F_5+": -0.0016024300380644912,
+        "L_5+": 0.021229698573938333,
+        "offset_5+": 0.03304009888402374
+      },
+      "se": {
+        "L_ar_h1": 0.002380593889649905,
+        "L_welch_h1": 0.003281039956864426,
+        "F_1": 0.01026426654648218,
+        "L_1": 0.012254820994973126,
+        "offset_1": 0.00397228755488928,
+        "F_2-4": 0.0036015249534635083,
+        "L_2-4": 0.011512453884407668,
+        "offset_2-4": 0.006545652861594427,
+        "F_5+": 0.0011220253711847282,
+        "L_5+": 0.00714450722445206,
+        "offset_5+": 0.006032366126108747
+      },
+      "credited_beyond_linear": 0,
+      "offset_used": {
+        "1": 0.01,
+        "2-4": 0.03,
+        "5+": 0.05
+      },
+      "paper": {
+        "L_h1_population": 0.2876820724517809,
+        "L_h1_paper": 0.309,
+        "L_h1_paper_se": 0.078,
+        "offset_paper": {
+          "1": 0.008,
+          "2-4": 0.027,
+          "5+": 0.046
+        },
+        "L_ar_paper": 0.419,
+        "L_welch_paper": 0.256
+      }
+    }
+  },
+  "symmetries": {
+    "linear_ar": {
+      "no_memory": false,
+      "shortest_window": null,
+      "affine": "approximately",
+      "log": "no",
+      "passes": {
+        "level": "holds",
+        "line": "approximately",
+        "season": "no"
+      }
+    },
+    "analogues": {
+      "no_memory": false,
+      "shortest_window": null,
+      "affine": "holds",
+      "log": "no",
+      "passes": {
+        "level": "holds",
+        "line": "no",
+        "season": "no"
+      }
+    },
+    "damped_drift": {
+      "no_memory": false,
+      "shortest_window": 8,
+      "affine": "holds",
+      "log": "holds",
+      "passes": {
+        "level": "holds",
+        "line": "no",
+        "season": "no"
+      }
+    },
+    "drift": {
+      "no_memory": false,
+      "shortest_window": null,
+      "affine": "holds",
+      "log": "no",
+      "passes": {
+        "level": "holds",
+        "line": "holds",
+        "season": "no"
+      }
+    },
+    "seasonal_naive": {
+      "no_memory": false,
+      "shortest_window": 32,
+      "affine": "holds",
+      "log": "holds",
+      "passes": {
+        "level": "holds",
+        "line": "no",
+        "season": "holds"
+      }
+    }
+  },
+  "probes": [
+    {
+      "probe": "window",
+      "setting": "last 1 values",
+      "error_mean": null,
+      "error_max": null,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "fails",
+      "note": "the forecaster cannot run on this window",
+      "model": "linear_ar"
+    },
+    {
+      "probe": "window",
+      "setting": "last 2 values",
+      "error_mean": null,
+      "error_max": null,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "fails",
+      "note": "the forecaster cannot run on this window",
+      "model": "linear_ar"
+    },
+    {
+      "probe": "window",
+      "setting": "last 8 values",
+      "error_mean": 1.8314127329537537,
+      "error_max": 33.07470651221004,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "broken",
+      "note": "",
+      "model": "linear_ar"
+    },
+    {
+      "probe": "window",
+      "setting": "last 32 values",
+      "error_mean": 0.8408023035240343,
+      "error_max": 6.324188779072446,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "broken",
+      "note": "",
+      "model": "linear_ar"
+    },
+    {
+      "probe": "affine",
+      "setting": "a = 2, b = 3 sd",
+      "error_mean": 2.0058185444416115e-06,
+      "error_max": 1.8816310056443794e-05,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "approximately",
+      "note": "",
+      "model": "linear_ar"
+    },
+    {
+      "probe": "affine",
+      "setting": "a = 0.1, b = -5 sd",
+      "error_mean": 0.0002621444241021657,
+      "error_max": 0.002468496815421051,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "approximately",
+      "note": "",
+      "model": "linear_ar"
+    },
+    {
+      "probe": "log",
+      "setting": "f(exp y) = exp f(y)",
+      "error_mean": 0.10177693149930447,
+      "error_max": 0.8746482818711514,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "broken",
+      "note": "",
+      "model": "linear_ar"
+    },
+    {
+      "probe": "pass-through",
+      "setting": "level",
+      "error_mean": 1.8205711199486282e-14,
+      "error_max": 2.853915001817396e-13,
+      "rho_mean": 1.0000000000000002,
+      "rho_by_step": [
+        1.000000000000001,
+        1.0000000000000024,
+        1.0000000000000022,
+        1.0000000000000007,
+        0.9999999999999991,
+        0.9999999999999989,
+        0.9999999999999989,
+        0.9999999999999991,
+        0.9999999999999993,
+        1.0,
+        1.0000000000000004,
+        1.0000000000000004
+      ],
+      "verdict": "holds",
+      "note": "",
+      "model": "linear_ar"
+    },
+    {
+      "probe": "pass-through",
+      "setting": "line",
+      "error_mean": 0.00045451780170743046,
+      "error_max": 0.006694644174949202,
+      "rho_mean": 1.0000023408257743,
+      "rho_by_step": [
+        1.0000004361559192,
+        1.0000013696077945,
+        1.0000042643408362,
+        1.0000050805892153,
+        1.000005362025354,
+        1.0000051721354608,
+        1.0000042900673314,
+        1.0000029329910083,
+        1.0000015300595804,
+        1.0000002812818551,
+        0.9999991704927144,
+        0.9999982001622227
+      ],
+      "verdict": "approximately",
+      "note": "",
+      "model": "linear_ar"
+    },
+    {
+      "probe": "pass-through",
+      "setting": "season",
+      "error_mean": 0.010318993878140321,
+      "error_max": 0.06808645587550638,
+      "rho_mean": 0.9977551891468567,
+      "rho_by_step": [
+        0.9988060534006522,
+        0.998965445004418,
+        0.9994132419424739,
+        1.0003433325377125,
+        1.0050710367883844,
+        0.9908165611129313,
+        0.9954804597115577,
+        0.9963440324040276,
+        0.9966075248188379,
+        0.9965398879123548,
+        0.9952807486661894,
+        0.9993939454627417
+      ],
+      "verdict": "broken",
+      "note": "",
+      "model": "linear_ar"
+    },
+    {
+      "probe": "window",
+      "setting": "last 1 values",
+      "error_mean": 0.634160475526592,
+      "error_max": 2.397490871543434,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "broken",
+      "note": "",
+      "model": "analogues"
+    },
+    {
+      "probe": "window",
+      "setting": "last 2 values",
+      "error_mean": 0.634160475526592,
+      "error_max": 2.397490871543434,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "broken",
+      "note": "",
+      "model": "analogues"
+    },
+    {
+      "probe": "window",
+      "setting": "last 8 values",
+      "error_mean": 0.634160475526592,
+      "error_max": 2.397490871543434,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "broken",
+      "note": "",
+      "model": "analogues"
+    },
+    {
+      "probe": "window",
+      "setting": "last 32 values",
+      "error_mean": 0.3328342146070017,
+      "error_max": 3.7071967806204906,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "broken",
+      "note": "",
+      "model": "analogues"
+    },
+    {
+      "probe": "affine",
+      "setting": "a = 2, b = 3 sd",
+      "error_mean": 8.676114269676779e-16,
+      "error_max": 1.173685954514757e-14,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "holds",
+      "note": "",
+      "model": "analogues"
+    },
+    {
+      "probe": "affine",
+      "setting": "a = 0.1, b = -5 sd",
+      "error_mean": 5.313996208352718e-15,
+      "error_max": 6.017710019159816e-14,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "holds",
+      "note": "",
+      "model": "analogues"
+    },
+    {
+      "probe": "log",
+      "setting": "f(exp y) = exp f(y)",
+      "error_mean": 0.07472878318291756,
+      "error_max": 1.337459831839104,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "broken",
+      "note": "",
+      "model": "analogues"
+    },
+    {
+      "probe": "pass-through",
+      "setting": "level",
+      "error_mean": 8.919547591092127e-16,
+      "error_max": 9.415519830522874e-15,
+      "rho_mean": 1.0,
+      "rho_by_step": [
+        1.0000000000000002,
+        1.0000000000000002,
+        1.0,
+        1.0,
+        1.0,
+        1.0000000000000002,
+        1.0,
+        1.0,
+        0.9999999999999997,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "verdict": "holds",
+      "note": "",
+      "model": "analogues"
+    },
+    {
+      "probe": "pass-through",
+      "setting": "line",
+      "error_mean": 17.293047343905908,
+      "error_max": 103.82887469578404,
+      "rho_mean": -2.613645593097898,
+      "rho_by_step": [
+        -12.950030399200733,
+        -6.025105729050734,
+        -3.712237448133621,
+        -2.5374702164455956,
+        -1.7683309466308252,
+        -1.276909978133622,
+        -0.9760467409899596,
+        -0.757149362491455,
+        -0.5439971412197682,
+        -0.3933851082284851,
+        -0.2543189581472699,
+        -0.16876508850270128
+      ],
+      "verdict": "broken",
+      "note": "",
+      "model": "analogues"
+    },
+    {
+      "probe": "pass-through",
+      "setting": "season",
+      "error_mean": 0.8006119313345574,
+      "error_max": 6.764540448486926,
+      "rho_mean": 0.6423762622294971,
+      "rho_by_step": [
+        0.3766262647899218,
+        0.4039837232258092,
+        0.37763022772118987,
+        0.1506853786896828,
+        -0.7138110986087295,
+        1.398497630927705,
+        1.087882470734615,
+        0.9487131458904076,
+        0.7369531124809169,
+        0.8844812295292354,
+        1.1170166839463886,
+        0.9398563774268217
+      ],
+      "verdict": "broken",
+      "note": "",
+      "model": "analogues"
+    },
+    {
+      "probe": "window",
+      "setting": "last 1 values",
+      "error_mean": null,
+      "error_max": null,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "fails",
+      "note": "the forecaster cannot run on this window",
+      "model": "damped_drift"
+    },
+    {
+      "probe": "window",
+      "setting": "last 2 values",
+      "error_mean": null,
+      "error_max": null,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "fails",
+      "note": "the forecaster cannot run on this window",
+      "model": "damped_drift"
+    },
+    {
+      "probe": "window",
+      "setting": "last 8 values",
+      "error_mean": 0.0,
+      "error_max": 0.0,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "holds",
+      "note": "",
+      "model": "damped_drift"
+    },
+    {
+      "probe": "window",
+      "setting": "last 32 values",
+      "error_mean": 0.0,
+      "error_max": 0.0,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "holds",
+      "note": "",
+      "model": "damped_drift"
+    },
+    {
+      "probe": "affine",
+      "setting": "a = 2, b = 3 sd",
+      "error_mean": 0.0,
+      "error_max": 0.0,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "holds",
+      "note": "",
+      "model": "damped_drift"
+    },
+    {
+      "probe": "affine",
+      "setting": "a = 0.1, b = -5 sd",
+      "error_mean": 0.0,
+      "error_max": 0.0,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "holds",
+      "note": "",
+      "model": "damped_drift"
+    },
+    {
+      "probe": "log",
+      "setting": "f(exp y) = exp f(y)",
+      "error_mean": 6.68334335779369e-17,
+      "error_max": 1.7862509041201385e-15,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "holds",
+      "note": "",
+      "model": "damped_drift"
+    },
+    {
+      "probe": "pass-through",
+      "setting": "level",
+      "error_mean": 3.628787774211819e-16,
+      "error_max": 2.9342148862868924e-15,
+      "rho_mean": 1.0,
+      "rho_by_step": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "verdict": "holds",
+      "note": "",
+      "model": "damped_drift"
+    },
+    {
+      "probe": "pass-through",
+      "setting": "line",
+      "error_mean": 0.1520981102951245,
+      "error_max": 1.5154541410202413,
+      "rho_mean": 1.0011601766812686,
+      "rho_by_step": [
+        1.0011601766812688,
+        1.0011601766812688,
+        1.0011601766812688,
+        1.0011601766812688,
+        1.0011601766812688,
+        1.0011601766812688,
+        1.0011601766812688,
+        1.0011601766812688,
+        1.0011601766812688,
+        1.0011601766812688,
+        1.0011601766812688,
+        1.0011601766812688
+      ],
+      "verdict": "broken",
+      "note": "",
+      "model": "damped_drift"
+    },
+    {
+      "probe": "pass-through",
+      "setting": "season",
+      "error_mean": 1.0310428041480784,
+      "error_max": 4.1188746396598415,
+      "rho_mean": 2.0354088784794536e-16,
+      "rho_by_step": [
+        0.3660254037844385,
+        0.26794919243112264,
+        0.2679491924311226,
+        0.3660254037844385,
+        0.9999999999999988,
+        -1.000000000000001,
+        -0.3660254037844389,
+        -0.26794919243112264,
+        -0.2679491924311226,
+        -0.36602540378443843,
+        -0.9999999999999964,
+        1.0000000000000018
+      ],
+      "verdict": "broken",
+      "note": "",
+      "model": "damped_drift"
+    },
+    {
+      "probe": "window",
+      "setting": "last 1 values",
+      "error_mean": 0.15867127974408218,
+      "error_max": 1.1739914552967097,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "broken",
+      "note": "",
+      "model": "drift"
+    },
+    {
+      "probe": "window",
+      "setting": "last 2 values",
+      "error_mean": 6.687623762589421,
+      "error_max": 143.75137705537537,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "broken",
+      "note": "",
+      "model": "drift"
+    },
+    {
+      "probe": "window",
+      "setting": "last 8 values",
+      "error_mean": 1.1725945187785878,
+      "error_max": 26.371338555878705,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "broken",
+      "note": "",
+      "model": "drift"
+    },
+    {
+      "probe": "window",
+      "setting": "last 32 values",
+      "error_mean": 0.24050920093422887,
+      "error_max": 5.578351888567743,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "broken",
+      "note": "",
+      "model": "drift"
+    },
+    {
+      "probe": "affine",
+      "setting": "a = 2, b = 3 sd",
+      "error_mean": 4.11164003661391e-16,
+      "error_max": 7.29800176232713e-15,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "holds",
+      "note": "",
+      "model": "drift"
+    },
+    {
+      "probe": "affine",
+      "setting": "a = 0.1, b = -5 sd",
+      "error_mean": 4.8484156747442355e-15,
+      "error_max": 5.188113239819e-14,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "holds",
+      "note": "",
+      "model": "drift"
+    },
+    {
+      "probe": "log",
+      "setting": "f(exp y) = exp f(y)",
+      "error_mean": 0.1332834919754213,
+      "error_max": 2.819889529946328,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "broken",
+      "note": "",
+      "model": "drift"
+    },
+    {
+      "probe": "pass-through",
+      "setting": "level",
+      "error_mean": 4.4396742202149336e-16,
+      "error_max": 4.544232509820416e-15,
+      "rho_mean": 1.0,
+      "rho_by_step": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "verdict": "holds",
+      "note": "",
+      "model": "drift"
+    },
+    {
+      "probe": "pass-through",
+      "setting": "line",
+      "error_mean": 9.405553185695105e-16,
+      "error_max": 2.414940585555152e-14,
+      "rho_mean": 1.0,
+      "rho_by_step": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "verdict": "holds",
+      "note": "",
+      "model": "drift"
+    },
+    {
+      "probe": "pass-through",
+      "setting": "season",
+      "error_mean": 1.0864420880090422,
+      "error_max": 4.248094236198187,
+      "rho_mean": -0.011764705882352592,
+      "rho_by_step": [
+        0.3728177598925517,
+        0.277893891979602,
+        0.2828662417538418,
+        0.3931948282168916,
+        1.0927853099523295,
+        -1.1113423719427982,
+        -0.41357189654123144,
+        -0.30772799062504036,
+        -0.31270034039927974,
+        -0.4339489648655707,
+        -1.2041276818951236,
+        1.2226847438855963
+      ],
+      "verdict": "broken",
+      "note": "",
+      "model": "drift"
+    },
+    {
+      "probe": "window",
+      "setting": "last 1 values",
+      "error_mean": 0.7320908211070927,
+      "error_max": 2.6142967555769077,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "broken",
+      "note": "",
+      "model": "seasonal_naive"
+    },
+    {
+      "probe": "window",
+      "setting": "last 2 values",
+      "error_mean": 0.7320908211070927,
+      "error_max": 2.6142967555769077,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "broken",
+      "note": "",
+      "model": "seasonal_naive"
+    },
+    {
+      "probe": "window",
+      "setting": "last 8 values",
+      "error_mean": 0.7320908211070927,
+      "error_max": 2.6142967555769077,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "broken",
+      "note": "",
+      "model": "seasonal_naive"
+    },
+    {
+      "probe": "window",
+      "setting": "last 32 values",
+      "error_mean": 0.0,
+      "error_max": 0.0,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "holds",
+      "note": "",
+      "model": "seasonal_naive"
+    },
+    {
+      "probe": "affine",
+      "setting": "a = 2, b = 3 sd",
+      "error_mean": 0.0,
+      "error_max": 0.0,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "holds",
+      "note": "",
+      "model": "seasonal_naive"
+    },
+    {
+      "probe": "affine",
+      "setting": "a = 0.1, b = -5 sd",
+      "error_mean": 0.0,
+      "error_max": 0.0,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "holds",
+      "note": "",
+      "model": "seasonal_naive"
+    },
+    {
+      "probe": "log",
+      "setting": "f(exp y) = exp f(y)",
+      "error_mean": 8.531314067695299e-17,
+      "error_max": 1.9600826235921535e-15,
+      "rho_mean": null,
+      "rho_by_step": null,
+      "verdict": "holds",
+      "note": "",
+      "model": "seasonal_naive"
+    },
+    {
+      "probe": "pass-through",
+      "setting": "level",
+      "error_mean": 3.8032787935309806e-16,
+      "error_max": 2.9342148862868924e-15,
+      "rho_mean": 1.0,
+      "rho_by_step": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "verdict": "holds",
+      "note": "",
+      "model": "seasonal_naive"
+    },
+    {
+      "probe": "pass-through",
+      "setting": "line",
+      "error_mean": 14.85850152766905,
+      "error_max": 85.54119432364746,
+      "rho_mean": -2.103210678210678,
+      "rho_by_step": [
+        -11.0,
+        -5.0,
+        -3.0,
+        -2.0,
+        -1.3999999999999995,
+        -1.0,
+        -0.7142857142857141,
+        -0.5,
+        -0.33333333333333326,
+        -0.20000000000000004,
+        -0.0909090909090909,
+        0.0
+      ],
+      "verdict": "broken",
+      "note": "",
+      "model": "seasonal_naive"
+    },
+    {
+      "probe": "pass-through",
+      "setting": "season",
+      "error_mean": 8.230640336788189e-16,
+      "error_max": 5.188113239819e-15,
+      "rho_mean": 1.0,
+      "rho_by_step": [
+        1.0000000000000002,
+        1.0000000000000002,
+        0.9999999999999998,
+        0.9999999999999998,
+        0.9999999999999973,
+        1.0000000000000024,
+        1.0000000000000002,
+        1.0000000000000002,
+        0.9999999999999998,
+        0.9999999999999998,
+        0.9999999999999967,
+        1.0000000000000018
+      ],
+      "verdict": "holds",
+      "note": "",
+      "model": "seasonal_naive"
+    }
+  ],
+  "surrogate": [
+    {
+      "model": "linear_ar",
+      "series": 30,
+      "surrogate": "level",
+      "skill_data": 0.4952575867736252,
+      "skill_surrogate": 0.5426230716433076,
+      "skill_reversed": 0.5508759337697524,
+      "phase_skill": -0.047365484869682395,
+      "phase_skill_se": 0.058246148764416625,
+      "beyond_null": 0.0,
+      "beyond_null_se": 0.0,
+      "verdict": "linear null",
+      "arrow": -0.05561834699612721,
+      "arrow_se": 0.04853810669265913,
+      "arrow_beyond_null": 0.0,
+      "arrow_beyond_null_se": 0.0,
+      "arrow_verdict": "linear null",
+      "dataset": "logistic"
+    },
+    {
+      "model": "analogues",
+      "series": 30,
+      "surrogate": "level",
+      "skill_data": 3.723681890276873,
+      "skill_surrogate": 0.43652480190048537,
+      "skill_reversed": 0.4696697527499122,
+      "phase_skill": 3.287157088376387,
+      "phase_skill_se": 0.12455693186556842,
+      "beyond_null": 3.334522573246069,
+      "beyond_null_se": 0.12119093817433164,
+      "verdict": "phase skill",
+      "arrow": 3.254012137526961,
+      "arrow_se": 0.12189338011709512,
+      "arrow_beyond_null": 3.3096304845230877,
+      "arrow_beyond_null_se": 0.11092238316139516,
+      "arrow_verdict": "time direction matters",
+      "dataset": "logistic"
+    },
+    {
+      "model": "damped_drift",
+      "series": 30,
+      "surrogate": "level",
+      "skill_data": 0.0,
+      "skill_surrogate": 0.0,
+      "skill_reversed": 0.0,
+      "phase_skill": 0.0,
+      "phase_skill_se": 0.0,
+      "beyond_null": 0.047365484869682395,
+      "beyond_null_se": 0.058246148764416625,
+      "verdict": "none shown",
+      "arrow": 0.0,
+      "arrow_se": 0.0,
+      "arrow_beyond_null": 0.05561834699612721,
+      "arrow_beyond_null_se": 0.04853810669265913,
+      "arrow_verdict": "none shown",
+      "dataset": "logistic"
+    },
+    {
+      "model": "drift",
+      "series": 30,
+      "surrogate": "level",
+      "skill_data": -0.004647436737498294,
+      "skill_surrogate": -0.004437151866732032,
+      "skill_reversed": -0.0040931952743470616,
+      "phase_skill": -0.00021028487076626214,
+      "phase_skill_se": 0.0002875375528137287,
+      "beyond_null": 0.04715519999891613,
+      "beyond_null_se": 0.058344886035554815,
+      "verdict": "none shown",
+      "arrow": -0.0005542414631512333,
+      "arrow_se": 0.00037932229062470434,
+      "arrow_beyond_null": 0.055064105532975964,
+      "arrow_beyond_null_se": 0.04860272894388942,
+      "arrow_verdict": "none shown",
+      "dataset": "logistic"
+    },
+    {
+      "model": "seasonal_naive",
+      "series": 30,
+      "surrogate": "level",
+      "skill_data": 0.0,
+      "skill_surrogate": 0.0,
+      "skill_reversed": 0.0,
+      "phase_skill": 0.0,
+      "phase_skill_se": 0.0,
+      "beyond_null": 0.047365484869682395,
+      "beyond_null_se": 0.058246148764416625,
+      "verdict": "none shown",
+      "arrow": 0.0,
+      "arrow_se": 0.0,
+      "arrow_beyond_null": 0.05561834699612721,
+      "arrow_beyond_null_se": 0.04853810669265913,
+      "arrow_verdict": "none shown",
+      "dataset": "logistic"
+    },
+    {
+      "model": "linear_ar",
+      "series": 30,
+      "surrogate": "level",
+      "skill_data": 0.9800626941004914,
+      "skill_surrogate": 0.9114122759998696,
+      "skill_reversed": 0.8519217171056773,
+      "phase_skill": 0.06865041810062182,
+      "phase_skill_se": 0.04006444041145165,
+      "beyond_null": 0.0,
+      "beyond_null_se": 0.0,
+      "verdict": "linear null",
+      "arrow": 0.128140976994814,
+      "arrow_se": 0.059773904970718925,
+      "arrow_beyond_null": 0.0,
+      "arrow_beyond_null_se": 0.0,
+      "arrow_verdict": "linear null",
+      "dataset": "henon"
+    },
+    {
+      "model": "analogues",
+      "series": 30,
+      "surrogate": "level",
+      "skill_data": 5.127955806265253,
+      "skill_surrogate": 0.7421589451451052,
+      "skill_reversed": 1.5363685934172935,
+      "phase_skill": 4.385796861120148,
+      "phase_skill_se": 0.18965867097122166,
+      "beyond_null": 4.317146443019525,
+      "beyond_null_se": 0.1752433681507652,
+      "verdict": "phase skill",
+      "arrow": 3.5915872128479593,
+      "arrow_se": 0.20766029002819072,
+      "arrow_beyond_null": 3.4634462358531457,
+      "arrow_beyond_null_se": 0.19608285945501364,
+      "arrow_verdict": "time direction matters",
+      "dataset": "henon"
+    },
+    {
+      "model": "damped_drift",
+      "series": 30,
+      "surrogate": "level",
+      "skill_data": 0.0,
+      "skill_surrogate": 0.0,
+      "skill_reversed": 0.0,
+      "phase_skill": 0.0,
+      "phase_skill_se": 0.0,
+      "beyond_null": -0.06865041810062182,
+      "beyond_null_se": 0.04006444041145165,
+      "verdict": "none shown",
+      "arrow": 0.0,
+      "arrow_se": 0.0,
+      "arrow_beyond_null": -0.128140976994814,
+      "arrow_beyond_null_se": 0.059773904970718925,
+      "arrow_verdict": "none shown",
+      "dataset": "henon"
+    },
+    {
+      "model": "drift",
+      "series": 30,
+      "surrogate": "level",
+      "skill_data": -0.0045570918441559805,
+      "skill_surrogate": -0.004466220082785235,
+      "skill_reversed": -0.004579626275679696,
+      "phase_skill": -9.087176137074479e-05,
+      "phase_skill_se": 0.0002915273283308707,
+      "beyond_null": -0.06874128986199256,
+      "beyond_null_se": 0.04021187024595108,
+      "verdict": "none shown",
+      "arrow": 2.2534431523717246e-05,
+      "arrow_se": 0.0003191868965825976,
+      "arrow_beyond_null": -0.12811844256329027,
+      "arrow_beyond_null_se": 0.05997804382459301,
+      "arrow_verdict": "none shown",
+      "dataset": "henon"
+    },
+    {
+      "model": "seasonal_naive",
+      "series": 30,
+      "surrogate": "level",
+      "skill_data": 0.0,
+      "skill_surrogate": 0.0,
+      "skill_reversed": 0.0,
+      "phase_skill": 0.0,
+      "phase_skill_se": 0.0,
+      "beyond_null": -0.06865041810062182,
+      "beyond_null_se": 0.04006444041145165,
+      "verdict": "none shown",
+      "arrow": 0.0,
+      "arrow_se": 0.0,
+      "arrow_beyond_null": -0.128140976994814,
+      "arrow_beyond_null_se": 0.059773904970718925,
+      "arrow_verdict": "none shown",
+      "dataset": "henon"
+    },
+    {
+      "model": "linear_ar",
+      "series": 30,
+      "surrogate": "level",
+      "skill_data": 0.33455721326774385,
+      "skill_surrogate": 0.46814078225392874,
+      "skill_reversed": 0.4015457286848422,
+      "phase_skill": -0.1335835689861849,
+      "phase_skill_se": 0.06392973185546909,
+      "beyond_null": 0.0,
+      "beyond_null_se": 0.0,
+      "verdict": "linear null",
+      "arrow": -0.06698851541709835,
+      "arrow_se": 0.08892804891122315,
+      "arrow_beyond_null": 0.0,
+      "arrow_beyond_null_se": 0.0,
+      "arrow_verdict": "linear null",
+      "dataset": "gaussian_ar2"
+    },
+    {
+      "model": "analogues",
+      "series": 30,
+      "surrogate": "level",
+      "skill_data": 0.27249783276954065,
+      "skill_surrogate": 0.46235059947049884,
+      "skill_reversed": 0.18618216080546934,
+      "phase_skill": -0.18985276670095816,
+      "phase_skill_se": 0.06457930891544937,
+      "beyond_null": -0.05626919771477332,
+      "beyond_null_se": 0.06633022358426571,
+      "verdict": "none shown",
+      "arrow": 0.08631567196407136,
+      "arrow_se": 0.10480381182138448,
+      "arrow_beyond_null": 0.1533041873811697,
+      "arrow_beyond_null_se": 0.07955332897879461,
+      "arrow_verdict": "none shown",
+      "dataset": "gaussian_ar2"
+    },
+    {
+      "model": "damped_drift",
+      "series": 30,
+      "surrogate": "level",
+      "skill_data": 0.0,
+      "skill_surrogate": 0.0,
+      "skill_reversed": 0.0,
+      "phase_skill": 0.0,
+      "phase_skill_se": 0.0,
+      "beyond_null": 0.1335835689861849,
+      "beyond_null_se": 0.06392973185546909,
+      "verdict": "none shown",
+      "arrow": 0.0,
+      "arrow_se": 0.0,
+      "arrow_beyond_null": 0.06698851541709835,
+      "arrow_beyond_null_se": 0.08892804891122315,
+      "arrow_verdict": "none shown",
+      "dataset": "gaussian_ar2"
+    },
+    {
+      "model": "drift",
+      "series": 30,
+      "surrogate": "level",
+      "skill_data": -0.004668638980882617,
+      "skill_surrogate": -0.006483476382277142,
+      "skill_reversed": -0.004819690381348508,
+      "phase_skill": 0.0018148374013945252,
+      "phase_skill_se": 0.00041851465816793073,
+      "beyond_null": 0.13539840638757936,
+      "beyond_null_se": 0.06392959440596196,
+      "verdict": "none shown",
+      "arrow": 0.0001510514004658909,
+      "arrow_se": 0.0006458681532479037,
+      "arrow_beyond_null": 0.06713956681756422,
+      "arrow_beyond_null_se": 0.0892013881656839,
+      "arrow_verdict": "none shown",
+      "dataset": "gaussian_ar2"
+    },
+    {
+      "model": "seasonal_naive",
+      "series": 30,
+      "surrogate": "level",
+      "skill_data": 0.0,
+      "skill_surrogate": 0.0,
+      "skill_reversed": 0.0,
+      "phase_skill": 0.0,
+      "phase_skill_se": 0.0,
+      "beyond_null": 0.1335835689861849,
+      "beyond_null_se": 0.06392973185546909,
+      "verdict": "none shown",
+      "arrow": 0.0,
+      "arrow_se": 0.0,
+      "arrow_beyond_null": 0.06698851541709835,
+      "arrow_beyond_null_se": 0.08892804891122315,
+      "arrow_verdict": "none shown",
+      "dataset": "gaussian_ar2"
+    },
+    {
+      "model": "linear_ar",
+      "series": 30,
+      "surrogate": "level",
+      "skill_data": 0.7728237042725492,
+      "skill_surrogate": 0.4895987022433293,
+      "skill_reversed": 0.8541366048266598,
+      "phase_skill": 0.2832250020292199,
+      "phase_skill_se": 0.09259608695823157,
+      "beyond_null": 0.0,
+      "beyond_null_se": 0.0,
+      "verdict": "linear null",
+      "arrow": -0.08131290055411035,
+      "arrow_se": 0.13159763213525769,
+      "arrow_beyond_null": 0.0,
+      "arrow_beyond_null_se": 0.0,
+      "arrow_verdict": "linear null",
+      "dataset": "lorenz"
+    },
+    {
+      "model": "analogues",
+      "series": 30,
+      "surrogate": "level",
+      "skill_data": 3.9313887883359087,
+      "skill_surrogate": 0.1813999475293096,
+      "skill_reversed": 1.8596967984125106,
+      "phase_skill": 3.7499888408065996,
+      "phase_skill_se": 0.12632124628040736,
+      "beyond_null": 3.4667638387773794,
+      "beyond_null_se": 0.1397496669424392,
+      "verdict": "phase skill",
+      "arrow": 2.071691989923398,
+      "arrow_se": 0.22754141740947734,
+      "arrow_beyond_null": 2.1530048904775083,
+      "arrow_beyond_null_se": 0.2354227324853142,
+      "arrow_verdict": "time direction matters",
+      "dataset": "lorenz"
+    },
+    {
+      "model": "damped_drift",
+      "series": 30,
+      "surrogate": "level",
+      "skill_data": 0.0,
+      "skill_surrogate": 0.0,
+      "skill_reversed": 0.0,
+      "phase_skill": 0.0,
+      "phase_skill_se": 0.0,
+      "beyond_null": -0.2832250020292199,
+      "beyond_null_se": 0.09259608695823157,
+      "verdict": "none shown",
+      "arrow": 0.0,
+      "arrow_se": 0.0,
+      "arrow_beyond_null": 0.08131290055411035,
+      "arrow_beyond_null_se": 0.13159763213525769,
+      "arrow_verdict": "none shown",
+      "dataset": "lorenz"
+    },
+    {
+      "model": "drift",
+      "series": 30,
+      "surrogate": "level",
+      "skill_data": -0.005883610028709978,
+      "skill_surrogate": -0.007942787407593112,
+      "skill_reversed": -0.006239559856660055,
+      "phase_skill": 0.0020591773788831364,
+      "phase_skill_se": 0.00047311910795574665,
+      "beyond_null": -0.2811658246503368,
+      "beyond_null_se": 0.09246084743152663,
+      "verdict": "none shown",
+      "arrow": 0.00035594982795007936,
+      "arrow_se": 0.0008632908839130771,
+      "arrow_beyond_null": 0.08166885038206041,
+      "arrow_beyond_null_se": 0.13150438500308004,
+      "arrow_verdict": "none shown",
+      "dataset": "lorenz"
+    },
+    {
+      "model": "seasonal_naive",
+      "series": 30,
+      "surrogate": "level",
+      "skill_data": -0.6629965628001951,
+      "skill_surrogate": -1.1166986186595138,
+      "skill_reversed": -0.7373555279725726,
+      "phase_skill": 0.45370205585931883,
+      "phase_skill_se": 0.2224104797045131,
+      "beyond_null": 0.1704770538300989,
+      "beyond_null_se": 0.20252776961850372,
+      "verdict": "none shown",
+      "arrow": 0.07435896517237763,
+      "arrow_se": 0.3245296757201505,
+      "arrow_beyond_null": 0.1556718657264879,
+      "arrow_beyond_null_se": 0.2543885572056711,
+      "arrow_verdict": "none shown",
+      "dataset": "lorenz"
+    }
+  ],
+  "ladder": {
+    "run": "ladder",
+    "credited": {
+      "synthetic:ar_differences": {
+        "analogues": "no better than linear",
+        "damped_drift": "not shown",
+        "drift": "not shown",
+        "linear_ar": "not shown",
+        "naive": "no better than linear",
+        "seasonal_naive": "no better than linear"
+      },
+      "synthetic:lorenz": {
+        "analogues": "beyond linear",
+        "damped_drift": "not shown",
+        "drift": "not shown",
+        "linear_ar": "not shown",
+        "naive": "not shown",
+        "seasonal_naive": "no better than linear"
+      },
+      "synthetic:random_walk": {
+        "analogues": "no better than linear",
+        "damped_drift": "not shown",
+        "drift": "not shown",
+        "linear_ar": "not shown",
+        "naive": "no better than linear",
+        "seasonal_naive": "no better than linear"
+      },
+      "synthetic:rossler": {
+        "analogues": "not shown",
+        "damped_drift": "no better than linear",
+        "drift": "no better than linear",
+        "linear_ar": "no better than linear",
+        "naive": "no better than linear",
+        "seasonal_naive": "no better than linear"
+      },
+      "synthetic:seasonal_trend": {
+        "analogues": "no better than linear",
+        "damped_drift": "no better than linear",
+        "drift": "no better than linear",
+        "linear_ar": "no better than linear",
+        "naive": "no better than linear",
+        "seasonal_naive": "no better than linear"
+      },
+      "synthetic:van_der_pol": {
+        "analogues": "no better than linear",
+        "damped_drift": "no better than linear",
+        "drift": "no better than linear",
+        "linear_ar": "not shown",
+        "naive": "no better than linear",
+        "seasonal_naive": "no better than linear"
+      }
+    },
+    "flags": [
+      {
+        "dataset": "synthetic:ar_differences",
+        "flag": "check_horizon",
+        "severity": "info",
+        "message": "independent check: the linear rung's skill per step is on average -0.062 nats from the best linear skill the horizon law expects from the history (step x skill tends to 0.349); they agree",
+        "values": {
+          "agrees": true,
+          "mean_difference": -0.061717046809380637,
+          "se": 0.054576428772927156,
+          "regime": "integrated",
+          "limit": 0.3485561104598214
+        }
+      },
+      {
+        "dataset": "synthetic:ar_differences",
+        "flag": "horizon_wrong_symmetry",
+        "severity": "warning",
+        "message": "analogues is worse than repeating the last value at the far steps (8-12: -0.426 nats). By the horizon law the best skill there fades towards 0 (or log 2 on stationary series) but never below it, so persistent negative skill far out means the model assumes a pattern the data do not have: a trend, a mean reversion or a season that does not continue",
+        "values": {
+          "model": "analogues",
+          "steps": [
+            8,
+            12
+          ],
+          "skill": -0.42603560129398266,
+          "se": 0.10434900072465178
+        }
+      },
+      {
+        "dataset": "synthetic:lorenz",
+        "flag": "check_horizon",
+        "severity": "info",
+        "message": "independent check: the linear rung's skill per step is on average -0.456 nats from the best linear skill the horizon law expects from the history (skill tends to log 2 = 0.693 nats (the levels are stationary)); they differ, so the history's linear structure does not describe the scored windows, or the series is nonlinear, and the law's curve is only a rough guide here",
+        "values": {
+          "agrees": false,
+          "mean_difference": -0.45594745439700946,
+          "se": 0.14566981022505718,
+          "regime": "stationary",
+          "limit": 0.6931471805599453
+        }
+      },
+      {
+        "dataset": "synthetic:lorenz",
+        "flag": "horizon_wrong_symmetry",
+        "severity": "warning",
+        "message": "linear_ar is worse than repeating the last value at the far steps (8-12: -0.356 nats). By the horizon law the best skill there fades towards 0 (or log 2 on stationary series) but never below it, so persistent negative skill far out means the model assumes a pattern the data do not have: a trend, a mean reversion or a season that does not continue",
+        "values": {
+          "model": "linear_ar",
+          "steps": [
+            8,
+            12
+          ],
+          "skill": -0.35617330908900385,
+          "se": 0.15668156616647716
+        }
+      },
+      {
+        "dataset": "synthetic:random_walk",
+        "flag": "check_horizon",
+        "severity": "info",
+        "message": "independent check: the linear rung's skill per step is on average -0.038 nats from the best linear skill the horizon law expects from the history (step x skill tends to 0.079); they agree",
+        "values": {
+          "agrees": true,
+          "mean_difference": -0.03751160849642927,
+          "se": 0.0,
+          "regime": "integrated",
+          "limit": 0.078742721804407
+        }
+      },
+      {
+        "dataset": "synthetic:random_walk",
+        "flag": "horizon_wrong_symmetry",
+        "severity": "warning",
+        "message": "analogues is worse than repeating the last value at the far steps (8-12: -0.415 nats). By the horizon law the best skill there fades towards 0 (or log 2 on stationary series) but never below it, so persistent negative skill far out means the model assumes a pattern the data do not have: a trend, a mean reversion or a season that does not continue",
+        "values": {
+          "model": "analogues",
+          "steps": [
+            8,
+            12
+          ],
+          "skill": -0.41510310052963517,
+          "se": 0.11509507112874559
+        }
+      },
+      {
+        "dataset": "synthetic:rossler",
+        "flag": "check_horizon",
+        "severity": "info",
+        "message": "independent check: the linear rung's skill per step is on average +1.813 nats from the best linear skill the horizon law expects from the history (step x skill tends to 43.836); they differ, so the history's linear structure does not describe the scored windows, or the series is nonlinear, and the law's curve is only a rough guide here",
+        "values": {
+          "agrees": false,
+          "mean_difference": 1.8132622901681392,
+          "se": 0.192058398305012,
+          "regime": "integrated",
+          "limit": 43.83580164238876
+        }
+      }
+    ]
+  },
+  "text": [
+    "linear_ar: nearly unchanged under a change of units; carries an added level into the future; nearly carries an added line; does not carry an added season; shows no skill beyond the spectrum on the maps; worse than repeating the last value far ahead on lorenz (it assumes a pattern those series do not have).",
+    "analogues: unchanged under a change of units; carries an added level into the future; does not carry an added line or season; uses structure a linear model cannot see on logistic, henon, lorenz; credited beyond linear on lorenz; worse than repeating the last value far ahead on ar_differences, random_walk (it assumes a pattern those series do not have).",
+    "damped_drift: unchanged under a change of units and a log map; carries an added level into the future; does not carry an added line or season; shows no skill beyond the spectrum on the maps.",
+    "drift: unchanged under a change of units; carries an added level or line into the future; does not carry an added season; shows no skill beyond the spectrum on the maps.",
+    "seasonal_naive: unchanged under a change of units and a log map; carries an added level or season into the future; does not carry an added line; shows no skill beyond the spectrum on the maps."
+  ]
+}

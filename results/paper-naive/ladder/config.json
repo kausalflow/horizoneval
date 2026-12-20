@@ -1,0 +1,285 @@
+{
+  "models": [
+    "naive",
+    "linear_ar",
+    "analogues",
+    "damped_drift",
+    "drift",
+    "seasonal_naive"
+  ],
+  "reference": "naive",
+  "failures": {},
+  "h": 12,
+  "windows": 5,
+  "rank_by": "mase",
+  "series_sha256_16": "8c758daf9b1bdc66",
+  "datasets": {
+    "synthetic:random_walk": {
+      "period": null,
+      "shape": [
+        30,
+        660
+      ],
+      "sha256_16": "9447ebce3bac8e19"
+    },
+    "synthetic:ar_differences": {
+      "period": null,
+      "shape": [
+        30,
+        660
+      ],
+      "sha256_16": "ef91113673cc6816"
+    },
+    "synthetic:seasonal_trend": {
+      "period": 12,
+      "shape": [
+        30,
+        660
+      ],
+      "sha256_16": "75b687c5271514b9"
+    },
+    "synthetic:lorenz": {
+      "period": 12,
+      "shape": [
+        30,
+        660
+      ],
+      "sha256_16": "9f902e98e2e87c37"
+    },
+    "synthetic:rossler": {
+      "period": 12,
+      "shape": [
+        30,
+        660
+      ],
+      "sha256_16": "4e1174ad4ec053c0"
+    },
+    "synthetic:van_der_pol": {
+      "period": 12,
+      "shape": [
+        30,
+        660
+      ],
+      "sha256_16": "356ceedd14528d62"
+    }
+  },
+  "forecasts_sha256_16": "3cde9c7b17f78e3c",
+  "train_sha256_16": "e01fe7b12b8680cf",
+  "protocol_sha256_16": "3ab18805db5e78aa",
+  "decide_by": "mase",
+  "smape_zero": "zero",
+  "missing_targets": 0,
+  "combination": {
+    "name": "combination",
+    "members": [
+      [
+        "analogues",
+        "damped_drift",
+        "drift",
+        "linear_ar",
+        "naive",
+        "seasonal_naive"
+      ],
+      [
+        "linear_ar",
+        "drift",
+        "damped_drift",
+        "naive",
+        "seasonal_naive"
+      ],
+      [
+        "linear_ar",
+        "drift",
+        "damped_drift",
+        "naive",
+        "seasonal_naive",
+        "analogues"
+      ],
+      [
+        "analogues"
+      ],
+      [
+        "analogues",
+        "linear_ar",
+        "damped_drift",
+        "naive",
+        "drift",
+        "seasonal_naive"
+      ],
+      [
+        "naive",
+        "seasonal_naive",
+        "drift",
+        "damped_drift",
+        "linear_ar"
+      ],
+      [
+        "naive",
+        "seasonal_naive",
+        "drift",
+        "damped_drift",
+        "linear_ar",
+        "analogues"
+      ],
+      [
+        "analogues",
+        "linear_ar",
+        "seasonal_naive",
+        "damped_drift",
+        "naive",
+        "drift"
+      ],
+      [
+        "linear_ar"
+      ],
+      [
+        "linear_ar",
+        "seasonal_naive",
+        "analogues",
+        "drift",
+        "naive",
+        "damped_drift"
+      ],
+      [
+        "analogues",
+        "linear_ar"
+      ],
+      [
+        "linear_ar",
+        "analogues"
+      ]
+    ]
+  },
+  "prefer": null,
+  "tolerance": null,
+  "cost": null,
+  "created": "2026-12-20T20:08:18+0000",
+  "python": "3.12.3",
+  "settings": {
+    "datasets": {
+      "synthetic:ar_differences": {
+        "series": 30,
+        "series_sha": "913ffe0e5e755ba4",
+        "h": 12,
+        "windows": 5,
+        "cutoffs": "1f281b6abef788bb",
+        "period": 1,
+        "truth": "b81e96ce2ae00b6c",
+        "history": "5e7ca71e1f5b6407"
+      },
+      "synthetic:lorenz": {
+        "series": 30,
+        "series_sha": "9c0da768f4e71605",
+        "h": 12,
+        "windows": 5,
+        "cutoffs": "25a92d98907f25e5",
+        "period": 12,
+        "truth": "14d44fa878f2950f",
+        "history": "46a54a67f8504d8c"
+      },
+      "synthetic:random_walk": {
+        "series": 30,
+        "series_sha": "5bdade6bafdf17fb",
+        "h": 12,
+        "windows": 5,
+        "cutoffs": "66de3470b52f6c0f",
+        "period": 1,
+        "truth": "94c900e577eb541e",
+        "history": "e75a09cb0877a9c1"
+      },
+      "synthetic:rossler": {
+        "series": 30,
+        "series_sha": "edc15639b017eb3f",
+        "h": 12,
+        "windows": 5,
+        "cutoffs": "f9b5a29f36ea3dd1",
+        "period": 12,
+        "truth": "ad67a5024f27625a",
+        "history": "37feb124d2322b3e"
+      },
+      "synthetic:seasonal_trend": {
+        "series": 30,
+        "series_sha": "8c9da113c47a81a3",
+        "h": 12,
+        "windows": 5,
+        "cutoffs": "9e515a9f990b99f2",
+        "period": 12,
+        "truth": "5fbef1961495fa65",
+        "history": "38f42a2a28804452"
+      },
+      "synthetic:van_der_pol": {
+        "series": 30,
+        "series_sha": "e1d929b8c70e63e8",
+        "h": 12,
+        "windows": 5,
+        "cutoffs": "ae025112b7f4a280",
+        "period": 12,
+        "truth": "5881f4434125d75b",
+        "history": "9028b3c689ae78fe"
+      }
+    },
+    "models": {
+      "naive": {
+        "levels": [
+          0.05,
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9,
+          0.95
+        ],
+        "forecasts": "4797a66d1829ddf9"
+      },
+      "linear_ar": {
+        "levels": [],
+        "forecasts": "5476296a24129c72"
+      },
+      "analogues": {
+        "levels": [],
+        "forecasts": "38f3c09598530c3d"
+      },
+      "damped_drift": {
+        "levels": [],
+        "forecasts": "30e5cdab2ca9132d"
+      },
+      "drift": {
+        "levels": [],
+        "forecasts": "9699bfc81f7010bf"
+      },
+      "seasonal_naive": {
+        "levels": [
+          0.05,
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9,
+          0.95
+        ],
+        "forecasts": "6e7af46d8737ec92"
+      }
+    },
+    "reference": "naive",
+    "decide_by": "mase",
+    "cost": null,
+    "smape_zero": "zero",
+    "conventions": {
+      "mase_scale": "in-sample MAE of the seasonal naive on the history up to each cutoff; pairs with a missing value left out; a flat history gives no scaled score",
+      "crps": "twice the mean pinball loss over the model's quantile levels",
+      "missing_truth": "steps with missing truth are not scored; means weight each observed step once",
+      "quantile_crossing": "quantiles are sorted before scoring"
+    },
+    "versions": {
+      "horizoneval": "0.0.1",
+      "numpy": "2.4.6",
+      "pandas": "2.3.3",
+      "scipy": "1.15.3"
+    }
+  },
+  "settings_sha256_16": "5538dd26c912d793",
+  "step": 12,
+  "context": 600,
+  "n_series": 30,
+  "seed": 0
+}

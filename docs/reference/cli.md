@@ -62,6 +62,21 @@ Reproduce published results with horizoneval's scoring and write the comparison 
 | `BENCHMARK` | required | `m4` (needs `--extra replicate`; downloads the data), `gift-eval` (needs `--extra gift` and the data in `data/gift-eval`) or `ladder` (the skill ladder's calibration on simulated series; no data needed) |
 | `--out` | `results/replication-<benchmark>` | results folder |
 
+## `horizoneval paper`
+
+The naive-forecaster paper as a benchmark: replicate its checkable predictions against the published numbers, then
+probe the symmetries, phase skill, skill ladder and horizon law of your models next to the controls `linear_ar` and
+`analogues`. See [Test a model against the naive-forecaster paper](../explain/paper-benchmark.md). Exits with status 1
+when a replication check disagrees with the paper.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--models NAME ...` | none | forecasters to diagnose |
+| `--out` | `results/paper-naive` | results folder |
+| `--quick` | off | fewer seeds and series: a smoke test, not a result to cite |
+| `--seed` | 0 | seed for drawing data |
+| `--no-ladder` | off | skip the skill ladder run on the synthetic datasets |
+
 ## `horizoneval check FORECASTS [--train TRAIN]`
 
 Pre-flight checks on a forecast frame without scoring it; exits with 1 when a check finds an error. See

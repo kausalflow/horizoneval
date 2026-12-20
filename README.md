@@ -99,7 +99,14 @@ gets, what a linear model fitted on the history adds, and what is left beyond li
 part is real by the decision rule of L. Ma's *Naive forecasters* paper (saturated reference, twice the standard
 error, above the offset of a fitted linear model, in every horizon group). The paper's calibration is reproduced by
 `horizoneval replicate ladder` (`results/replication-ladder`); see
-[docs/explain/skill-ladder.md](docs/explain/skill-ladder.md).
+[docs/explain/skill-ladder.md](docs/explain/skill-ladder.md). The ladder also carries the paper's horizon law: how
+skill should fade with the forecast step, and a flag for models that are worse than repeating the last value far ahead.
+
+`horizoneval paper --models my_model` turns the whole paper into a built-in benchmark: it replicates the paper's
+checkable predictions (the identity's symmetries, pass-through of patterns, phase blindness, the horizon law, the
+ladder's calibration: 47 of 47 agree, `results/paper-naive`), then measures what your model trusts with equivariance
+probes, a surrogate test for skill beyond the spectrum, and the ladder; see
+[docs/explain/paper-benchmark.md](docs/explain/paper-benchmark.md).
 
 ## Our numbers match the published ones
 

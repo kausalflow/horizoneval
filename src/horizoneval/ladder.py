@@ -25,6 +25,10 @@ by a Welch periodogram (biased down by its resolution). They are values to compa
 The rungs are forecast columns (ladder_naive, ladder_classic, ladder_linear) added to the forecast frame and scored
 by `horizoneval.evaluate` like any model, so there is no second scoring path.
 
+The ladder also carries the paper's horizon law (Result 6, horizoneval.horizon): skill per step of the rungs and the
+models next to the best linear skill the law expects from the history, with the flags horizon_wrong_symmetry,
+horizon_drift and check_horizon.
+
 Protocol, per dataset (all of it before each series' first cutoff, so nothing is fitted on the scored windows):
     context    n = the last min(512, available) points before each cutoff
     classic    per series and step, the simplest of naive, drift, last_change, mean, seasonal_naive, seasonal_drift
@@ -293,10 +297,15 @@ def rungs(forecasts: pd.DataFrame, train: pd.DataFrame, meta: pd.DataFrame, cont
             W1[idx] = log_flatness_welch(u)
         share = [{nm: int((choice[:, k] == j).sum()) for j, nm in enumerate(names) if (choice[:, k] == j).any()}
                  for k in range(h)]
+        from horizoneval.horizon import fit as horizon_fit
+
+        hl = horizon_fit(H0, h)
         info[ds_name] = {
             "context": n, "selection_windows": S, "validation_windows": V, "period": period, "series": N,
             "classic_share": share, "linear_reference": [cnames[b] for b in best],
             "linear_candidates": sorted(cnames), "saturation": saturated,
+            "horizon_law": {k: hl[k] for k in ("regime", "limit", "limit_of", "stationary_share", "drift",
+                                               "drift_share", "ar_order")} | {"expected": list(hl["expected"])},
             "available_h1": {"F": _finite_mean(F1), "L_ar": _finite_mean(L1), "L_ar_optimism": optimism,
                              "L_welch": _finite_mean(W1)}}
     if not parts:
@@ -366,6 +375,7 @@ def ladder(forecasts: pd.DataFrame, train: pd.DataFrame, meta: pd.DataFrame, mod
                                        "beyond_linear": R, "beyond_linear_se": Rse, "offset": off,
                                        "verdict": None if g == "all" else _verdict(R, Rse, off, sat)})
     rung_df, model_df = pd.DataFrame(rung_rows), pd.DataFrame(model_rows)
+    horizon_df = _horizon_curves(frame, meta, models, info) if frame is not None else pd.DataFrame()
     for df, cols in ((rung_df, ["F", "L", "F_plus_L"]), (model_df, ["total", "beyond_linear"])):
         for c in cols:
             if c in df:
@@ -376,10 +386,33 @@ def ladder(forecasts: pd.DataFrame, train: pd.DataFrame, meta: pd.DataFrame, mod
         credited.setdefault(ds_name, {})[m] = ("beyond linear" if (v == "beyond linear").all() else
                                                "no better than linear" if (v == "no better than linear").all() else
                                                "not shown")
-    out = {"rungs": rung_df, "models": model_df, "credited": credited, "datasets": info}
+    out = {"rungs": rung_df, "models": model_df, "credited": credited, "datasets": info, "horizon": horizon_df}
     out["flags"] = flags(out)
     out["text"] = narrate(out)
     return out
+
+
+def _horizon_curves(frame, meta, models, info) -> pd.DataFrame:
+    """Skill over repeating the last value at every step, for the rungs and the models, next to the best linear skill
+    the horizon law expects from the history (horizoneval.horizon)."""
+    from horizoneval.horizon import step_skill
+
+    names = ["ladder_classic", "ladder_linear", *models]
+    d = step_skill(frame, meta, names, "ladder_naive")
+    g = d.groupby(["dataset", "model", "step"])["skill"]
+    out = pd.concat([g.mean().rename("skill"), g.sem().rename("skill_se"), g.size().rename("series")], axis=1)
+    out = out.reset_index()
+    out["h_times_skill"] = out["step"] * out["skill"]
+    exp = {(ds, k + 1): v for ds, i in info.items() if "horizon_law" in i
+           for k, v in enumerate(i["horizon_law"]["expected"])}
+    out["expected_best_linear"] = [exp.get((ds, k)) for ds, k in zip(out["dataset"], out["step"])]
+    order = {m: j for j, m in enumerate(names)}
+    return out.sort_values(["dataset", "model", "step"], key=lambda c: c.map(order) if c.name == "model" else c,
+                           kind="stable").reset_index(drop=True)
+
+
+FAR_SKILL = 0.05  # nats: a model this much worse than repeating the last value at the far steps is flagged
+HORIZON_AGREE = 0.1  # nats: measured linear skill within this (plus noise) of the law's expectation
 
 
 NEAR_PERFECT = float(np.log(100))  # nats: squared error 100 times smaller than repeating the last value
@@ -457,6 +490,45 @@ def flags(lad: dict) -> list[dict]:
                                           ", as expected for a nearly deterministic series, where the bound does "
                                           "not hold" if near else ", so read the step-1 rungs with care")),
                 measured=FL, se=se, low=lo, high=hi)
+        hl = i.get("horizon_law")
+        hz = lad.get("horizon")
+        if hl and hz is not None and len(hz):
+            hd = hz[hz["dataset"] == ds_name]
+            h_ = int(hd["step"].max())
+            if hl["drift"]:
+                add("horizon_drift", "warning",
+                    f"the history drifts: the trend explains {100 * hl['drift_share']:.0f}% of the squared error of "
+                    "repeating the last value by the last step. That error then grows like the square of the step, "
+                    "the horizon law does not apply, and large far-step gains mostly measure the trend",
+                    drift_share=hl["drift_share"])
+            lin = hd[hd["model"] == "ladder_linear"]
+            near = len(top) and top.max() > NEAR_PERFECT
+            if len(lin) and not near and not hl["drift"]:
+                diff = float((lin["skill"] - lin["expected_best_linear"]).mean())
+                se = float(lin["skill_se"].mean())
+                ok = abs(diff) <= 2 * (se if np.isfinite(se) else 0) + HORIZON_AGREE
+                lim = ("skill tends to log 2 = 0.693 nats (the levels are stationary)" if hl["regime"] == "stationary"
+                       else f"step x skill tends to {hl['limit']:.3f}")
+                add("check_horizon", "info",
+                    f"independent check: the linear rung's skill per step is on average {diff:+.3f} nats from the best "
+                    f"linear skill the horizon law expects from the history ({lim}); " + (
+                        "they agree" if ok else "they differ, so the history's linear structure does not describe the "
+                        "scored windows, or the series is nonlinear, and the law's curve is only a rough guide here"),
+                    agrees=ok, mean_difference=diff, se=se, regime=hl["regime"], limit=hl["limit"])
+            if h_ >= 5:
+                far = range(max(5, int(np.ceil(2 * h_ / 3))), h_ + 1)
+                for mod in [x for x in hd["model"].unique() if not str(x).startswith("ladder_")]:
+                    t = hd[(hd["model"] == mod) & hd["step"].isin(far)]
+                    if not len(t):
+                        continue
+                    sk, se = float(t["skill"].mean()), float(t["skill_se"].mean())
+                    if sk < -FAR_SKILL and sk < -2 * (se if np.isfinite(se) else 0):
+                        add("horizon_wrong_symmetry", "warning",
+                            f"{mod} is worse than repeating the last value at the far steps ({min(far)}-{h_}: "
+                            f"{sk:.3f} nats). By the horizon law the best skill there fades towards 0 (or log 2 on "
+                            "stationary series) but never below it, so persistent negative skill far out means the "
+                            "model assumes a pattern the data do not have: a trend, a mean reversion or a season that "
+                            "does not continue", model=mod, steps=[min(far), h_], skill=sk, se=se)
         md = m[(m["dataset"] == ds_name) & (m["group"] != "all")]
         for mod, t in md.groupby("model"):
             if (t["verdict"] == "beyond linear").any() and not (t["verdict"] == "beyond linear").all():
@@ -522,7 +594,8 @@ def narrate(lad: dict) -> list[str]:
 
 def to_json(lad: dict) -> dict:
     return {"rungs": lad["rungs"], "models": lad["models"], "credited": lad["credited"],
-            "datasets": lad["datasets"], "flags": lad.get("flags", []), "text": lad["text"]}
+            "datasets": lad["datasets"], "flags": lad.get("flags", []), "text": lad["text"],
+            "horizon": lad.get("horizon", pd.DataFrame())}
 
 
 # --------------------------------------------------------------------------------------------------------------------

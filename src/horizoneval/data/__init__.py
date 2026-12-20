@@ -4,10 +4,11 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from horizoneval.data.synthetic import SYNTHETIC
+from horizoneval.data.synthetic import MAPS, SYNTHETIC
 
 SUITES = {
     "synthetic": [f"synthetic:{k}" for k in SYNTHETIC],
+    "maps": [f"synthetic:{k}" for k in MAPS],
     "gift-small": ["gift:electricity/H", "gift:solar/H", "gift:m4_hourly", "gift:m4_daily", "gift:jena_weather/H"],
 }
 
@@ -22,7 +23,7 @@ class Dataset:
 def load_dataset(spec: str, N: int, n: int, rng: np.random.Generator) -> Dataset:
     source, _, name = spec.partition(":")
     if source == "synthetic":
-        gen, period = SYNTHETIC[name]
+        gen, period = {**SYNTHETIC, **MAPS}[name]
         return Dataset(spec, gen(n, N, rng), period)
     if source == "gift":
         from horizoneval.data.gift import load_gift

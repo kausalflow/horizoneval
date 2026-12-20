@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-RESULT_VERSION = "1.2"  # see docs/reference/versions.md for what changed in each version
+RESULT_VERSION = "1.3"  # see docs/reference/versions.md for what changed in each version
 RESULT_FILE = "result.horizoneval.json"   # in every run folder; *.horizoneval.json are horizoneval's documents
 LEGACY_FILES = ("result.json",)            # read, never written (runs from before 1.2)
 SCHEMA_URL = f"https://kausalflow.com/horizoneval/schema/result-{RESULT_VERSION}.json"

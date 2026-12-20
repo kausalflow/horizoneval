@@ -1,0 +1,36 @@
+{
+  "runs": 1,
+  "settings": 1,
+  "choice_changed": {},
+  "many_tries": false,
+  "message": null,
+  "history": [
+    {
+      "choice": {
+        "(all)": "linear_ar",
+        "synthetic:ar_differences": "linear_ar",
+        "synthetic:lorenz": "analogues",
+        "synthetic:random_walk": "naive",
+        "synthetic:rossler": "analogues",
+        "synthetic:seasonal_trend": "linear_ar",
+        "synthetic:van_der_pol": "linear_ar"
+      },
+      "decide_by": "mase",
+      "h": 12,
+      "models": [
+        "naive",
+        "linear_ar",
+        "analogues",
+        "damped_drift",
+        "drift",
+        "seasonal_naive"
+      ],
+      "reference": "naive",
+      "run": "ladder",
+      "series": "8c758daf9b1bdc66",
+      "settings": "5538dd26c912d793",
+      "time": "2026-12-20T20:08:42+0000",
+      "windows": 5
+    }
+  ]
+}
