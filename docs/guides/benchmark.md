@@ -4,12 +4,12 @@
 code as `horizoneval score`.
 
 ```bash
-uv run horizoneval run --models seasonal_naive drift damped_drift --data synthetic --out results/my-run
+horizoneval run --models seasonal_naive drift damped_drift --data synthetic --out results/my-run
 ```
 
 ## Choosing forecasters
 
-`uv run horizoneval list` prints every registered name. Built in:
+`horizoneval list` prints every registered name. Built in:
 
 | Name | What it does | Needs |
 |---|---|---|
@@ -37,8 +37,8 @@ and coverage too.
 To download a GIFT-Eval configuration:
 
 ```bash
-uv sync --extra gift
-uv run hf download Salesforce/GiftEval --repo-type=dataset --local-dir data/gift-eval --include "electricity/H/*"
+pip install "horizoneval[gift]"
+hf download Salesforce/GiftEval --repo-type=dataset --local-dir data/gift-eval --include "electricity/H/*"
 ```
 
 ## Choosing the protocol
@@ -57,4 +57,4 @@ uv run hf download Salesforce/GiftEval --repo-type=dataset --local-dir data/gift
 
 A run writes a folder of CSVs, the forecasts and `report.html` ([what each file holds](../reference/outputs.md)).
 Commit the folder under `results/` to keep it: a comparison claim in this project needs its run folder committed and
-its reference stated. `uv run horizoneval index` builds `results/index.html` linking all runs.
+its reference stated. `horizoneval index` builds `results/index.html` linking all runs.

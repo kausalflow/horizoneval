@@ -35,7 +35,7 @@ def _fmt(v, digits=3):
 
 
 def _table(df: pd.DataFrame, classes: dict | None = None) -> str:
-    text_cols = {c for c in df.columns if df[c].dtype == object}
+    text_cols = {c for c in df.columns if df[c].dtype == object or pd.api.types.is_string_dtype(df[c])}
     head = "".join(f'<th class="{"txt" if c in text_cols else ""}">{html.escape(str(c))}</th>' for c in df.columns)
     body = []
     for _, r in df.iterrows():

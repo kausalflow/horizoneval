@@ -26,6 +26,7 @@ nav = [
     { "Score forecasts from any package" = "guides/score-forecasts.md" },
     { "Run a benchmark" = "guides/benchmark.md" },
     { "Use from an AI assistant" = "guides/ai-assistants.md" },
+    { "Evaluation as a service" = "guides/service.md" },
     { "Add a forecaster" = "guides/add-forecaster.md" },
   ] },
   { "Reference" = [
@@ -34,6 +35,7 @@ nav = [
     { "Outputs of a run" = "reference/outputs.md" },
     { "Result versions" = "reference/versions.md" },
     { "Python API" = "reference/api.md" },
+    { "Changelog" = "reference/changelog.md" },
   ] },
 ]
 

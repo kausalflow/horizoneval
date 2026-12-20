@@ -60,7 +60,7 @@ def standardize(df: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
     d = df
     if "unique_id" not in d.columns and "unique_id" in (d.index.names or []):
         d = d.reset_index()
-    if "unique_id" in d.columns and not (d["unique_id"].dtype == object and
+    if "unique_id" in d.columns and not (pd.api.types.is_string_dtype(d["unique_id"]) and
                                          d["unique_id"].map(type).eq(str).all()):
         d = d.assign(unique_id=d["unique_id"].astype(str))
     derived = []
@@ -201,7 +201,7 @@ def read(path) -> pd.DataFrame:
     path = str(path)
     df = pd.read_parquet(path) if path.endswith((".parquet", ".pq")) else pd.read_csv(path)
     for c in ["ds", "cutoff"]:
-        if c in df and df[c].dtype == object:
+        if c in df and pd.api.types.is_string_dtype(df[c]):  # object (pandas 2) or str (pandas 3)
             df[c] = pd.to_datetime(df[c])
     if "unique_id" in df:
         df["unique_id"] = df["unique_id"].astype(str)

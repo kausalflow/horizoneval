@@ -8,7 +8,7 @@ docs are built, and the [full report](examples/ladder-synthetic.html) is publish
 To make the same run yourself (about a minute on a laptop):
 
 ```bash
-uv run horizoneval run --models naive seasonal_naive drift damped_drift mean \
+horizoneval run --models naive seasonal_naive drift damped_drift mean \
     --data synthetic --h 16 --windows 8 --context 896 --ladder --out results/ladder-synthetic
 ```
 

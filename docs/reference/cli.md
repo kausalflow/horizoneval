@@ -1,6 +1,6 @@
 # Command line
 
-All commands run through uv: `uv run horizoneval <command>`.
+After `pip install horizoneval` the command is `horizoneval <command>`; in a clone of the repository, run it through uv: `uv run horizoneval <command>`.
 
 ## `horizoneval list`
 
@@ -70,6 +70,18 @@ Pre-flight checks on a forecast frame without scoring it; exits with 1 when a ch
 ## `horizoneval diff RUN_A RUN_B`
 
 Every setting that differs between two run folders, in plain language, and the scores it moved.
+
+## `horizoneval ci FORECASTS`
+
+What the GitHub Action runs: scores like `score` (same options, strict), writes the run folder (`--out`, default
+`horizoneval-run`) with `summary.md`, appends the summary to `--summary` (default `$GITHUB_STEP_SUMMARY`) and the
+outputs to `--outputs` (default `$GITHUB_OUTPUT`). Exits with 1 when the status reaches `--fail-on` (`do_not_use`,
+`caution`, or `never`) or when the run is refused. See [Evaluation as a service](../guides/service.md).
+
+## `horizoneval serve`
+
+Score forecasts over HTTP (`--host`, default `127.0.0.1`; `--port`, default 8008). See
+[Evaluation as a service](../guides/service.md).
 
 ## `horizoneval report RUN_DIR`
 

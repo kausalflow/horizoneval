@@ -1,0 +1,132 @@
+name: horizoneval
+description: Score forecasts committed to a repository, say which model to choose, and fail the job when the scores mislead.
+author: kausalflow
+branding:
+  icon: bar-chart-2
+  color: blue
+
+inputs:
+  forecasts:
+    description: Forecast table (CSV or parquet) in Nixtla's cross_validation layout (unique_id, ds, cutoff, y, one column per model).
+    required: true
+  train:
+    description: History (unique_id, ds, y); needed for MASE and scaled CRPS.
+    required: false
+    default: ""
+  series:
+    description: Optional table (unique_id, dataset, period, segment columns).
+    required: false
+    default: ""
+  period:
+    description: Seasonal period of every series. Leave empty only if the series are not seasonal (an unstated period that the history contradicts is refused).
+    required: false
+    default: ""
+  reference:
+    description: Model column for skill and paired tests, e.g. SeasonalNaive.
+    required: false
+    default: ""
+  cost:
+    description: Your own cost, e.g. linlin:0.9 (shortfalls cost 9 times overshoots); it decides the choice.
+    required: false
+    default: ""
+  segment:
+    description: Column of the series table whose groups may each deserve a model.
+    required: false
+    default: ""
+  prefer:
+    description: How to choose among the models the data cannot rule out ("simplest" or a comma-separated order of model names).
+    required: false
+    default: ""
+  out:
+    description: Folder for the run (result.horizoneval.json, report.html, CSVs, summary.md).
+    required: false
+    default: horizoneval-run
+  fail-on:
+    description: Status that fails the job - do_not_use (default), caution or never. A refused run fails it too unless never.
+    required: false
+    default: do_not_use
+  comment:
+    description: Post the summary as a pull request comment, updated on every run (needs permissions pull-requests write).
+    required: false
+    default: "false"
+  upload:
+    description: Upload the run folder as a workflow artifact.
+    required: false
+    default: "true"
+  github-token:
+    description: Token for the pull request comment.
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  status:
+    description: ok, caution, do_not_use or refused.
+    value: ${{ steps.score.outputs.status }}
+  act-on-choice:
+    description: true only when status is ok.
+    value: ${{ steps.score.outputs.act_on_choice }}
+  model:
+    description: The chosen model per dataset, as dataset=model pairs separated by commas.
+    value: ${{ steps.score.outputs.model }}
+  result:
+    description: Path of result.horizoneval.json (empty when refused).
+    value: ${{ steps.score.outputs.result }}
+  summary:
+    description: Path of the Markdown summary.
+    value: ${{ steps.score.outputs.summary }}
+
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@v5
+
+    - id: score
+      shell: bash
+      env:
+        HE_FORECASTS: ${{ inputs.forecasts }}
+        HE_TRAIN: ${{ inputs.train }}
+        HE_SERIES: ${{ inputs.series }}
+        HE_PERIOD: ${{ inputs.period }}
+        HE_REFERENCE: ${{ inputs.reference }}
+        HE_COST: ${{ inputs.cost }}
+        HE_SEGMENT: ${{ inputs.segment }}
+        HE_PREFER: ${{ inputs.prefer }}
+        HE_OUT: ${{ inputs.out }}
+        HE_FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        args=("$HE_FORECASTS" --out "$HE_OUT" --fail-on "$HE_FAIL_ON")
+        for pair in train:HE_TRAIN series:HE_SERIES period:HE_PERIOD reference:HE_REFERENCE cost:HE_COST \
+                    segment:HE_SEGMENT prefer:HE_PREFER; do
+          name="${pair#*:}"
+          if [ -n "${!name}" ]; then args+=("--${pair%%:*}" "${!name}"); fi
+        done
+        set +e
+        uv tool run --quiet --python 3.12 --from "$GITHUB_ACTION_PATH" horizoneval ci "${args[@]}"
+        echo "code=$?" >> "$GITHUB_OUTPUT"
+
+    - if: inputs.comment == 'true' && github.event.pull_request.number
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+        PR: ${{ github.event.pull_request.number }}
+        SUMMARY: ${{ steps.score.outputs.summary }}
+      run: |
+        id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments?per_page=100" \
+              --jq '[.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- horizoneval -->")))][0].id // empty')
+        if [ -n "$id" ]; then
+          gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@"$SUMMARY" > /dev/null
+        else
+          gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@"$SUMMARY" > /dev/null
+        fi
+
+    - if: inputs.upload == 'true'
+      uses: actions/upload-artifact@v4
+      with:
+        name: horizoneval-run
+        path: ${{ inputs.out }}
+        if-no-files-found: warn
+
+    - shell: bash
+      env:
+        CODE: ${{ steps.score.outputs.code }}
+      run: exit "${CODE:-1}"

@@ -179,7 +179,7 @@ Write a table with the columns of the [forecast frame](../reference/frame.md) (`
 one column per model) to parquet or CSV, and score it from the command line:
 
 ```bash
-uv run horizoneval score cv.parquet --train train.parquet --period 7 --reference SeasonalNaive --out results/my-run
+horizoneval score cv.parquet --train train.parquet --period 7 --reference SeasonalNaive --out results/my-run
 ```
 
 ## What the arguments do
@@ -216,6 +216,7 @@ models are still scored.
 ## Install the packages
 
 The converters need none of these packages. To run the examples above, or the tests that check each converter on
-the package's real output, install them as extras: `uv sync --extra nixtla`, `--extra sktime`, `--extra darts`,
-`--extra gluonts`, `--extra prophet`, or all of them with `--extra integrations`. TimeCopilot comes with
-`--extra tsfm`.
+the package's real output, install them as extras: `pip install "horizoneval[nixtla]"`, `[sktime]`, `[darts]`, `[gluonts]`, `[prophet]`, or
+all of them with `pip install "horizoneval[integrations]"`. TimeCopilot comes with `pip install "horizoneval[tsfm]"`.
+In a clone of the repository the same extras install with `uv sync --extra <name>`; the converter tests run with
+`uv sync --extra integrations && uv run pytest tests/test_adapters.py`.

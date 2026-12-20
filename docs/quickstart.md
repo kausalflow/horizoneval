@@ -2,26 +2,36 @@
 
 ## Install
 
-horizoneval uses [uv](https://docs.astral.sh/uv/) and Python 3.11 or 3.12.
+horizoneval needs Python 3.11 or newer.
 
 ```bash
-git clone https://github.com/kausalflow/horizoneval
-cd horizoneval
-uv sync                 # core only: numpy, pandas, scipy, pyarrow
+pip install horizoneval          # or, in a uv project: uv add horizoneval
 ```
 
 Heavier features are extras, installed only when you need them:
 
 | Extra | Adds | Install |
 |---|---|---|
-| `tsfm` | foundation models and statistical references through TimeCopilot (Chronos-Bolt, Moirai 2, TiRex, TimesFM 3, AutoARIMA, AutoETS) | `uv sync --extra tsfm` |
-| `gift` | the GIFT-Eval benchmark datasets | `uv sync --extra gift` |
-| `physics` | the physics-inspired Entropic Force neural forecasters (torch) | `uv sync --extra physics` |
+| `tsfm` | foundation models and statistical references through TimeCopilot (Chronos-Bolt, Moirai 2, TiRex, TimesFM 3, AutoARIMA, AutoETS) | `pip install "horizoneval[tsfm]"` |
+| `integrations` | statsforecast, mlforecast, neuralforecast, sktime, darts, GluonTS and Prophet, to try the converters in `horizoneval.adapters` (the converters themselves need none of them) | `pip install "horizoneval[integrations]"` |
+| `mcp` | the MCP server for AI assistants (`horizoneval-mcp`) | `pip install "horizoneval[mcp]"` |
+| `gift` | the GIFT-Eval benchmark datasets | `pip install "horizoneval[gift]"` |
+| `physics` | the physics-inspired Entropic Force neural forecasters (torch) | `pip install "horizoneval[physics]"` |
+
+The commands below are written for a pip install (`horizoneval ...`). To work on horizoneval itself, clone the
+repository and run them through [uv](https://docs.astral.sh/uv/) instead (`uv sync`, then `uv run horizoneval ...`,
+and `uv sync --extra tsfm` for an extra):
+
+```bash
+git clone https://github.com/kausalflow/horizoneval
+cd horizoneval
+uv sync
+```
 
 ## 1. See what is available
 
 ```bash
-uv run horizoneval list
+horizoneval list
 ```
 
 This prints every registered forecaster, the synthetic datasets and the dataset suites.
@@ -29,7 +39,7 @@ This prints every registered forecaster, the synthetic datasets and the dataset 
 ## 2. Run a first benchmark
 
 ```bash
-uv run horizoneval run --models naive seasonal_naive drift damped_drift --data synthetic --out results/first-run
+horizoneval run --models naive seasonal_naive drift damped_drift --data synthetic --out results/first-run
 ```
 
 Four simple forecasters are tested on six synthetic datasets (random walk, seasonal series with trend, chaotic
@@ -82,7 +92,7 @@ ev.write("results/my-run")   # same files and report as `horizoneval run`
 or from the command line:
 
 ```bash
-uv run horizoneval score cv.parquet --train train.parquet --period 24 --reference SeasonalNaive --out results/my-run
+horizoneval score cv.parquet --train train.parquet --period 24 --reference SeasonalNaive --out results/my-run
 ```
 
 See [Score forecasts from any package](guides/score-forecasts.md) for the details.
