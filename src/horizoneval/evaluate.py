@@ -19,7 +19,14 @@ import pandas as pd
 
 from horizoneval import choose
 from horizoneval.checks import preflight
-from horizoneval.frame import FrameError, scales, standardize, validate, windows
+from horizoneval.frame import (
+    FrameError,
+    quantile_columns,
+    scales,
+    standardize,
+    validate,
+    windows,
+)
 from horizoneval.metrics import cost as cost_of
 from horizoneval.metrics import scores, step_errors
 from horizoneval.prediction import Prediction
@@ -167,7 +174,21 @@ def leaderboard(summary: pd.DataFrame) -> pd.DataFrame:
     return lb.sort_values("mean_rank").reset_index()
 
 
-def _score_models(forecasts, train, meta, models, cost, smape_zero):
+def common_levels(forecasts: pd.DataFrame, models: list[str]) -> tuple[tuple[float, ...] | None, dict]:
+    """The quantile levels shared by every model that has quantiles, and the levels each model loses to them.
+
+    The CRPS is approximated on a model's quantile grid, so two models are comparable only on the same grid:
+    statsforecast's 80/90% intervals give the levels 0.05, 0.1, 0.9, 0.95; TiRex gives 0.1, ..., 0.9. (None, {})
+    when all such models share one grid already."""
+    grids = {m: tuple(quantile_columns(forecasts, m)) for m in models}
+    grids = {m: g for m, g in grids.items() if g}
+    if len(set(grids.values())) <= 1:
+        return None, {}
+    common = tuple(sorted(set.intersection(*(set(g) for g in grids.values()))))
+    return common, {m: [q for q in g if q not in common] for m, g in grids.items() if set(g) != set(common)}
+
+
+def _score_models(forecasts, train, meta, models, cost, smape_zero, crps_levels=None):
     """Score each model column per dataset: per-window scores, scaled error by step, and scores per horizon bucket
     (short, medium, long; horizoneval.selection.buckets). Models that cannot be scored go to `failures`."""
     failures = {}
@@ -188,7 +209,7 @@ def _score_models(forecasts, train, meta, models, cost, smape_zero):
             if not np.isfinite(pred.point).all() or (pred.quantiles is not None and not np.isfinite(pred.quantiles).all()):
                 failures[m] = f"non-finite forecasts on {ds_name}"
                 continue
-            s = scores(pred, w.truth, scale, smape_zero)
+            s = scores(pred, w.truth, scale, smape_zero, crps_levels)
             if cost is not None:
                 s["cost"] = cost_of(cost, pred, w.truth, scale)
             rows.append(pd.DataFrame({"model": m, "dataset": ds_name, "window": window, "cutoff": w.cutoff,
@@ -196,7 +217,7 @@ def _score_models(forecasts, train, meta, models, cost, smape_zero):
             err = step_errors(pred, w.truth, scale)
             for b in buckets(w.h):
                 sub = Prediction(pred.point[:, b], None if pred.quantiles is None else pred.quantiles[:, b], pred.levels)
-                sb = scores(sub, w.truth[:, b], scale, smape_zero)
+                sb = scores(sub, w.truth[:, b], scale, smape_zero, crps_levels)
                 if cost is not None:
                     sb["cost"] = cost_of(cost, sub, w.truth[:, b], scale)
                 brows.append(pd.DataFrame({"model": m, "dataset": ds_name, "window": window, "series": w.unique_id,
@@ -264,7 +285,8 @@ def evaluate(forecasts: pd.DataFrame, train: pd.DataFrame | None = None, *, mode
         lacking = set(forecasts["unique_id"].unique()) - set(train["unique_id"].unique())
         if lacking:
             raise FrameError(f"the train frame has no history for {len(lacking)} series, e.g. {sorted(lacking)[:3]}")
-    rows, hrows, brows, failures = _score_models(forecasts, train, meta, models, cost, smape_zero)
+    crps_levels, crps_dropped = common_levels(forecasts, models)
+    rows, hrows, brows, failures = _score_models(forecasts, train, meta, models, cost, smape_zero, crps_levels)
     if not rows:
         raise FrameError(f"no model could be scored: {failures}")
     sc = pd.concat(rows, ignore_index=True)
@@ -277,7 +299,7 @@ def evaluate(forecasts: pd.DataFrame, train: pd.DataFrame | None = None, *, mode
         name = COMBINATION if COMBINATION not in forecasts.columns else f"{COMBINATION}_of_set"
         framed = combination_frame(forecasts, sc, metric, ok_models, meta.set_index("unique_id")["dataset"], name,
                                    seed=seed)
-        r2, h2, b2, f2 = _score_models(framed, train, meta, [name], cost, smape_zero)
+        r2, h2, b2, f2 = _score_models(framed, train, meta, [name], cost, smape_zero, crps_levels)
         if not f2:
             rows, hrows, brows = rows + r2, hrows + h2, brows + b2
             sc = pd.concat([sc, *r2], ignore_index=True)
@@ -313,6 +335,9 @@ def evaluate(forecasts: pd.DataFrame, train: pd.DataFrame | None = None, *, mode
                                                .encode()).hexdigest()[:16]
     if from_median:
         cfg["point_from_median"] = from_median
+    if crps_levels is not None:  # models came with different quantile grids: CRPS on the shared one only
+        cfg["crps_levels"] = list(crps_levels)
+        cfg["crps_levels_dropped"] = crps_dropped
     cfg.update(config or {})
     if failures:
         cfg["failures"] = {**cfg.get("failures", {}), **failures}

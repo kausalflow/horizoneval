@@ -1,0 +1,875 @@
+{
+  "metric": "mase",
+  "winners_curse": {
+    "restaurant": {
+      "winner": "Moirai2",
+      "backtest_score": 0.7258245724918848,
+      "honest_score": 0.7258245724918848,
+      "optimism_rel": 0.0,
+      "same_choice_share": 1.0,
+      "mode": "later windows",
+      "rounds": 5
+    }
+  },
+  "claims": {
+    "restaurant": {
+      "better": "Moirai2",
+      "than": "TiRex",
+      "mean_diff": -0.007984092179598565,
+      "t": -7.004651914463426,
+      "p_t": 6.944367158738907e-12,
+      "false_alarm_rate": 0.336,
+      "p_robust": 0.04258554982586436,
+      "df_robust": 5,
+      "verified": true,
+      "windows": 6,
+      "series": 576
+    }
+  },
+  "selection": {
+    "restaurant": {
+      "set": {
+        "alpha": 0.1,
+        "set": [
+          "Moirai2",
+          "combination"
+        ],
+        "dropped": [
+          "DampedDrift",
+          "Naive",
+          "AutoARIMA",
+          "ChronosBolt",
+          "SeasonalNaive",
+          "AutoTheta",
+          "LightGBM",
+          "NHITS",
+          "AutoETS",
+          "TiRex"
+        ],
+        "p_value": {
+          "AutoARIMA": 0.003,
+          "AutoETS": 0.069,
+          "AutoTheta": 0.025,
+          "ChronosBolt": 0.012,
+          "DampedDrift": 0.0,
+          "LightGBM": 0.025,
+          "Moirai2": 1.0,
+          "NHITS": 0.05,
+          "Naive": 0.0,
+          "SeasonalNaive": 0.018,
+          "TiRex": 0.069,
+          "combination": 0.183
+        },
+        "mean": {
+          "AutoARIMA": 0.8054519785752997,
+          "AutoETS": 0.728701980604665,
+          "AutoTheta": 0.7428532048492057,
+          "ChronosBolt": 0.747906569075467,
+          "DampedDrift": 1.5365029369643997,
+          "LightGBM": 0.7633065450141006,
+          "Moirai2": 0.7160185195593866,
+          "NHITS": 0.7424499811043701,
+          "Naive": 1.5365029369643997,
+          "SeasonalNaive": 0.9378690388103488,
+          "TiRex": 0.7240026117389852,
+          "combination": 0.7419551121007883
+        },
+        "series": 576,
+        "windows": 6
+      },
+      "pairs": [
+        {
+          "a": "AutoARIMA",
+          "b": "AutoETS",
+          "mean_diff": 0.07674999797063477,
+          "p": 2.213074588507866e-05,
+          "p_holm": 0.0009958835648285398,
+          "better": "AutoETS"
+        },
+        {
+          "a": "AutoARIMA",
+          "b": "AutoTheta",
+          "mean_diff": 0.06259877372609396,
+          "p": 0.00010867359847261766,
+          "p_holm": 0.004672964734322559,
+          "better": "AutoTheta"
+        },
+        {
+          "a": "AutoARIMA",
+          "b": "ChronosBolt",
+          "mean_diff": 0.057545409499832716,
+          "p": 0.00011594114992774595,
+          "p_holm": 0.00486952829696533,
+          "better": "ChronosBolt"
+        },
+        {
+          "a": "AutoARIMA",
+          "b": "DampedDrift",
+          "mean_diff": -0.7310509583891,
+          "p": 2.5398926704364603e-06,
+          "p_holm": 0.000126994633521823,
+          "better": "AutoARIMA"
+        },
+        {
+          "a": "AutoARIMA",
+          "b": "LightGBM",
+          "mean_diff": 0.042145433561198965,
+          "p": 0.0009232012030105187,
+          "p_holm": 0.03231204210536815,
+          "better": "LightGBM"
+        },
+        {
+          "a": "AutoARIMA",
+          "b": "Moirai2",
+          "mean_diff": 0.08943345901591317,
+          "p": 4.065654655970105e-05,
+          "p_holm": 0.001788888048626846,
+          "better": "Moirai2"
+        },
+        {
+          "a": "AutoARIMA",
+          "b": "NHITS",
+          "mean_diff": 0.06300199747092956,
+          "p": 0.0010872100577842064,
+          "p_holm": 0.03587793190687881,
+          "better": "NHITS"
+        },
+        {
+          "a": "AutoARIMA",
+          "b": "Naive",
+          "mean_diff": -0.7310509583891,
+          "p": 2.5398926704364603e-06,
+          "p_holm": 0.000126994633521823,
+          "better": "AutoARIMA"
+        },
+        {
+          "a": "AutoARIMA",
+          "b": "SeasonalNaive",
+          "mean_diff": -0.1324170602350492,
+          "p": 0.004399341852784175,
+          "p_holm": 0.10558420446682021,
+          "better": null
+        },
+        {
+          "a": "AutoARIMA",
+          "b": "TiRex",
+          "mean_diff": 0.0814493668363146,
+          "p": 1.3277526928161457e-05,
+          "p_holm": 0.000610766238695427,
+          "better": "TiRex"
+        },
+        {
+          "a": "AutoARIMA",
+          "b": "combination",
+          "mean_diff": 0.06349686647451128,
+          "p": 0.023943596953146722,
+          "p_holm": 0.4549283421097877,
+          "better": null
+        },
+        {
+          "a": "AutoETS",
+          "b": "AutoTheta",
+          "mean_diff": -0.014151224244540801,
+          "p": 0.001465943263155603,
+          "p_holm": 0.04397829789466809,
+          "better": "AutoETS"
+        },
+        {
+          "a": "AutoETS",
+          "b": "ChronosBolt",
+          "mean_diff": -0.019204588470802045,
+          "p": 0.00773087840349575,
+          "p_holm": 0.1700793248769065,
+          "better": null
+        },
+        {
+          "a": "AutoETS",
+          "b": "DampedDrift",
+          "mean_diff": -0.8078009563597348,
+          "p": 1.4724332442144412e-06,
+          "p_holm": 8.659341165288889e-05,
+          "better": "AutoETS"
+        },
+        {
+          "a": "AutoETS",
+          "b": "LightGBM",
+          "mean_diff": -0.034604564409435795,
+          "p": 0.0025494588017397307,
+          "p_holm": 0.07138484644871246,
+          "better": null
+        },
+        {
+          "a": "AutoETS",
+          "b": "Moirai2",
+          "mean_diff": 0.012683461045278396,
+          "p": 0.019195011060224712,
+          "p_holm": 0.38390022120449424,
+          "better": null
+        },
+        {
+          "a": "AutoETS",
+          "b": "NHITS",
+          "mean_diff": -0.01374800049970519,
+          "p": 0.14201536902606782,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "AutoETS",
+          "b": "Naive",
+          "mean_diff": -0.8078009563597348,
+          "p": 1.4724332442144412e-06,
+          "p_holm": 8.659341165288889e-05,
+          "better": "AutoETS"
+        },
+        {
+          "a": "AutoETS",
+          "b": "SeasonalNaive",
+          "mean_diff": -0.20916705820568396,
+          "p": 0.0005538404911118469,
+          "p_holm": 0.020492098171138336,
+          "better": "AutoETS"
+        },
+        {
+          "a": "AutoETS",
+          "b": "TiRex",
+          "mean_diff": 0.00469936886567983,
+          "p": 0.11497785359008772,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "AutoETS",
+          "b": "combination",
+          "mean_diff": -0.013253131496123493,
+          "p": 0.4982158352426379,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "AutoTheta",
+          "b": "ChronosBolt",
+          "mean_diff": -0.005053364226261243,
+          "p": 0.42671954760075703,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "AutoTheta",
+          "b": "DampedDrift",
+          "mean_diff": -0.793649732115194,
+          "p": 1.6525852252555373e-06,
+          "p_holm": 9.254477261431008e-05,
+          "better": "AutoTheta"
+        },
+        {
+          "a": "AutoTheta",
+          "b": "LightGBM",
+          "mean_diff": -0.020453340164894997,
+          "p": 0.02449639145934896,
+          "p_holm": 0.4549283421097877,
+          "better": null
+        },
+        {
+          "a": "AutoTheta",
+          "b": "Moirai2",
+          "mean_diff": 0.026834685289819197,
+          "p": 0.0020715184364064514,
+          "p_holm": 0.06007403465578709,
+          "better": null
+        },
+        {
+          "a": "AutoTheta",
+          "b": "NHITS",
+          "mean_diff": 0.00040322374483560663,
+          "p": 0.967993962196434,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "AutoTheta",
+          "b": "Naive",
+          "mean_diff": -0.793649732115194,
+          "p": 1.6525852252555373e-06,
+          "p_holm": 9.254477261431008e-05,
+          "better": "AutoTheta"
+        },
+        {
+          "a": "AutoTheta",
+          "b": "SeasonalNaive",
+          "mean_diff": -0.1950158339611432,
+          "p": 0.0006044697933188257,
+          "p_holm": 0.021760912559477725,
+          "better": "AutoTheta"
+        },
+        {
+          "a": "AutoTheta",
+          "b": "TiRex",
+          "mean_diff": 0.018850593110220634,
+          "p": 0.006488050269382407,
+          "p_holm": 0.14922515619579538,
+          "better": null
+        },
+        {
+          "a": "AutoTheta",
+          "b": "combination",
+          "mean_diff": 0.0008980927484173061,
+          "p": 0.9645381473228198,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "ChronosBolt",
+          "b": "DampedDrift",
+          "mean_diff": -0.7885963678889327,
+          "p": 1.4432235275481482e-06,
+          "p_holm": 8.659341165288889e-05,
+          "better": "ChronosBolt"
+        },
+        {
+          "a": "ChronosBolt",
+          "b": "LightGBM",
+          "mean_diff": -0.015399975938633756,
+          "p": 0.1470639486300605,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "ChronosBolt",
+          "b": "Moirai2",
+          "mean_diff": 0.03188804951608044,
+          "p": 0.00016360926627753022,
+          "p_holm": 0.006707979917378739,
+          "better": "Moirai2"
+        },
+        {
+          "a": "ChronosBolt",
+          "b": "NHITS",
+          "mean_diff": 0.005456587971096851,
+          "p": 0.3930171449397049,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "ChronosBolt",
+          "b": "Naive",
+          "mean_diff": -0.7885963678889327,
+          "p": 1.4432235275481482e-06,
+          "p_holm": 8.659341165288889e-05,
+          "better": "ChronosBolt"
+        },
+        {
+          "a": "ChronosBolt",
+          "b": "SeasonalNaive",
+          "mean_diff": -0.18996246973488196,
+          "p": 0.001038399439941646,
+          "p_holm": 0.03530558095801596,
+          "better": "ChronosBolt"
+        },
+        {
+          "a": "ChronosBolt",
+          "b": "TiRex",
+          "mean_diff": 0.023903957336481874,
+          "p": 0.0002231780485890347,
+          "p_holm": 0.008927121943561388,
+          "better": "TiRex"
+        },
+        {
+          "a": "ChronosBolt",
+          "b": "combination",
+          "mean_diff": 0.005951456974678547,
+          "p": 0.7413374003985573,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "DampedDrift",
+          "b": "LightGBM",
+          "mean_diff": 0.773196391950299,
+          "p": 1.7079149422817661e-06,
+          "p_holm": 9.254477261431008e-05,
+          "better": "LightGBM"
+        },
+        {
+          "a": "DampedDrift",
+          "b": "Moirai2",
+          "mean_diff": 0.8204844174050131,
+          "p": 1.2855075749317572e-06,
+          "p_holm": 8.213816803348431e-05,
+          "better": "Moirai2"
+        },
+        {
+          "a": "DampedDrift",
+          "b": "NHITS",
+          "mean_diff": 0.7940529558600297,
+          "p": 1.928891815681629e-06,
+          "p_holm": 0.00010030237441544471,
+          "better": "NHITS"
+        },
+        {
+          "a": "DampedDrift",
+          "b": "Naive",
+          "mean_diff": 0.0,
+          "p": 1.0,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "DampedDrift",
+          "b": "SeasonalNaive",
+          "mean_diff": 0.5986338981540508,
+          "p": 1.0461208720249558e-05,
+          "p_holm": 0.0005021380185719788,
+          "better": "SeasonalNaive"
+        },
+        {
+          "a": "DampedDrift",
+          "b": "TiRex",
+          "mean_diff": 0.8125003252254146,
+          "p": 1.2834088755231923e-06,
+          "p_holm": 8.213816803348431e-05,
+          "better": "TiRex"
+        },
+        {
+          "a": "DampedDrift",
+          "b": "combination",
+          "mean_diff": 0.7945478248636113,
+          "p": 5.775537945268483e-07,
+          "p_holm": 3.811855043877199e-05,
+          "better": "combination"
+        },
+        {
+          "a": "LightGBM",
+          "b": "Moirai2",
+          "mean_diff": 0.04728802545471419,
+          "p": 0.004199380473601935,
+          "p_holm": 0.10498451184004838,
+          "better": null
+        },
+        {
+          "a": "LightGBM",
+          "b": "NHITS",
+          "mean_diff": 0.020856563909730605,
+          "p": 0.14721567223857535,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "LightGBM",
+          "b": "Naive",
+          "mean_diff": -0.773196391950299,
+          "p": 1.7079149422817661e-06,
+          "p_holm": 9.254477261431008e-05,
+          "better": "LightGBM"
+        },
+        {
+          "a": "LightGBM",
+          "b": "SeasonalNaive",
+          "mean_diff": -0.1745624937962482,
+          "p": 0.0011007691406085636,
+          "p_holm": 0.03587793190687881,
+          "better": "LightGBM"
+        },
+        {
+          "a": "LightGBM",
+          "b": "TiRex",
+          "mean_diff": 0.039303933275115624,
+          "p": 0.0027846583577810463,
+          "p_holm": 0.07518577566008824,
+          "better": null
+        },
+        {
+          "a": "LightGBM",
+          "b": "combination",
+          "mean_diff": 0.0213514329133123,
+          "p": 0.34475598589327094,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "Moirai2",
+          "b": "NHITS",
+          "mean_diff": -0.026431461544983586,
+          "p": 0.008730559382596323,
+          "p_holm": 0.1833417470345228,
+          "better": null
+        },
+        {
+          "a": "Moirai2",
+          "b": "Naive",
+          "mean_diff": -0.8204844174050131,
+          "p": 1.2855075749317572e-06,
+          "p_holm": 8.213816803348431e-05,
+          "better": "Moirai2"
+        },
+        {
+          "a": "Moirai2",
+          "b": "SeasonalNaive",
+          "mean_diff": -0.22185051925096236,
+          "p": 0.00041155321675355764,
+          "p_holm": 0.016050575453388748,
+          "better": "Moirai2"
+        },
+        {
+          "a": "Moirai2",
+          "b": "TiRex",
+          "mean_diff": -0.007984092179598565,
+          "p": 0.04258554982586436,
+          "p_holm": 0.6813687972138298,
+          "better": null
+        },
+        {
+          "a": "Moirai2",
+          "b": "combination",
+          "mean_diff": -0.025936592541401886,
+          "p": 0.20374625150022227,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "NHITS",
+          "b": "Naive",
+          "mean_diff": -0.7940529558600297,
+          "p": 1.928891815681629e-06,
+          "p_holm": 0.00010030237441544471,
+          "better": "NHITS"
+        },
+        {
+          "a": "NHITS",
+          "b": "SeasonalNaive",
+          "mean_diff": -0.19541905770597878,
+          "p": 0.001400743374100506,
+          "p_holm": 0.04342304459711569,
+          "better": "NHITS"
+        },
+        {
+          "a": "NHITS",
+          "b": "TiRex",
+          "mean_diff": 0.018447369365385023,
+          "p": 0.03128240303607189,
+          "p_holm": 0.5318008516132221,
+          "better": null
+        },
+        {
+          "a": "NHITS",
+          "b": "combination",
+          "mean_diff": 0.0004948690035816994,
+          "p": 0.9792095195432141,
+          "p_holm": 1.0,
+          "better": null
+        },
+        {
+          "a": "Naive",
+          "b": "SeasonalNaive",
+          "mean_diff": 0.5986338981540508,
+          "p": 1.0461208720249558e-05,
+          "p_holm": 0.0005021380185719788,
+          "better": "SeasonalNaive"
+        },
+        {
+          "a": "Naive",
+          "b": "TiRex",
+          "mean_diff": 0.8125003252254146,
+          "p": 1.2834088755231923e-06,
+          "p_holm": 8.213816803348431e-05,
+          "better": "TiRex"
+        },
+        {
+          "a": "Naive",
+          "b": "combination",
+          "mean_diff": 0.7945478248636113,
+          "p": 5.775537945268483e-07,
+          "p_holm": 3.811855043877199e-05,
+          "better": "combination"
+        },
+        {
+          "a": "SeasonalNaive",
+          "b": "TiRex",
+          "mean_diff": 0.2138664270713638,
+          "p": 0.0005330050626120649,
+          "p_holm": 0.020254192379258466,
+          "better": "TiRex"
+        },
+        {
+          "a": "SeasonalNaive",
+          "b": "combination",
+          "mean_diff": 0.19591392670956048,
+          "p": 0.003732920560041664,
+          "p_holm": 0.09705593456108326,
+          "better": null
+        },
+        {
+          "a": "TiRex",
+          "b": "combination",
+          "mean_diff": -0.01795250036180332,
+          "p": 0.35122386099153907,
+          "p_holm": 1.0,
+          "better": null
+        }
+      ],
+      "ranks": {
+        "series": 576,
+        "models": 12,
+        "mean_ranks": {
+          "Moirai2": 3.0972222222222223,
+          "TiRex": 3.8020833333333335,
+          "AutoETS": 3.8055555555555554,
+          "AutoTheta": 4.859375,
+          "combination": 5.081597222222222,
+          "NHITS": 5.194444444444445,
+          "ChronosBolt": 5.534722222222222,
+          "LightGBM": 6.321180555555555,
+          "AutoARIMA": 7.685763888888889,
+          "SeasonalNaive": 9.82986111111111,
+          "DampedDrift": 11.394097222222221,
+          "Naive": 11.394097222222221
+        },
+        "friedman_stat": 4174.54797758285,
+        "friedman_p": 0.0,
+        "critical_difference": 0.6943173242229441
+      },
+      "pick": "Moirai2",
+      "rule": "lowest loss",
+      "best_estimate": "Moirai2",
+      "tolerance": 0.02,
+      "practically_as_good": {
+        "AutoARIMA": 0.0,
+        "AutoETS": 0.642,
+        "AutoTheta": 0.017,
+        "ChronosBolt": 0.0,
+        "DampedDrift": 0.0,
+        "LightGBM": 0.0,
+        "Moirai2": 1.0,
+        "NHITS": 0.021,
+        "Naive": 0.0,
+        "SeasonalNaive": 0.0,
+        "TiRex": 0.974,
+        "combination": 0.279
+      },
+      "prefer": null,
+      "honest": {
+        "rule_score": 0.7258245724918848,
+        "lowest_score": 0.7258245724918848,
+        "p_value": 1.0,
+        "picks": [
+          "Moirai2",
+          "Moirai2",
+          "Moirai2",
+          "Moirai2",
+          "Moirai2"
+        ],
+        "mode": "later windows"
+      },
+      "horizons": {
+        "buckets": [
+          {
+            "steps": "steps 1-5",
+            "winner": "Moirai2",
+            "mean": {
+              "AutoARIMA": 0.7486103717763452,
+              "AutoETS": 0.6820769267648678,
+              "AutoTheta": 0.6936111212948711,
+              "ChronosBolt": 0.7045385962886982,
+              "DampedDrift": 1.6403043042090457,
+              "LightGBM": 0.7145218924752721,
+              "Moirai2": 0.6682638273562141,
+              "NHITS": 0.6890617180765091,
+              "Naive": 1.6403043042090457,
+              "SeasonalNaive": 0.8845111764039659,
+              "TiRex": 0.6788969030950143,
+              "combination": 0.6974287388518486
+            }
+          },
+          {
+            "steps": "steps 6-10",
+            "winner": "Moirai2",
+            "mean": {
+              "AutoARIMA": 0.8467500386580505,
+              "AutoETS": 0.7527212634501103,
+              "AutoTheta": 0.770095775013702,
+              "ChronosBolt": 0.7758793932833709,
+              "DampedDrift": 1.5114077280431488,
+              "LightGBM": 0.7925642884858394,
+              "Moirai2": 0.7421020745561305,
+              "NHITS": 0.7722735534473701,
+              "Naive": 1.5114077280431488,
+              "SeasonalNaive": 0.9658459297928296,
+              "TiRex": 0.7526243753640608,
+              "combination": 0.7696617293276259
+            }
+          },
+          {
+            "steps": "steps 11-14",
+            "winner": "Moirai2",
+            "mean": {
+              "AutoARIMA": 0.8248814119705542,
+              "AutoETS": 0.7569591943476048,
+              "AutoTheta": 0.7703525965865036,
+              "ChronosBolt": 0.7671505047990479,
+              "DampedDrift": 1.4381202390601555,
+              "LightGBM": 0.7877151813479629,
+              "Moirai2": 0.7431074410674219,
+              "NHITS": 0.7719058444604462,
+              "Naive": 1.4381202390601555,
+              "SeasonalNaive": 0.9695952530902268,
+              "TiRex": 0.7446075430126039,
+              "combination": 0.7629798071284164
+            }
+          }
+        ],
+        "one_model_score": 0.7258245724918848,
+        "per_horizon_score": 0.7264611376067269,
+        "gain_rel": -0.0008770233730950316,
+        "p_value": 0.002819078945657539,
+        "recommend": false,
+        "mode": "later windows"
+      },
+      "beats_reference": {
+        "reference": "SeasonalNaive",
+        "better": [
+          "AutoARIMA",
+          "AutoETS",
+          "AutoTheta",
+          "ChronosBolt",
+          "LightGBM",
+          "Moirai2",
+          "NHITS",
+          "TiRex",
+          "combination"
+        ],
+        "spa_p": 0.002,
+        "t": {
+          "AutoARIMA": 2.848010894494469,
+          "AutoETS": 3.4532670164308583,
+          "AutoTheta": 3.4296008306634707,
+          "ChronosBolt": 3.279910713501566,
+          "DampedDrift": -4.407414059483854,
+          "LightGBM": 3.2634183075831675,
+          "Moirai2": 3.5325623168277684,
+          "NHITS": 3.194497831676309,
+          "Naive": -4.407414059483854,
+          "TiRex": 3.463596657757267,
+          "combination": 2.899891327312529
+        }
+      }
+    }
+  },
+  "verdict": {
+    "restaurant": "Choose Moirai2. The data cannot rule out 2 models (Moirai2, combination); with 90% confidence the best by mase is among them, and Moirai2 is the one with the lowest loss. DampedDrift, Naive, AutoARIMA, ChronosBolt, SeasonalNaive, AutoTheta, LightGBM, NHITS, AutoETS, TiRex are worse and can be dropped. By mase, Moirai2 is the best model with probability 1.00, in every resample of your series. Moirai2 beats TiRex (p = 0.0426, confirmed by simulating equally good forecasters on your data). Choosing this way holds up on later windows (within under 0.1%). AutoARIMA, AutoETS, AutoTheta, ChronosBolt, LightGBM, Moirai2, NHITS, TiRex, combination beat SeasonalNaive, with at most a 5% chance that any such claim is false (stepwise test; p = 0.002 that none does). Tested one pair at a time, the stricter test, corrected for the number of pairs (Holm), separates 37 of 66 pairs."
+  },
+  "segments": null,
+  "disagreement": [],
+  "text": [
+    "restaurant: Choose Moirai2. The data cannot rule out 2 models (Moirai2, combination); with 90% confidence the best by mase is among them, and Moirai2 is the one with the lowest loss. DampedDrift, Naive, AutoARIMA, ChronosBolt, SeasonalNaive, AutoTheta, LightGBM, NHITS, AutoETS, TiRex are worse and can be dropped. By mase, Moirai2 is the best model with probability 1.00, in every resample of your series. Moirai2 beats TiRex (p = 0.0426, confirmed by simulating equally good forecasters on your data). Choosing this way holds up on later windows (within under 0.1%). AutoARIMA, AutoETS, AutoTheta, ChronosBolt, LightGBM, Moirai2, NHITS, TiRex, combination beat SeasonalNaive, with at most a 5% chance that any such claim is false (stepwise test; p = 0.002 that none does). Tested one pair at a time, the stricter test, corrected for the number of pairs (Holm), separates 37 of 66 pairs."
+  ],
+  "confidence": [
+    {
+      "model": "Moirai2",
+      "mean": 0.7160185195593859,
+      "p_best": 1.0,
+      "expected_loss": 0.0,
+      "expected_loss_rel": 0.0,
+      "series": 576,
+      "dataset": "restaurant"
+    },
+    {
+      "model": "TiRex",
+      "mean": 0.7240026117389852,
+      "p_best": 0.0,
+      "expected_loss": 0.007961579006823578,
+      "expected_loss_rel": 0.011130826541965856,
+      "series": 576,
+      "dataset": "restaurant"
+    },
+    {
+      "model": "AutoETS",
+      "mean": 0.728701980604664,
+      "p_best": 0.0,
+      "expected_loss": 0.012693729516304349,
+      "expected_loss_rel": 0.01773514095736114,
+      "series": 576,
+      "dataset": "restaurant"
+    },
+    {
+      "model": "combination",
+      "mean": 0.7419551121007889,
+      "p_best": 0.0,
+      "expected_loss": 0.02591111269730169,
+      "expected_loss_rel": 0.03621481736912757,
+      "series": 576,
+      "dataset": "restaurant"
+    },
+    {
+      "model": "NHITS",
+      "mean": 0.7424499811043697,
+      "p_best": 0.0,
+      "expected_loss": 0.026380166840596145,
+      "expected_loss_rel": 0.03686536418678451,
+      "series": 576,
+      "dataset": "restaurant"
+    },
+    {
+      "model": "AutoTheta",
+      "mean": 0.7428532048492049,
+      "p_best": 0.0,
+      "expected_loss": 0.026828997444572594,
+      "expected_loss_rel": 0.037484208337744754,
+      "series": 576,
+      "dataset": "restaurant"
+    },
+    {
+      "model": "ChronosBolt",
+      "mean": 0.7479065690754665,
+      "p_best": 0.0,
+      "expected_loss": 0.03196343621084928,
+      "expected_loss_rel": 0.04467692223769618,
+      "series": 576,
+      "dataset": "restaurant"
+    },
+    {
+      "model": "LightGBM",
+      "mean": 0.7633065450141003,
+      "p_best": 0.0,
+      "expected_loss": 0.04727550446468924,
+      "expected_loss_rel": 0.06607363137792309,
+      "series": 576,
+      "dataset": "restaurant"
+    },
+    {
+      "model": "AutoARIMA",
+      "mean": 0.8054519785752997,
+      "p_best": 0.0,
+      "expected_loss": 0.08940276549322822,
+      "expected_loss_rel": 0.12495176543855825,
+      "series": 576,
+      "dataset": "restaurant"
+    },
+    {
+      "model": "SeasonalNaive",
+      "mean": 0.9378690388103489,
+      "p_best": 0.0,
+      "expected_loss": 0.2216715989747971,
+      "expected_loss_rel": 0.30979623169139403,
+      "series": 576,
+      "dataset": "restaurant"
+    },
+    {
+      "model": "DampedDrift",
+      "mean": 1.5365029369644003,
+      "p_best": 0.0,
+      "expected_loss": 0.820041367664811,
+      "expected_loss_rel": 1.146115163869868,
+      "series": 576,
+      "dataset": "restaurant"
+    },
+    {
+      "model": "Naive",
+      "mean": 1.5365029369644003,
+      "p_best": 0.0,
+      "expected_loss": 0.820041367664811,
+      "expected_loss_rel": 1.146115163869868,
+      "series": 576,
+      "dataset": "restaurant"
+    }
+  ]
+}

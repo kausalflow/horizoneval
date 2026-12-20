@@ -19,6 +19,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 RUN = ROOT / "results" / "ladder-synthetic"
+CASE = ROOT / "results" / "case-restaurants"  # the real-data case study (docs/case-study.md)
 OUT = ROOT / "docs" / "assets" / "figures"
 
 # one colour slot per model, the same on every figure
@@ -211,6 +212,104 @@ def explain_demo(run: Path) -> str:
     return "\n".join(parts) + "\n"
 
 
+# --- the restaurant case study ----------------------------------------------------------------------------------
+
+# which package made each forecast, and its colour slot on the case-study figures
+PACKAGE = {"SeasonalNaive": ("statsforecast", 2), "Naive": ("statsforecast", 5), "AutoETS": ("statsforecast", 3),
+           "AutoTheta": ("statsforecast", 3), "AutoARIMA": ("statsforecast", 3), "LightGBM": ("mlforecast", 4),
+           "NHITS": ("neuralforecast", 6), "ChronosBolt": ("TimeCopilot", 1), "Moirai2": ("TimeCopilot", 1),
+           "TiRex": ("TimeCopilot", 1), "DampedDrift": ("horizoneval in TimeCopilot", 5),
+           "combination": ("horizoneval", 5)}
+
+
+def case_error_chart(lb: pd.DataFrame, reference: str = "SeasonalNaive") -> str:
+    """Error of every model relative to repeating last week (MASE ratio), best first."""
+    ref = float(lb.loc[lb["model"] == reference, "mean_mase"].iloc[0])
+    lb = lb.sort_values("mean_mase")
+    rows = []
+    for m, v in zip(lb["model"], lb["mean_mase"]):
+        change = v / ref - 1
+        pkg, slot = PACKAGE.get(m, ("", 5))
+        rows.append((m, -change * 100, slot, pkg))
+    return bars(rows, lambda v: f"{v:+.0f}%" if abs(v) >= 0.5 else "0%",
+                "How much smaller each model's error is than repeating last week", right=230)
+
+
+def case_regret_chart(conf: pd.DataFrame, keep: int = 6) -> str:
+    """Expected extra error of picking each model instead of the best one, for the leading models."""
+    c = conf.sort_values("expected_loss_rel").head(keep)
+    rows = [(m, v * 100, PACKAGE.get(m, ("", 5))[1], "the pick" if v == 0 else "")
+            for m, v in zip(c["model"], c["expected_loss_rel"])]
+    return bars(rows, lambda v: f"+{v:.1f}%", "Extra error expected from picking each model instead of the best", right=90)
+
+
+def case_backtest(f: pd.DataFrame, train: pd.DataFrame, pick: str, reference: str = "SeasonalNaive") -> str:
+    """One typical restaurant (its error under the pick is the median one): history, the last three windows, truth,
+    the reference and the pick with its 80% band."""
+    last = f[f["cutoff"] == f["cutoff"].max()]
+    err = (last[pick] - last["y"]).abs().groupby(last["unique_id"]).mean()
+    sid = (err - err.median()).abs().idxmin()
+    s = f[f["unique_id"] == sid]
+    cuts = sorted(s["cutoff"].unique())[-3:]
+    hist = train[(train["unique_id"] == sid) & (train["ds"] <= cuts[0])].tail(28)
+    win = s[s["cutoff"].isin(cuts)]
+    truth = pd.concat([hist[["ds", "y"]], win[["ds", "y"]]]).drop_duplicates("ds").sort_values("ds")
+    lo_c, hi_c = f"{pick}-q-10", f"{pick}-q-90"
+    W, H, L, R, T, B = 960, 340, 40, 16, 34, 40
+    lo_all = min(truth["y"].min(), win[lo_c].min(), win[reference].min(), 0)
+    hi_all = max(truth["y"].max(), win[hi_c].max(), win[reference].max())
+    d0 = truth["ds"].min()
+    Xd = scale(0, (truth["ds"].max() - d0).days, L, W - R)
+    X = lambda v: Xd((pd.to_datetime(v) - d0) / pd.Timedelta(days=1))  # dates -> x
+    Y = scale(lo_all, hi_all * 1.06, H - B, T)
+    out = []
+    for t in np.linspace(0, hi_all, 4):
+        out.append(f'<text class="hz-small" x="{L - 6}" y="{float(Y(t)) + 4:.1f}" text-anchor="end">{t:.0f}</text>')
+    for i, c in enumerate(cuts):
+        w = s[s["cutoff"] == c]
+        x0, x1 = float(X(c)), float(X(w["ds"].max()))
+        out.append(f'<rect class="hz-window" x="{x0:.1f}" y="{T - 6}" width="{x1 - x0:.1f}" height="{H - B - T + 6}" rx="6"/>')
+        out.append(f'<line class="hz-cut" x1="{x0:.1f}" x2="{x0:.1f}" y1="{T - 10}" y2="{H - B}"/>')
+        out.append(f'<text class="hz-small" x="{x0 + 6:.1f}" y="{T + 8}">{pd.Timestamp(c) + pd.Timedelta(days=1):%d %b}</text>')
+    for i, c in enumerate(cuts):
+        w = s[s["cutoff"] == c].sort_values("ds")
+        xs = X(w["ds"])
+        band = path(xs, Y(w[hi_c])) + " L" + " L".join(
+            f"{x:.1f},{y:.1f}" for x, y in zip(xs[::-1], Y(w[lo_c])[::-1])) + " Z"
+        out.append(f'<path class="hz-band hz-s1" d="{band}" style="animation-delay:{0.5 + 0.5 * i:.1f}s"/>')
+        out.append(f'<path class="hz-line hz-dash hz-s2 hz-draw" d="{path(xs, Y(w[reference]))}" '
+                   f'style="animation-delay:{0.5 + 0.5 * i:.1f}s"/>')
+        out.append(f'<path class="hz-line hz-s1 hz-draw" d="{path(xs, Y(w[pick]))}" '
+                   f'style="animation-delay:{0.6 + 0.5 * i:.1f}s"/>')
+    out.insert(0, f'<path class="hz-truth" d="{path(X(truth["ds"]), Y(truth["y"]))}"/>')
+    out.append(f'<text class="hz-small" x="{L}" y="{H - B + 24}">the four weeks before: what every model may see</text>')
+    out.append(f'<text class="hz-small" x="{float(X(cuts[0])) + 6:.1f}" y="{H - B + 24}">three of the six '
+               'two-week windows: hidden, then revealed and scored</text>')
+    legend = [("hz-truth-key", "visitors"), ("hz-s1", f"{pick}, with its 80% band"),
+              ("hz-s2 hz-dashkey", "repeat the last week (SeasonalNaive)")]
+    lx = L
+    for cls, text in legend:
+        out.append(f'<line class="hz-key {cls}" x1="{lx}" x2="{lx + 22}" y1="12" y2="12"/>'
+                   f'<text class="hz-small" x="{lx + 28}" y="16">{esc(text)}</text>')
+        lx += 40 + 7.2 * len(text)
+    return svg(W, H, "".join(out), wide=True,
+               label=f"Daily visitors of one restaurant with three backtest windows: {pick} and repeating the last week")
+
+
+def case_figures(run=CASE) -> dict:
+    run = Path(run)
+    if not (run / "leaderboard.csv").exists():
+        return {}
+    lb = pd.read_csv(run / "leaderboard.csv")
+    conf = pd.read_csv(run / "confidence.csv")
+    pick = conf.sort_values("expected_loss_rel")["model"].iloc[0]
+    f = pd.read_parquet(run / "forecasts.parquet")
+    train = pd.read_parquet(run / "train.parquet")
+    return {"case-backtest.svg": case_backtest(f, train, pick),
+            "case-error.svg": case_error_chart(lb),
+            "case-regret.svg": case_regret_chart(conf)}
+
+
 def main(run=RUN):
     run = Path(run)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -227,6 +326,7 @@ def main(run=RUN):
         "horizon.svg": horizon_chart(bh, "synthetic:seasonal_trend"),
         "ladder.svg": ladder_chart(rungs),
         "explain.html": explain_demo(run),
+        **case_figures(),
     }
     for name, text in files.items():
         (OUT / name).write_text(text)

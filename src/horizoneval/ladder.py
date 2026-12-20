@@ -341,20 +341,35 @@ def ladder(forecasts: pd.DataFrame, train: pd.DataFrame, meta: pd.DataFrame, mod
     if train is None:
         raise FrameError("the ladder needs the history (train): its rungs are fitted on it")
     frame, info = rungs(forecasts, train, meta, context)
-    rung_rows, model_rows = [], []
+    rung_rows, model_rows, exact_zero, starved = [], [], {}, set()
     if frame is not None:
         h_of = {d: len(i["linear_reference"]) for d, i in info.items() if "skipped" not in i}
         hmax = max(h_of.values())
         allg = {**groups(hmax), "all": np.arange(hmax)}
+        # on a history too short for the full context, a linear rung that never beat the simple rule says nothing
+        # about what a linear model gets (ETS or seasonal ARIMA fitted on the whole history may do better), so the
+        # reference counts as not saturated and no model is credited beyond linear
+        starved = {d for d, i in info.items() if "skipped" not in i and i["context"] < context
+                   and all(r_ == "classic" for r_ in i["linear_reference"])}
         for g, steps in allg.items():
             mse = _per_series_mse(frame, meta, RUNGS + models, steps).unstack("model")
             for ds_name, t in mse.groupby(level="dataset"):
                 if ds_name not in h_of or (g != "all" and g not in groups(h_of[ds_name])):
                     continue
+                # a forecast with no error at all on these steps (a restaurant's closed day, forecast as 0 on
+                # every window) has no log ratio: such series are left out of this group and counted in a flag
+                exact = (t <= 0).any(axis=1)
+                if exact.any():
+                    exact_zero.setdefault(ds_name, {})[g] = {
+                        "series": int(exact.sum()), "of": len(t),
+                        "models": sorted(t.columns[(t[exact] <= 0).any(axis=0)])}
+                    t = t[~exact]
                 lg = np.log(t.clip(lower=1e-300))
                 F, Fse = _mean_se(lg["ladder_naive"] - lg["ladder_classic"])
                 L, Lse = _mean_se(lg["ladder_classic"] - lg["ladder_linear"])
                 sat = info[ds_name]["saturation"].get(g, {}).get("saturated") if g != "all" else None
+                if sat and ds_name in starved:
+                    sat = False
                 FL, FLse = _mean_se(lg["ladder_naive"] - lg["ladder_linear"])
                 rung_rows.append({"dataset": ds_name, "group": g, "F": F, "F_se": Fse, "L": L, "L_se": Lse,
                                   "F_plus_L": FL, "F_plus_L_se": FLse, "saturated": sat})
@@ -376,7 +391,8 @@ def ladder(forecasts: pd.DataFrame, train: pd.DataFrame, meta: pd.DataFrame, mod
         credited.setdefault(ds_name, {})[m] = ("beyond linear" if (v == "beyond linear").all() else
                                                "no better than linear" if (v == "no better than linear").all() else
                                                "not shown")
-    out = {"rungs": rung_df, "models": model_df, "credited": credited, "datasets": info}
+    out = {"rungs": rung_df, "models": model_df, "credited": credited, "datasets": info, "exact_zero": exact_zero,
+           "linear_starved": starved}
     out["flags"] = flags(out)
     out["text"] = narrate(out)
     return out
@@ -415,6 +431,19 @@ def flags(lad: dict) -> list[dict]:
                 "read these rungs as 'almost perfectly forecastable' rather than as a precise amount, and compare "
                 "models by ratios, not by percentages, which are all close to 100%.",
                 group=g, F_plus_L=float(top.max()), ratio=float(np.exp(top.max())))
+        for g, z in lad.get("exact_zero", {}).get(ds_name, {}).items():
+            add("exact_zero_errors", "warning",
+                f"at steps {g}, {z['series']} of {z['of']} series were forecast without any error by "
+                f"{', '.join(z['models'])} on every window (for example a day that is always 0). A log ratio to a "
+                "zero error is infinite, so these series are left out of the rungs and verdicts at these steps; "
+                "the rest is read from the other series", group=g, **z)
+        if ds_name in lad.get("linear_starved", ()):
+            add("linear_is_rule", "warning",
+                f"no linear model fitted on the history beat the best simple rule at any step: the history before the "
+                f"first cutoff leaves a context of {i['context']} points (the paper uses {CONTEXT}), too short to "
+                "tell what a linear model gets. No model is credited with skill beyond linear on this dataset; read "
+                "the ladder as skill over simple rules (a linear ETS or seasonal ARIMA fitted on the whole history "
+                "may do as well as the others). A longer history fixes it.", context=i["context"])
         unsat = [g for g, s in i["saturation"].items() if not s["saturated"]]
         if unsat:
             add("not_saturated", "warning",
@@ -501,8 +530,10 @@ def narrate(lad: dict) -> list[str]:
             for k, v in s.items():
                 share[k] = share.get(k, 0) + v
         top = max(share, key=share.get).replace("_", " ")
+        starved = ds_name in lad.get("linear_starved", ())
         base = (f"{ds_name}: a simple rule (mostly {top}) has {_pct(r['F'])} squared error than repeating the last "
-                f"value, and a linear model fitted on the history has {_pct(r['F_plus_L'])}.")
+                + ("value; the history is too short to tell what a linear model fitted on it gets." if starved else
+                   f"value, and a linear model fitted on the history has {_pct(r['F_plus_L'])}."))
         text.append(base)
         m = lad["models"]
         for _, row in m[(m["dataset"] == ds_name) & (m["group"] == "all")].iterrows():
@@ -512,7 +543,11 @@ def narrate(lad: dict) -> list[str]:
                 s += ("it goes beyond the linear model in every horizon group by more than fitting noise explains, "
                       "which is evidence of skill a linear model cannot reach.")
             elif v == "no better than linear":
-                s += "it does no better than the linear model, so a linear model gets the same or more."
+                s += ("it does no better than the best simple rule." if starved else
+                      "it does no better than the linear model, so a linear model gets the same or more.")
+            elif starved:
+                s += (f"against the simple rule it has {_pct(row['beyond_linear'])} squared error; whether that is "
+                      "beyond what a linear model gets is not measured on this short history.")
             else:
                 s += (f"against the linear model it has {_pct(row['beyond_linear'])} squared error, which is not "
                       "enough in every horizon group to rule out fitting noise: no skill beyond linear is shown.")

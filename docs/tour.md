@@ -121,3 +121,6 @@ only from `explain` and to run the check before it replies.
 | `forecasts.parquet`, `train.parquet`, `config.json` | everything needed to re-score and check the run |
 
 All files are described in [Outputs of a run](reference/outputs.md).
+
+Next: the same steps on real data, twelve models from statsforecast, mlforecast, neuralforecast and TimeCopilot on
+576 restaurants, in [Real data: restaurants](case-study.md).

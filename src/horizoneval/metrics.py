@@ -94,10 +94,12 @@ def coverage(Q, T, lo=0.1, hi=0.9, levels=QUANTILES):
     return _mean(np.where(np.isfinite(T), ((T >= L) & (T <= U)).astype(float), np.nan))
 
 
-def scores(pred: Prediction, T, scale, smape_zero="zero") -> dict[str, np.ndarray]:
+def scores(pred: Prediction, T, scale, smape_zero="zero", crps_levels=None) -> dict[str, np.ndarray]:
     """Every per-series score of one forecast against the truth T, given each series' scale (N,).
 
-    Missing truth (NaN) is left out: each score averages the observed steps, and `n` counts them."""
+    Missing truth (NaN) is left out: each score averages the observed steps, and `n` counts them.
+    crps_levels: compute the CRPS on these quantile levels only (the levels every compared model has), so that models
+    whose packages report different levels are scored on the same grid; NaN if the forecast lacks one of them."""
     s = _positive(scale)
     out = {"n": observed(T), "mae": mae(pred.point, T), "mse": mse(pred.point, T),
            "smape": smape(pred.point, T, smape_zero)}
@@ -105,7 +107,12 @@ def scores(pred: Prediction, T, scale, smape_zero="zero") -> dict[str, np.ndarra
         out["n_smape"] = (np.isfinite(T) & ((np.abs(pred.point) + np.abs(T)) > 0)).sum(axis=1)
     out["mase"] = out["mae"] / s
     if pred.quantiles is not None:
-        out["crps_scaled"] = crps(pred.quantiles, T, pred.levels) / s
+        if crps_levels is None:
+            out["crps_scaled"] = crps(pred.quantiles, T, pred.levels) / s
+        else:
+            idx = [_index(pred.levels, q) for q in crps_levels]
+            out["crps_scaled"] = (crps(pred.quantiles[..., idx], T, crps_levels) / s
+                                  if idx and None not in idx else np.full(len(s), np.nan))
         for name, (lo, hi) in INTERVALS.items():
             if _index(pred.levels, lo) is None or _index(pred.levels, hi) is None:
                 continue

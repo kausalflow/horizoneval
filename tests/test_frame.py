@@ -96,6 +96,21 @@ def test_quantile_conventions_give_identical_scores():
     assert runs[0]["coverage80"].notna().any() and "coverage90" not in runs[0]
 
 
+def test_crps_compares_models_on_the_quantile_levels_they_share():
+    """statsforecast reports tails (0.05, 0.1, 0.9, 0.95), TiRex the deciles: each model's own grid would favour the
+    tails-only model, so the CRPS is taken on the shared levels, and the levels set aside are recorded."""
+    fc, train = nixtla_frames()
+    fc["Copy-q-10"], fc["Copy-q-90"], fc["Copy"] = fc["SeasonalNaive-q-10"], fc["SeasonalNaive-q-90"], fc["SeasonalNaive"]
+    fc["Copy-q-5"] = fc["Copy-q-10"] - 1
+    ev = evaluate(fc, train, period=PERIOD)
+    sc = ev.scores.set_index(["model", "window", "series"])
+    assert np.allclose(sc.loc["Copy", "crps_scaled"], sc.loc["SeasonalNaive", "crps_scaled"])
+    assert ev.config["crps_levels"] == [0.1, 0.9]
+    assert ev.config["crps_levels_dropped"] == {"SeasonalNaive": [0.5], "Copy": [0.05]}
+    alone = evaluate(fc.drop(columns=["Copy", "Copy-q-5", "Copy-q-10", "Copy-q-90"]), train, period=PERIOD)
+    assert "crps_levels" not in alone.config  # one grid: nothing to align
+
+
 def test_a_broken_model_is_dropped_and_recorded():
     fc, train = nixtla_frames()
     fc["Broken"] = fc["Naive"]
