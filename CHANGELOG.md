@@ -4,6 +4,13 @@ All notable changes to the horizoneval package. Versions follow [semantic versio
 1.0, a minor version (0.x) may change the Python API. The result file has its own version, `horizoneval_result`,
 listed in [Result versions](https://kausalflow.com/horizoneval/reference/versions/).
 
+## Unreleased
+
+- **Evaluation as a service.** A GitHub Action (`uses: kausalflow/horizoneval@<ref>`, runs `horizoneval ci`) scores
+  committed forecasts on every push, writes the status, verdict and leaderboard to the job summary and optionally
+  the pull request, uploads the run folder and fails the check when the scores mislead. `horizoneval serve` answers
+  `POST /v1/score` and `/v1/check` with the same result (no authentication; localhost by default).
+
 ## 0.1.0 (2026-12-20)
 
 First release on PyPI: `pip install horizoneval`. Result file version 1.2.

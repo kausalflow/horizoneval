@@ -123,6 +123,19 @@ Agent Skill in `skills/horizoneval/`, `--json` on the command line, and function
 (`tools.definitions("anthropic" | "openai")`). All return the same versioned `result.horizoneval.json` document; a test checks
 they are byte-identical. See [Use from an AI assistant](https://kausalflow.com/horizoneval/guides/ai-assistants/).
 
+## Evaluation as a service
+
+A GitHub Action scores forecasts committed to a repository on every push, writes the status, verdict and leaderboard
+to the run page (and optionally the pull request), uploads the run folder, and fails the check when the scores
+mislead. `horizoneval serve` answers `POST /v1/score` with the same `result.horizoneval.json`, for any language.
+
+```yaml
+- uses: kausalflow/horizoneval@main
+  with: {forecasts: forecasts/cv.csv, train: forecasts/train.csv, period: 7, comment: "true"}
+```
+
+See [docs/guides/service.md](docs/guides/service.md).
+
 ## Add a forecaster
 
 Copy `src/horizoneval/models/damped_drift.py` to a new file in `src/horizoneval/models/`. Every module there is picked up

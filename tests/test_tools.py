@@ -1,4 +1,5 @@
-"""Every front door returns the same result: Python API, run folder, tool registry, command line, MCP server."""
+"""Every front door returns the same result: Python API, run folder, tool registry, command line, MCP server, HTTP
+service and the CI command behind the GitHub Action."""
 
 import contextlib
 import io
@@ -73,6 +74,34 @@ def test_the_mcp_server_returns_the_same_document(files):
     assert res.content[0].text == tools.call_json("score", _args(files))
     assert res.structured_content == tools.call("score", _args(files))
     assert bad.is_error and "No such file" in bad.content[0].text
+
+
+def test_the_http_service_and_ci_return_the_same_document(files, tmp_path):
+    import threading
+    import urllib.request
+
+    from horizoneval.service import make_server
+
+    read(files / "train.parquet").to_csv(tmp_path / "train.csv", index=False)  # the service takes CSV text
+    args = {**_args(files), "train": str(tmp_path / "train.csv")}
+    httpd = make_server(port=0)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    try:
+        body = json.dumps({"forecasts": (files / "cv.csv").read_text(),
+                           "train": (tmp_path / "train.csv").read_text(),
+                           "period": PERIOD, "reference": "Naive"}).encode()
+        req = urllib.request.Request(f"http://127.0.0.1:{httpd.server_port}/v1/score", data=body,
+                                     headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req) as r:
+            http = r.read().decode().strip()
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+    with pytest.raises(SystemExit):
+        _cli(["ci", str(files / "cv.csv"), "--train", str(tmp_path / "train.csv"), "--period", str(PERIOD),
+              "--reference", "Naive", "--out", str(tmp_path / "ci"), "--summary", "", "--outputs", ""])
+    ci = (tmp_path / "ci" / "result.horizoneval.json").read_text().strip()
+    assert http == ci == tools.call_json("score", args)
 
 
 def test_check_and_diff_paths_agree(files, tmp_path):
