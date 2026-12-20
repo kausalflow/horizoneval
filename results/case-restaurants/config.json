@@ -1,0 +1,282 @@
+{
+  "models": [
+    "SeasonalNaive",
+    "Naive",
+    "AutoETS",
+    "AutoTheta",
+    "AutoARIMA",
+    "LightGBM",
+    "NHITS",
+    "ChronosBolt",
+    "Moirai2",
+    "TiRex",
+    "DampedDrift"
+  ],
+  "reference": "SeasonalNaive",
+  "failures": {},
+  "h": 14,
+  "windows": 6,
+  "rank_by": "mase",
+  "series_sha256_16": "2e368a3572d3d376",
+  "datasets": {
+    "restaurant": {
+      "series": 576,
+      "period": 7
+    }
+  },
+  "forecasts_sha256_16": "7149d5e21f66e6ed",
+  "train_sha256_16": "e613b8cbf41b9a7a",
+  "protocol_sha256_16": "7b3b38bac36cef28",
+  "decide_by": "mase",
+  "smape_zero": "zero",
+  "missing_targets": 0,
+  "combination": {
+    "name": "combination",
+    "members": [
+      [
+        "AutoARIMA",
+        "AutoETS",
+        "AutoTheta",
+        "ChronosBolt",
+        "DampedDrift",
+        "LightGBM",
+        "Moirai2",
+        "NHITS",
+        "Naive",
+        "SeasonalNaive",
+        "TiRex"
+      ],
+      [
+        "Moirai2"
+      ],
+      [
+        "Moirai2",
+        "AutoETS",
+        "TiRex",
+        "AutoTheta",
+        "ChronosBolt",
+        "NHITS",
+        "LightGBM",
+        "AutoARIMA",
+        "SeasonalNaive",
+        "DampedDrift",
+        "Naive"
+      ],
+      [
+        "Moirai2",
+        "TiRex",
+        "AutoETS",
+        "AutoTheta",
+        "NHITS",
+        "LightGBM"
+      ]
+    ]
+  },
+  "prefer": null,
+  "tolerance": null,
+  "cost": null,
+  "created": "2026-12-20T21:20:08+0000",
+  "python": "3.12.3",
+  "settings": {
+    "datasets": {
+      "restaurant": {
+        "series": 576,
+        "series_sha": "f7eb231afaa0c2a9",
+        "h": 14,
+        "windows": 6,
+        "cutoffs": "0aabd745f9ab040e",
+        "period": 7,
+        "truth": "40017a62664f4f6b",
+        "history": "4caae4354042d84f"
+      }
+    },
+    "models": {
+      "SeasonalNaive": {
+        "levels": [
+          0.05,
+          0.1,
+          0.9,
+          0.95
+        ],
+        "forecasts": "811c5b1f19ddba9b"
+      },
+      "Naive": {
+        "levels": [
+          0.05,
+          0.1,
+          0.9,
+          0.95
+        ],
+        "forecasts": "096377221d1d4abb"
+      },
+      "AutoETS": {
+        "levels": [
+          0.05,
+          0.1,
+          0.9,
+          0.95
+        ],
+        "forecasts": "be19c640db4d2759"
+      },
+      "AutoTheta": {
+        "levels": [
+          0.05,
+          0.1,
+          0.9,
+          0.95
+        ],
+        "forecasts": "744d6a0c877d9a0f"
+      },
+      "AutoARIMA": {
+        "levels": [
+          0.05,
+          0.1,
+          0.9,
+          0.95
+        ],
+        "forecasts": "6d3ce3f1acfd2952"
+      },
+      "LightGBM": {
+        "levels": [],
+        "forecasts": "6a12f9aa30fdb1ee"
+      },
+      "NHITS": {
+        "levels": [
+          0.05,
+          0.1,
+          0.5,
+          0.9,
+          0.95
+        ],
+        "forecasts": "f4259439f1791655"
+      },
+      "ChronosBolt": {
+        "levels": [
+          0.05,
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9,
+          0.95
+        ],
+        "forecasts": "601e3b779429dfb5"
+      },
+      "Moirai2": {
+        "levels": [
+          0.05,
+          0.1,
+          0.25,
+          0.5,
+          0.75,
+          0.9,
+          0.95
+        ],
+        "forecasts": "4ae948cf27ad63f7"
+      },
+      "TiRex": {
+        "levels": [
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9
+        ],
+        "forecasts": "a1dbcee67a704db7"
+      },
+      "DampedDrift": {
+        "levels": [],
+        "forecasts": "89667c9f0fe56f4e"
+      }
+    },
+    "reference": "SeasonalNaive",
+    "decide_by": "mase",
+    "cost": null,
+    "smape_zero": "zero",
+    "conventions": {
+      "mase_scale": "in-sample MAE of the seasonal naive on the history up to each cutoff; pairs with a missing value left out; a flat history gives no scaled score",
+      "crps": "twice the mean pinball loss over the model's quantile levels",
+      "missing_truth": "steps with missing truth are not scored; means weight each observed step once",
+      "quantile_crossing": "quantiles are sorted before scoring"
+    },
+    "versions": {
+      "horizoneval": "0.0.1",
+      "numpy": "2.4.6",
+      "pandas": "2.3.3",
+      "scipy": "1.15.3"
+    }
+  },
+  "settings_sha256_16": "039fae818a73f63e",
+  "crps_levels": [
+    0.1,
+    0.9
+  ],
+  "crps_levels_dropped": {
+    "SeasonalNaive": [
+      0.05,
+      0.95
+    ],
+    "Naive": [
+      0.05,
+      0.95
+    ],
+    "AutoETS": [
+      0.05,
+      0.95
+    ],
+    "AutoTheta": [
+      0.05,
+      0.95
+    ],
+    "AutoARIMA": [
+      0.05,
+      0.95
+    ],
+    "NHITS": [
+      0.05,
+      0.5,
+      0.95
+    ],
+    "ChronosBolt": [
+      0.05,
+      0.25,
+      0.5,
+      0.75,
+      0.95
+    ],
+    "Moirai2": [
+      0.05,
+      0.25,
+      0.5,
+      0.75,
+      0.95
+    ],
+    "TiRex": [
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8
+    ]
+  },
+  "case_study": "restaurants",
+  "seconds": {
+    "statsforecast": 86.7,
+    "statsforecast_arima": 1616.3,
+    "mlforecast": 6.1,
+    "neuralforecast": 36.9,
+    "timecopilot_chronos": 36.6,
+    "timecopilot_moirai": 467.3,
+    "timecopilot_tirex": 495.8,
+    "timecopilot_damped_drift": 22.2
+  },
+  "max_closed_share": 0.2,
+  "days": 296,
+  "closed_days": "counted as 0 visitors"
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "check": "quantile_crossing",
+    "severity": "warning",
+    "model": "NHITS",
+    "share": 0.002438822751322751,
+    "message": "NHITS's quantiles cross on 0.2% of steps; they are sorted before scoring"
+  },
+  {
+    "check": "quantile_crossing",
+    "severity": "warning",
+    "model": "Moirai2",
+    "share": 0.0014467592592592592,
+    "message": "Moirai2's quantiles cross on 0.1% of steps; they are sorted before scoring"
+  },
+  {
+    "check": "quantile_crossing",
+    "severity": "warning",
+    "model": "TiRex",
+    "share": 0.0005787037037037037,
+    "message": "TiRex's quantiles cross on 0.1% of steps; they are sorted before scoring"
+  },
+  {
+    "check": "duplicate_model",
+    "severity": "warning",
+    "model": "Naive, DampedDrift",
+    "share": null,
+    "message": "Naive and DampedDrift are identical forecasts"
+  },
+  {
+    "check": "history_beyond_cutoff",
+    "severity": "info",
+    "model": null,
+    "share": null,
+    "message": "the history runs past the first cutoff; only rows up to each window's cutoff are used for scaling, so nothing leaks"
+  }
+]

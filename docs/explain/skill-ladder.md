@@ -67,7 +67,10 @@ Four things back the numbers, and the run reports each of them in `ladder.flags`
    van der Pol included (5.819 measured against 5.773 from the history).
 4. **Sanity flags** that say when to read with care: `near_perfect`, `not_saturated`, `few_series`,
    `negative_F` / `negative_L` (a rule chosen on the history did worse on the scored period, so the two differ),
-   and `partial_beyond_linear`.
+   `partial_beyond_linear`, `linear_is_rule` (the history is too short for the full context and no fitted linear
+   model beat the simple rule at any step, so nothing is credited beyond linear), and `exact_zero_errors` (some series were forecast without any error at some steps, such
+   as a shop's weekly closed day forecast as 0; a log ratio to zero is infinite, so those series are left out of
+   the rungs at those steps and counted in the flag).
 
 ## When does "beyond linear" count?
 

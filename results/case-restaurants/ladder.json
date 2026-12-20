@@ -1,0 +1,845 @@
+{
+  "rungs": [
+    {
+      "dataset": "restaurant",
+      "group": "1",
+      "F": 0.8261444458730002,
+      "F_se": 0.060845992288542525,
+      "L": 0.0,
+      "L_se": 0.0,
+      "F_plus_L": 0.8261444458730002,
+      "F_plus_L_se": 0.060845992288542525,
+      "saturated": false,
+      "F_pct": 56.226625688249854,
+      "L_pct": 0.0,
+      "F_plus_L_pct": 56.226625688249854
+    },
+    {
+      "dataset": "restaurant",
+      "group": "2-4",
+      "F": 1.1766450370773818,
+      "F_se": 0.03404952890704106,
+      "L": 0.0,
+      "L_se": 0.0,
+      "F_plus_L": 1.1766450370773818,
+      "F_plus_L_se": 0.03404952890704106,
+      "saturated": false,
+      "F_pct": 69.16886213580253,
+      "L_pct": 0.0,
+      "F_plus_L_pct": 69.16886213580253
+    },
+    {
+      "dataset": "restaurant",
+      "group": "5+",
+      "F": 0.7480916492297687,
+      "F_se": 0.01821782898399106,
+      "L": 0.0,
+      "L_se": 0.0,
+      "F_plus_L": 0.7480916492297687,
+      "F_plus_L_se": 0.01821782898399106,
+      "saturated": false,
+      "F_pct": 52.67311455039396,
+      "L_pct": 0.0,
+      "F_plus_L_pct": 52.67311455039396
+    },
+    {
+      "dataset": "restaurant",
+      "group": "all",
+      "F": 0.8235605276730944,
+      "F_se": 0.019050490948305795,
+      "L": 0.0,
+      "L_se": 0.0,
+      "F_plus_L": 0.8235605276730944,
+      "F_plus_L_se": 0.019050490948305795,
+      "saturated": null,
+      "F_pct": 56.113372614367464,
+      "L_pct": 0.0,
+      "F_plus_L_pct": 56.113372614367464
+    }
+  ],
+  "models": [
+    {
+      "dataset": "restaurant",
+      "model": "SeasonalNaive",
+      "group": "1",
+      "total": 0.7575357471802451,
+      "total_se": 0.06829476921373764,
+      "beyond_linear": -0.06860869869275531,
+      "beyond_linear_se": 0.03910385261563299,
+      "offset": 0.01,
+      "verdict": "no better than linear",
+      "total_pct": 53.11797035495256,
+      "beyond_linear_pct": -7.101703677577431
+    },
+    {
+      "dataset": "restaurant",
+      "model": "Naive",
+      "group": "1",
+      "total": 0.0,
+      "total_se": 0.0,
+      "beyond_linear": -0.8261444458730002,
+      "beyond_linear_se": 0.060845992288542525,
+      "offset": 0.01,
+      "verdict": "no better than linear",
+      "total_pct": 0.0,
+      "beyond_linear_pct": -128.4493749278014
+    },
+    {
+      "dataset": "restaurant",
+      "model": "AutoETS",
+      "group": "1",
+      "total": 1.2990165332743169,
+      "total_se": 0.058710658966146724,
+      "beyond_linear": 0.47287208740131664,
+      "beyond_linear_se": 0.04364229695814659,
+      "offset": 0.01,
+      "verdict": "reference not saturated",
+      "total_pct": 72.72000491753292,
+      "beyond_linear_pct": 37.67902175376899
+    },
+    {
+      "dataset": "restaurant",
+      "model": "AutoTheta",
+      "group": "1",
+      "total": 1.206750265185591,
+      "total_se": 0.05430737681207321,
+      "beyond_linear": 0.3806058193125908,
+      "beyond_linear_se": 0.0444221589238753,
+      "offset": 0.01,
+      "verdict": "reference not saturated",
+      "total_pct": 70.08320821851358,
+      "beyond_linear_pct": 31.655276176742408
+    },
+    {
+      "dataset": "restaurant",
+      "model": "AutoARIMA",
+      "group": "1",
+      "total": 0.9874113033731448,
+      "total_se": 0.048318521824016976,
+      "beyond_linear": 0.1612668575001443,
+      "beyond_linear_se": 0.04498702139715779,
+      "offset": 0.01,
+      "verdict": "reference not saturated",
+      "total_pct": 62.746016354348335,
+      "beyond_linear_pct": 14.893507225803393
+    },
+    {
+      "dataset": "restaurant",
+      "model": "LightGBM",
+      "group": "1",
+      "total": 1.1566225378561734,
+      "total_se": 0.06058630902373696,
+      "beyond_linear": 0.33047809198317313,
+      "beyond_linear_se": 0.03868804586251721,
+      "offset": 0.01,
+      "verdict": "reference not saturated",
+      "total_pct": 68.5453241386472,
+      "beyond_linear_pct": 28.1419896091735
+    },
+    {
+      "dataset": "restaurant",
+      "model": "NHITS",
+      "group": "1",
+      "total": 1.2885143029127772,
+      "total_se": 0.06464603774452088,
+      "beyond_linear": 0.46236985703977695,
+      "beyond_linear_se": 0.04541601515906354,
+      "offset": 0.01,
+      "verdict": "reference not saturated",
+      "total_pct": 72.43199439570786,
+      "beyond_linear_pct": 37.021063516933374
+    },
+    {
+      "dataset": "restaurant",
+      "model": "ChronosBolt",
+      "group": "1",
+      "total": 1.1574764706466256,
+      "total_se": 0.05194069052990996,
+      "beyond_linear": 0.3313320247736253,
+      "beyond_linear_se": 0.04243723290166994,
+      "offset": 0.01,
+      "verdict": "reference not saturated",
+      "total_pct": 68.57217285264812,
+      "beyond_linear_pct": 28.20332532848473
+    },
+    {
+      "dataset": "restaurant",
+      "model": "Moirai2",
+      "group": "1",
+      "total": 1.348167296678509,
+      "total_se": 0.0629924866252676,
+      "beyond_linear": 0.5220228508055089,
+      "beyond_linear_se": 0.039604601696165906,
+      "offset": 0.01,
+      "verdict": "reference not saturated",
+      "total_pct": 74.0284193232986,
+      "beyond_linear_pct": 40.66808628520604
+    },
+    {
+      "dataset": "restaurant",
+      "model": "TiRex",
+      "group": "1",
+      "total": 1.2714333839671235,
+      "total_se": 0.05338634544874091,
+      "beyond_linear": 0.4452889380941231,
+      "beyond_linear_se": 0.04088761448720358,
+      "offset": 0.01,
+      "verdict": "reference not saturated",
+      "total_pct": 71.95706294066672,
+      "beyond_linear_pct": 35.936085576556344
+    },
+    {
+      "dataset": "restaurant",
+      "model": "DampedDrift",
+      "group": "1",
+      "total": 0.0,
+      "total_se": 0.0,
+      "beyond_linear": -0.8261444458730002,
+      "beyond_linear_se": 0.060845992288542525,
+      "offset": 0.01,
+      "verdict": "no better than linear",
+      "total_pct": 0.0,
+      "beyond_linear_pct": -128.4493749278014
+    },
+    {
+      "dataset": "restaurant",
+      "model": "SeasonalNaive",
+      "group": "2-4",
+      "total": 1.0224465390995268,
+      "total_se": 0.04001420557737997,
+      "beyond_linear": -0.1541984979778549,
+      "beyond_linear_se": 0.026329895006052446,
+      "offset": 0.03,
+      "verdict": "no better than linear",
+      "total_pct": 64.02861911465291,
+      "beyond_linear_pct": -16.672245584288635
+    },
+    {
+      "dataset": "restaurant",
+      "model": "Naive",
+      "group": "2-4",
+      "total": 0.0,
+      "total_se": 0.0,
+      "beyond_linear": -1.1766450370773818,
+      "beyond_linear_se": 0.03404952890704106,
+      "offset": 0.03,
+      "verdict": "no better than linear",
+      "total_pct": 0.0,
+      "beyond_linear_pct": -224.34741928913553
+    },
+    {
+      "dataset": "restaurant",
+      "model": "AutoETS",
+      "group": "2-4",
+      "total": 1.6381159546350723,
+      "total_se": 0.03812161706891686,
+      "beyond_linear": 0.46147091755769054,
+      "beyond_linear_se": 0.02275894451565574,
+      "offset": 0.03,
+      "verdict": "reference not saturated",
+      "total_pct": 80.56541460148358,
+      "beyond_linear_pct": 36.964423810368864
+    },
+    {
+      "dataset": "restaurant",
+      "model": "AutoTheta",
+      "group": "2-4",
+      "total": 1.608962454240388,
+      "total_se": 0.037435928968288755,
+      "beyond_linear": 0.4323174171630062,
+      "beyond_linear_se": 0.022965004082300313,
+      "offset": 0.03,
+      "verdict": "reference not saturated",
+      "total_pct": 79.9904885751625,
+      "beyond_linear_pct": 35.09966608117483
+    },
+    {
+      "dataset": "restaurant",
+      "model": "AutoARIMA",
+      "group": "2-4",
+      "total": 1.4927319526451872,
+      "total_se": 0.036033926287626035,
+      "beyond_linear": 0.3160869155678055,
+      "beyond_linear_se": 0.021500511392920977,
+      "offset": 0.03,
+      "verdict": "reference not saturated",
+      "total_pct": 77.5242211606627,
+      "beyond_linear_pct": 27.10039136947585
+    },
+    {
+      "dataset": "restaurant",
+      "model": "LightGBM",
+      "group": "2-4",
+      "total": 1.5690183454559472,
+      "total_se": 0.03742301189628996,
+      "beyond_linear": 0.39237330837856527,
+      "beyond_linear_se": 0.02192218647148064,
+      "offset": 0.03,
+      "verdict": "reference not saturated",
+      "total_pct": 79.17504888706249,
+      "beyond_linear_pct": 32.454808496963075
+    },
+    {
+      "dataset": "restaurant",
+      "model": "NHITS",
+      "group": "2-4",
+      "total": 1.6023943292670746,
+      "total_se": 0.03921016070595198,
+      "beyond_linear": 0.4257492921896929,
+      "beyond_linear_se": 0.023738700031407305,
+      "offset": 0.03,
+      "verdict": "reference not saturated",
+      "total_pct": 79.85863104914482,
+      "beyond_linear_pct": 34.67198959839802
+    },
+    {
+      "dataset": "restaurant",
+      "model": "ChronosBolt",
+      "group": "2-4",
+      "total": 1.5920559016262779,
+      "total_se": 0.03814149885010984,
+      "beyond_linear": 0.4154108645488962,
+      "beyond_linear_se": 0.023344677655723674,
+      "offset": 0.03,
+      "verdict": "reference not saturated",
+      "total_pct": 79.64932085883794,
+      "beyond_linear_pct": 33.99309739782845
+    },
+    {
+      "dataset": "restaurant",
+      "model": "Moirai2",
+      "group": "2-4",
+      "total": 1.6471944658775073,
+      "total_se": 0.03971885917105348,
+      "beyond_linear": 0.4705494288001258,
+      "beyond_linear_se": 0.024402979860821444,
+      "offset": 0.03,
+      "verdict": "reference not saturated",
+      "total_pct": 80.74105322855712,
+      "beyond_linear_pct": 37.534103164556775
+    },
+    {
+      "dataset": "restaurant",
+      "model": "TiRex",
+      "group": "2-4",
+      "total": 1.6361904697647243,
+      "total_se": 0.03818043477741374,
+      "beyond_linear": 0.4595454326873425,
+      "beyond_linear_se": 0.023475799887593785,
+      "offset": 0.03,
+      "verdict": "reference not saturated",
+      "total_pct": 80.52795755141831,
+      "beyond_linear_pct": 36.842932835140275
+    },
+    {
+      "dataset": "restaurant",
+      "model": "DampedDrift",
+      "group": "2-4",
+      "total": 0.0,
+      "total_se": 0.0,
+      "beyond_linear": -1.1766450370773818,
+      "beyond_linear_se": 0.03404952890704106,
+      "offset": 0.03,
+      "verdict": "no better than linear",
+      "total_pct": 0.0,
+      "beyond_linear_pct": -224.34741928913553
+    },
+    {
+      "dataset": "restaurant",
+      "model": "SeasonalNaive",
+      "group": "5+",
+      "total": 0.6961080032173383,
+      "total_se": 0.022287586384444974,
+      "beyond_linear": -0.05198364601243041,
+      "beyond_linear_se": 0.013563306963741818,
+      "offset": 0.05,
+      "verdict": "no better than linear",
+      "total_pct": 50.14782218723914,
+      "beyond_linear_pct": -5.335851576042905
+    },
+    {
+      "dataset": "restaurant",
+      "model": "Naive",
+      "group": "5+",
+      "total": 0.0,
+      "total_se": 0.0,
+      "beyond_linear": -0.7480916492297687,
+      "beyond_linear_se": 0.01821782898399106,
+      "offset": 0.05,
+      "verdict": "no better than linear",
+      "total_pct": 0.0,
+      "beyond_linear_pct": -111.29638903975759
+    },
+    {
+      "dataset": "restaurant",
+      "model": "AutoETS",
+      "group": "5+",
+      "total": 1.228210879419725,
+      "total_se": 0.02202134111951427,
+      "beyond_linear": 0.48011923018995645,
+      "beyond_linear_se": 0.012360692353507946,
+      "offset": 0.05,
+      "verdict": "reference not saturated",
+      "total_pct": 70.7184007566516,
+      "beyond_linear_pct": 38.12903814571186
+    },
+    {
+      "dataset": "restaurant",
+      "model": "AutoTheta",
+      "group": "5+",
+      "total": 1.2012335271279522,
+      "total_se": 0.022067183711238395,
+      "beyond_linear": 0.45314187789818333,
+      "beyond_linear_se": 0.012433688960611394,
+      "offset": 0.05,
+      "verdict": "reference not saturated",
+      "total_pct": 69.91770902662381,
+      "beyond_linear_pct": 36.43720543282316
+    },
+    {
+      "dataset": "restaurant",
+      "model": "AutoARIMA",
+      "group": "5+",
+      "total": 1.0491883093231757,
+      "total_se": 0.021288443034641013,
+      "beyond_linear": 0.30109666009340724,
+      "beyond_linear_se": 0.012136365472378495,
+      "offset": 0.05,
+      "verdict": "reference not saturated",
+      "total_pct": 64.97780943724258,
+      "beyond_linear_pct": 25.999375978270855
+    },
+    {
+      "dataset": "restaurant",
+      "model": "LightGBM",
+      "group": "5+",
+      "total": 1.1559777316676227,
+      "total_se": 0.021076407033798927,
+      "beyond_linear": 0.4078860824378539,
+      "beyond_linear_se": 0.012016994463871167,
+      "offset": 0.05,
+      "verdict": "reference not saturated",
+      "total_pct": 68.525035428553,
+      "beyond_linear_pct": 33.49453640898946
+    },
+    {
+      "dataset": "restaurant",
+      "model": "NHITS",
+      "group": "5+",
+      "total": 1.155133680664539,
+      "total_se": 0.021253337139873287,
+      "beyond_linear": 0.40704203143477025,
+      "beyond_linear_se": 0.012115433273346505,
+      "offset": 0.05,
+      "verdict": "reference not saturated",
+      "total_pct": 68.49845773824923,
+      "beyond_linear_pct": 33.43837870908746
+    },
+    {
+      "dataset": "restaurant",
+      "model": "ChronosBolt",
+      "group": "5+",
+      "total": 1.1842049158014538,
+      "total_se": 0.021468337002590182,
+      "beyond_linear": 0.436113266571685,
+      "beyond_linear_se": 0.012035151691006345,
+      "offset": 0.05,
+      "verdict": "reference not saturated",
+      "total_pct": 69.4010629879504,
+      "beyond_linear_pct": 35.345551008989275
+    },
+    {
+      "dataset": "restaurant",
+      "model": "Moirai2",
+      "group": "5+",
+      "total": 1.2248407574324713,
+      "total_se": 0.022130709068746243,
+      "beyond_linear": 0.47674910820270266,
+      "beyond_linear_se": 0.012609375357163792,
+      "offset": 0.05,
+      "verdict": "reference not saturated",
+      "total_pct": 70.6195517221256,
+      "beyond_linear_pct": 37.920173705157765
+    },
+    {
+      "dataset": "restaurant",
+      "model": "TiRex",
+      "group": "5+",
+      "total": 1.2259871895481878,
+      "total_se": 0.021914649560589142,
+      "beyond_linear": 0.477895540318419,
+      "beyond_linear_se": 0.012498758717367471,
+      "offset": 0.05,
+      "verdict": "reference not saturated",
+      "total_pct": 70.65321511152314,
+      "beyond_linear_pct": 37.99130323138314
+    },
+    {
+      "dataset": "restaurant",
+      "model": "DampedDrift",
+      "group": "5+",
+      "total": 0.0,
+      "total_se": 0.0,
+      "beyond_linear": -0.7480916492297687,
+      "beyond_linear_se": 0.01821782898399106,
+      "offset": 0.05,
+      "verdict": "no better than linear",
+      "total_pct": 0.0,
+      "beyond_linear_pct": -111.29638903975759
+    },
+    {
+      "dataset": "restaurant",
+      "model": "SeasonalNaive",
+      "group": "all",
+      "total": 0.7607302222538016,
+      "total_se": 0.023371274013127663,
+      "beyond_linear": -0.06283030541929278,
+      "beyond_linear_se": 0.012593231752788014,
+      "offset": null,
+      "verdict": null,
+      "total_pct": 53.267494876718544,
+      "beyond_linear_pct": -6.484612528190281
+    },
+    {
+      "dataset": "restaurant",
+      "model": "Naive",
+      "group": "all",
+      "total": 0.0,
+      "total_se": 0.0,
+      "beyond_linear": -0.8235605276730944,
+      "beyond_linear_se": 0.019050490948305795,
+      "offset": null,
+      "verdict": null,
+      "total_pct": 0.0,
+      "beyond_linear_pct": -127.85984241007698
+    },
+    {
+      "dataset": "restaurant",
+      "model": "AutoETS",
+      "group": "all",
+      "total": 1.3066938004308968,
+      "total_se": 0.023085897053109553,
+      "beyond_linear": 0.4831332727578023,
+      "beyond_linear_se": 0.011892510672027672,
+      "offset": null,
+      "verdict": null,
+      "total_pct": 72.9286388339075,
+      "beyond_linear_pct": 38.315239108678846
+    },
+    {
+      "dataset": "restaurant",
+      "model": "AutoTheta",
+      "group": "all",
+      "total": 1.2813870997409134,
+      "total_se": 0.02322269222520941,
+      "beyond_linear": 0.45782657206781885,
+      "beyond_linear_se": 0.011948102764573329,
+      "offset": null,
+      "verdict": null,
+      "total_pct": 72.2348097659624,
+      "beyond_linear_pct": 36.734281287863816
+    },
+    {
+      "dataset": "restaurant",
+      "model": "AutoARIMA",
+      "group": "all",
+      "total": 1.1357830870779466,
+      "total_se": 0.022583961647390113,
+      "beyond_linear": 0.31222255940485233,
+      "beyond_linear_se": 0.011442405767124386,
+      "offset": null,
+      "verdict": null,
+      "total_pct": 67.88294816490118,
+      "beyond_linear_pct": 26.818136301781102
+    },
+    {
+      "dataset": "restaurant",
+      "model": "LightGBM",
+      "group": "all",
+      "total": 1.2316189221929612,
+      "total_se": 0.022316056622002863,
+      "beyond_linear": 0.4080583945198669,
+      "beyond_linear_se": 0.011305129711664358,
+      "offset": null,
+      "verdict": null,
+      "total_pct": 70.81802384304707,
+      "beyond_linear_pct": 33.505995116620824
+    },
+    {
+      "dataset": "restaurant",
+      "model": "NHITS",
+      "group": "all",
+      "total": 1.2393224870279107,
+      "total_se": 0.02243499520029178,
+      "beyond_linear": 0.41576195935481614,
+      "beyond_linear_se": 0.0114543606049199,
+      "offset": null,
+      "verdict": null,
+      "total_pct": 71.04196540672501,
+      "beyond_linear_pct": 34.016268010708
+    },
+    {
+      "dataset": "restaurant",
+      "model": "ChronosBolt",
+      "group": "all",
+      "total": 1.2552344640475717,
+      "total_se": 0.022550908366582956,
+      "beyond_linear": 0.4316739363744774,
+      "beyond_linear_se": 0.011400684210771395,
+      "offset": null,
+      "verdict": null,
+      "total_pct": 71.49909839776056,
+      "beyond_linear_pct": 35.05789052368611
+    },
+    {
+      "dataset": "restaurant",
+      "model": "Moirai2",
+      "group": "all",
+      "total": 1.3007463410613518,
+      "total_se": 0.02313777343966349,
+      "beyond_linear": 0.4771858133882574,
+      "beyond_linear_se": 0.011825799782868797,
+      "offset": null,
+      "verdict": null,
+      "total_pct": 72.7671532749024,
+      "beyond_linear_pct": 37.94727836841481
+    },
+    {
+      "dataset": "restaurant",
+      "model": "TiRex",
+      "group": "all",
+      "total": 1.3022207810411335,
+      "total_se": 0.022804986855410474,
+      "beyond_linear": 0.47866025336803897,
+      "beyond_linear_se": 0.011661278310373134,
+      "offset": null,
+      "verdict": null,
+      "total_pct": 72.80727688568025,
+      "beyond_linear_pct": 38.038703964702435
+    },
+    {
+      "dataset": "restaurant",
+      "model": "DampedDrift",
+      "group": "all",
+      "total": 0.0,
+      "total_se": 0.0,
+      "beyond_linear": -0.8235605276730944,
+      "beyond_linear_se": 0.019050490948305795,
+      "offset": null,
+      "verdict": null,
+      "total_pct": 0.0,
+      "beyond_linear_pct": -127.85984241007698
+    }
+  ],
+  "credited": {
+    "restaurant": {
+      "AutoARIMA": "not shown",
+      "AutoETS": "not shown",
+      "AutoTheta": "not shown",
+      "ChronosBolt": "not shown",
+      "DampedDrift": "no better than linear",
+      "LightGBM": "not shown",
+      "Moirai2": "not shown",
+      "NHITS": "not shown",
+      "Naive": "no better than linear",
+      "SeasonalNaive": "no better than linear",
+      "TiRex": "not shown"
+    }
+  },
+  "datasets": {
+    "restaurant": {
+      "context": 72,
+      "selection_windows": 10,
+      "validation_windows": 10,
+      "period": 7,
+      "series": 576,
+      "classic_share": [
+        {
+          "naive": 210,
+          "last_change": 3,
+          "mean": 228,
+          "seasonal_naive": 135
+        },
+        {
+          "naive": 92,
+          "mean": 371,
+          "seasonal_naive": 113
+        },
+        {
+          "naive": 124,
+          "drift": 1,
+          "mean": 364,
+          "seasonal_naive": 85,
+          "seasonal_drift": 2
+        },
+        {
+          "naive": 98,
+          "mean": 422,
+          "seasonal_naive": 56
+        },
+        {
+          "naive": 90,
+          "mean": 452,
+          "seasonal_naive": 34
+        },
+        {
+          "naive": 123,
+          "mean": 393,
+          "seasonal_naive": 60
+        },
+        {
+          "naive": 328,
+          "mean": 248
+        },
+        {
+          "naive": 141,
+          "mean": 285,
+          "seasonal_naive": 149,
+          "seasonal_drift": 1
+        },
+        {
+          "naive": 54,
+          "drift": 1,
+          "mean": 408,
+          "seasonal_naive": 113
+        },
+        {
+          "naive": 42,
+          "drift": 1,
+          "mean": 437,
+          "seasonal_naive": 94,
+          "seasonal_drift": 2
+        },
+        {
+          "naive": 98,
+          "mean": 390,
+          "seasonal_naive": 87,
+          "seasonal_drift": 1
+        },
+        {
+          "naive": 98,
+          "mean": 454,
+          "seasonal_naive": 24
+        },
+        {
+          "naive": 121,
+          "mean": 400,
+          "seasonal_naive": 55
+        },
+        {
+          "naive": 244,
+          "mean": 332
+        }
+      ],
+      "linear_reference": [
+        "classic",
+        "classic",
+        "classic",
+        "classic",
+        "classic",
+        "classic",
+        "classic",
+        "classic",
+        "classic",
+        "classic",
+        "classic",
+        "classic",
+        "classic",
+        "classic"
+      ],
+      "linear_candidates": [
+        "ar16_diff",
+        "ar4_diff",
+        "ar4_sdiff7",
+        "ar8_diff",
+        "ar8_sdiff7",
+        "classic",
+        "dilated_7"
+      ],
+      "saturation": {
+        "1": {
+          "saturated": true,
+          "memory": [
+            8,
+            16
+          ],
+          "gain": -1.2994457325782727
+        },
+        "2-4": {
+          "saturated": true,
+          "memory": [
+            8,
+            16
+          ],
+          "gain": -0.37163139560154307
+        },
+        "5+": {
+          "saturated": true,
+          "memory": [
+            8,
+            16
+          ],
+          "gain": -1.8884393732130054
+        }
+      },
+      "available_h1": {
+        "F": 0.2492108765663384,
+        "L_ar": 0.6483179426091144,
+        "L_ar_optimism": 0.32653061224489793,
+        "L_welch": null
+      }
+    }
+  },
+  "flags": [
+    {
+      "dataset": "restaurant",
+      "flag": "exact_zero_errors",
+      "severity": "warning",
+      "message": "at steps 1, 27 of 576 series were forecast without any error by SeasonalNaive, ladder_classic, ladder_linear on every window (for example a day that is always 0). A log ratio to a zero error is infinite, so these series are left out of the rungs and verdicts at these steps; the rest is read from the other series",
+      "values": {
+        "group": "1",
+        "series": 27,
+        "of": 576,
+        "models": [
+          "SeasonalNaive",
+          "ladder_classic",
+          "ladder_linear"
+        ]
+      }
+    },
+    {
+      "dataset": "restaurant",
+      "flag": "linear_is_rule",
+      "severity": "warning",
+      "message": "no linear model fitted on the history beat the best simple rule at any step: the history before the first cutoff leaves a context of 72 points (the paper uses 512), too short to tell what a linear model gets. No model is credited with skill beyond linear on this dataset; read the ladder as skill over simple rules (a linear ETS or seasonal ARIMA fitted on the whole history may do as well as the others). A longer history fixes it.",
+      "values": {
+        "context": 72
+      }
+    },
+    {
+      "dataset": "restaurant",
+      "flag": "check_F_h1",
+      "severity": "warning",
+      "message": "independent check: F at step 1 measured on the scored windows is 0.826 nats, and read from the history alone without forecasting it is 0.249 nats; they differ by 0.58 nats, so the history and the scored period differ, or the series are too few or too short for a stable estimate",
+      "values": {
+        "measured": 0.8261444458730002,
+        "from_history": 0.2492108765663384,
+        "difference": 0.5769335693066617
+      }
+    }
+  ],
+  "text": [
+    "restaurant: a simple rule (mostly mean) has 56% lower squared error than repeating the last value; the history is too short to tell what a linear model fitted on it gets.",
+    "SeasonalNaive has 53% lower squared error than repeating the last value; it does no better than the best simple rule.",
+    "Naive has 0% lower squared error than repeating the last value; it does no better than the best simple rule.",
+    "AutoETS has 73% lower squared error than repeating the last value; against the simple rule it has 38% lower squared error; whether that is beyond what a linear model gets is not measured on this short history.",
+    "AutoTheta has 72% lower squared error than repeating the last value; against the simple rule it has 37% lower squared error; whether that is beyond what a linear model gets is not measured on this short history.",
+    "AutoARIMA has 68% lower squared error than repeating the last value; against the simple rule it has 27% lower squared error; whether that is beyond what a linear model gets is not measured on this short history.",
+    "LightGBM has 71% lower squared error than repeating the last value; against the simple rule it has 34% lower squared error; whether that is beyond what a linear model gets is not measured on this short history.",
+    "NHITS has 71% lower squared error than repeating the last value; against the simple rule it has 34% lower squared error; whether that is beyond what a linear model gets is not measured on this short history.",
+    "ChronosBolt has 71% lower squared error than repeating the last value; against the simple rule it has 35% lower squared error; whether that is beyond what a linear model gets is not measured on this short history.",
+    "Moirai2 has 73% lower squared error than repeating the last value; against the simple rule it has 38% lower squared error; whether that is beyond what a linear model gets is not measured on this short history.",
+    "TiRex has 73% lower squared error than repeating the last value; against the simple rule it has 38% lower squared error; whether that is beyond what a linear model gets is not measured on this short history.",
+    "DampedDrift has 0% lower squared error than repeating the last value; it does no better than the best simple rule."
+  ]
+}

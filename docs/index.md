@@ -16,6 +16,7 @@ the answer.</p>
 
 <div class="hz-cta" markdown>
 [See it work](tour.md){ .md-button .md-button--primary }
+[Real-data case study](case-study.md){ .md-button }
 [Quickstart](quickstart.md){ .md-button }
 <span class="hz-install">pip install horizoneval</span>
 </div>

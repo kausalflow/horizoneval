@@ -132,3 +132,17 @@ def test_ladder_through_every_front_door(tmp_path):
     assert python == registry == buf.getvalue().strip() == (tmp_path / "run" / "result.horizoneval.json").read_text().strip()
     assert (tmp_path / "run" / "ladder.json").exists() and "Where the skill comes from" in (
         tmp_path / "run" / "report.html").read_text()
+
+
+def test_a_step_forecast_without_any_error_is_left_out_and_flagged():
+    """A shop closed on the weekday of every first step: seasonal naive forecasts it as 0 with no error, a log ratio
+    to that is infinite, so those series leave the step-1 rungs (instead of a skill of ~690 nats) and a flag says so."""
+    rng, h, m = np.random.default_rng(5), 7, 7
+    n = 512 + 24 * h + W * h
+    Y = 20 + 5 * np.sin(2 * np.pi * np.arange(n) / m) + rng.normal(0, 2, (12, n))
+    Y[:, (np.arange(n) % m) == (n - W * h) % m] = 0.0
+    fc, tr, meta = _case(Y, {"sn": lambda H_, h: H_[:, -m:][:, np.arange(h) % m]}, h, W, "shop", period=m)
+    lad = evaluate(fc, tr, series=meta, reference=None, decide=False, ladder=True).ladder
+    flag = next(f for f in lad["flags"] if f["flag"] == "exact_zero_errors")
+    assert flag["values"]["group"] == "1" and flag["values"]["series"] == 12 and "sn" in flag["values"]["models"]
+    assert (lad["rungs"]["F"].dropna().abs() < 50).all()

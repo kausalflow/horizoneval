@@ -1,0 +1,35 @@
+{
+  "runs": 1,
+  "settings": 1,
+  "choice_changed": {},
+  "many_tries": false,
+  "message": null,
+  "history": [
+    {
+      "choice": {
+        "restaurant": "Moirai2"
+      },
+      "decide_by": "mase",
+      "h": 14,
+      "models": [
+        "SeasonalNaive",
+        "Naive",
+        "AutoETS",
+        "AutoTheta",
+        "AutoARIMA",
+        "LightGBM",
+        "NHITS",
+        "ChronosBolt",
+        "Moirai2",
+        "TiRex",
+        "DampedDrift"
+      ],
+      "reference": "SeasonalNaive",
+      "run": "case-restaurants",
+      "series": "2e368a3572d3d376",
+      "settings": "039fae818a73f63e",
+      "time": "2026-12-20T21:20:12+0000",
+      "windows": 6
+    }
+  ]
+}

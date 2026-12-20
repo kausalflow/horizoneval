@@ -1,0 +1,19 @@
+{
+  "metric": "mase",
+  "datasets": 1,
+  "models": 12,
+  "mean_ranks": {
+    "Moirai2": 1.0,
+    "TiRex": 2.0,
+    "AutoETS": 3.0,
+    "combination": 4.0,
+    "NHITS": 5.0,
+    "AutoTheta": 6.0,
+    "ChronosBolt": 7.0,
+    "LightGBM": 8.0,
+    "AutoARIMA": 9.0,
+    "SeasonalNaive": 10.0,
+    "DampedDrift": 11.5,
+    "Naive": 11.5
+  }
+}

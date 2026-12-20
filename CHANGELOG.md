@@ -10,6 +10,16 @@ listed in [Result versions](https://kausalflow.com/horizoneval/reference/version
   committed forecasts on every push, writes the status, verdict and leaderboard to the job summary and optionally
   the pull request, uploads the run folder and fails the check when the scores mislead. `horizoneval serve` answers
   `POST /v1/score` and `/v1/check` with the same result (no authentication; localhost by default).
+- **Real-data case study** (docs, `results/case-restaurants`): twelve models from statsforecast, mlforecast,
+  neuralforecast and TimeCopilot on 576 restaurants. Fixes it found:
+  - The `tirex` forecaster asked TiRex for quantiles it refuses; it now uses TiRex's nine deciles.
+  - CRPS is now computed on the quantile levels every compared model shares (`crps_levels` in `config.json`):
+    packages report different levels, and each model's own grid made CRPS incomparable. Scores change only for
+    frames whose models have different quantile levels.
+  - Skill ladder: a series forecast without any error at some step (a closed day forecast as 0) is left out of that
+    step's rungs and flagged (`exact_zero_errors`) instead of producing hundreds of nats; on a history shorter than
+    the ladder's context where no fitted linear model beats the simple rule, no model is credited beyond linear
+    (`linear_is_rule`).
 
 ## 0.1.0 (2026-12-20)
 
