@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: he
-        uses: kausalflow/horizoneval@main      # pin a commit or tag for reproducible numbers
+        uses: kausalflow/horizoneval@main      # pin a release tag or commit for reproducible numbers
         with:
           forecasts: forecasts/cv.csv
           train: forecasts/train.csv
@@ -77,6 +77,7 @@ The Action runs `horizoneval ci` from its own checkout, so the version you pin i
 Run the same thing locally with:
 
 ```bash
+pip install horizoneval
 horizoneval ci forecasts/cv.csv --train forecasts/train.csv --period 7 --summary summary.md
 ```
 
@@ -86,6 +87,7 @@ in the `action` workflow.
 ## HTTP server
 
 ```bash
+pip install horizoneval
 horizoneval serve --port 8008          # http://127.0.0.1:8008
 ```
 
