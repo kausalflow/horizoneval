@@ -23,4 +23,4 @@
 | `config.json` | settings, failures, fingerprints, and `settings`: everything that can change a score (compare runs with `horizoneval diff`) |
 | `report.html` | everything above as one static page, light and dark |
 
-Commit a run folder to keep it; `uv run horizoneval index` builds `results/index.html` linking them all.
+Commit a run folder to keep it; `horizoneval index` builds `results/index.html` linking them all.
