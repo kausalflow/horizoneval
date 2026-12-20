@@ -34,6 +34,12 @@ from horizoneval import evaluate, Evaluation, FrameError, forecaster, available,
     options:
       members: [call, call_json, definitions, TOOLS]
 
+## Evaluation as a service
+
+::: horizoneval.service
+    options:
+      members: [summary, ci, fails, handle, make_server, serve]
+
 ## Checks and settings
 
 ::: horizoneval.checks

@@ -10,6 +10,7 @@ Examples:
 
 import argparse
 import json
+import os
 import time
 from pathlib import Path
 
@@ -71,6 +72,26 @@ def main(argv=None):
                     "practically as good as the best (default 0.02 = 2%%)")
     sc.add_argument("--no-combine", action="store_true", help="do not add the combination forecast (the average of "
                     "the models the data cannot rule out)")
+    ci = sub.add_parser("ci", help="score in CI (the GitHub Action): run folder, Markdown summary, exit code by status")
+    ci.add_argument("forecasts")
+    ci.add_argument("--train", default=None)
+    ci.add_argument("--series", default=None)
+    ci.add_argument("--period", type=int, default=None)
+    ci.add_argument("--reference", default=None)
+    ci.add_argument("--cost", default=None)
+    ci.add_argument("--segment", default=None)
+    ci.add_argument("--prefer", default=None)
+    ci.add_argument("--max-rows", type=int, default=None)
+    ci.add_argument("--out", default="horizoneval-run")
+    ci.add_argument("--fail-on", default="do_not_use", choices=["do_not_use", "caution", "never"],
+                    help="status that fails the job (a refusal fails it too, unless 'never')")
+    ci.add_argument("--summary", default=os.environ.get("GITHUB_STEP_SUMMARY"), help="file to append the Markdown "
+                    "summary to (default: $GITHUB_STEP_SUMMARY)")
+    ci.add_argument("--outputs", default=os.environ.get("GITHUB_OUTPUT"), help="file to append outputs to "
+                    "(default: $GITHUB_OUTPUT)")
+    sv = sub.add_parser("serve", help="score forecasts over HTTP (POST /v1/score with the tables as CSV text)")
+    sv.add_argument("--host", default="127.0.0.1")
+    sv.add_argument("--port", type=int, default=8008)
     r = sub.add_parser("run", help="benchmark forecasters")
     r.add_argument("--models", nargs="+", required=True)
     r.add_argument("--data", nargs="+", default=["synthetic"], help="suites or synthetic:<name> / gift:<dataset>/<freq>")
@@ -167,6 +188,20 @@ def main(argv=None):
         with pd.option_context("display.width", 160):
             print(cmp.to_string(index=False))
         print(f"\n{int(cmp['match'].sum())} of {len(cmp)} published numbers reproduced; results in {a.out}/")
+        return
+    if a.cmd == "ci":
+        from horizoneval.service import ci as run_ci
+
+        raise SystemExit(run_ci({k: v for k, v in {
+            "forecasts": a.forecasts, "train": a.train, "series": a.series, "period": a.period,
+            "reference": a.reference, "cost": a.cost, "segment": a.segment, "max_rows": a.max_rows,
+            "prefer": (a.prefer if a.prefer in (None, "simplest") else a.prefer.split(",")),
+            "out": a.out}.items() if v is not None}, fail_on=a.fail_on, summary_file=a.summary,
+            outputs_file=a.outputs))
+    if a.cmd == "serve":
+        from horizoneval.service import serve
+
+        serve(a.host, a.port)
         return
     if a.cmd == "score":
         from horizoneval import tools

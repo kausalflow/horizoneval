@@ -1,0 +1,35 @@
+name: action
+# runs the repository's own GitHub Action (action.yml) on the example forecasts in examples/action
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: he
+        uses: ./
+        with:
+          forecasts: examples/action/cv.csv
+          train: examples/action/train.csv
+          period: 7
+          reference: Naive
+      - id: refused
+        uses: ./
+        with:
+          forecasts: examples/action/cv.csv
+          train: examples/action/train.csv
+          out: horizoneval-refused
+          fail-on: never
+          upload: "false"
+      - shell: bash
+        env:
+          STATUS: ${{ steps.he.outputs.status }}
+          MODEL: ${{ steps.he.outputs.model }}
+          RESULT: ${{ steps.he.outputs.result }}
+          REFUSED: ${{ steps.refused.outputs.status }}
+        run: |
+          echo "status=$STATUS model=$MODEL result=$RESULT refused=$REFUSED"
+          test "$STATUS" = caution && test "$MODEL" = data=SeasonalNaive && test -f "$RESULT" && test "$REFUSED" = refused
