@@ -19,7 +19,8 @@ stored anywhere.
    dependencies).
 3. Optional rehearsal: run the *release* workflow by hand (*Actions → release → Run workflow*); it builds and
    uploads to TestPyPI. Then `pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ horizoneval`.
-4. Tag and push: `git tag v0.1.0 && git push origin v0.1.0`. The workflow checks that the tag matches
-   `pyproject.toml`, builds, uploads to PyPI and creates a GitHub release with the changelog link.
+4. Tag and push: `git tag v0.1.0 && git push origin v0.1.0`, or on GitHub *Releases → Draft a new release*, type
+   the new tag `v0.1.0` on `main` and publish it (this works from a phone). The workflow checks that the tag matches
+   `pyproject.toml`, builds, uploads to PyPI and creates the GitHub release (or attaches the files to yours).
 
 A version on PyPI can never be uploaded again, even after deleting it, so a broken release is fixed by a new version.
