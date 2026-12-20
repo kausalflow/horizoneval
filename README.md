@@ -9,6 +9,13 @@ self-contained static HTML report.
 Build them locally with `uv sync --group docs && uv run zensical serve`.
 
 ```bash
+pip install horizoneval              # or: uv add horizoneval
+pip install "horizoneval[mcp]"       # extras: mcp, tsfm, nixtla, integrations, gift, physics, ...
+```
+
+To work on horizoneval itself, clone the repository and use [uv](https://docs.astral.sh/uv/):
+
+```bash
 uv sync                       # core: numpy, pandas, scipy
 uv run horizoneval list              # forecasters, datasets, suites
 uv run horizoneval run --models seasonal_naive drift damped_drift --data synthetic --out results/my-run
@@ -78,7 +85,7 @@ frame = adapters.combine(a, b, c)                 # side by side; refuses frames
 adapters.timecopilot_model("damped_drift", period=7)   # a horizoneval forecaster inside TimeCopilot
 ```
 
-See [Score forecasts from any package](docs/guides/score-forecasts.md).
+See [Score forecasts from any package](https://kausalflow.com/horizoneval/guides/score-forecasts/).
 
 ## Choose a forecast
 
@@ -90,7 +97,7 @@ series with the Nemenyi critical difference; whether choosing per horizon beats 
 curse, i.e. how the chosen model scores on windows or series it was not chosen on; whether a model per segment beats one
 model for everything on unseen data (`segment="region"`); and, with `cost="linlin:0.9"` or any cost you write, whether
 your cost picks a different model than MASE or CRPS. These statistics are checked by simulation in
-`horizoneval.verify`. See [Choosing a forecast](docs/explain/choosing.md).
+`horizoneval.verify`. See [Choosing a forecast](https://kausalflow.com/horizoneval/explain/choosing/).
 
 ## Where the skill comes from
 
@@ -99,7 +106,7 @@ gets, what a linear model fitted on the history adds, and what is left beyond li
 part is real by the decision rule of L. Ma's *Naive forecasters* paper (saturated reference, twice the standard
 error, above the offset of a fitted linear model, in every horizon group). The paper's calibration is reproduced by
 `horizoneval replicate ladder` (`results/replication-ladder`); see
-[docs/explain/skill-ladder.md](docs/explain/skill-ladder.md).
+[Where does a model's skill come from?](https://kausalflow.com/horizoneval/explain/skill-ladder/).
 
 ## Our numbers match the published ones
 
@@ -107,14 +114,14 @@ error, above the offset of a fitted linear model, in every horizon group). The p
 baselines, and reproduces all 98 published sMAPE and MASE values of the official table. `horizoneval replicate
 gift-eval` does the same for the GIFT-Eval leaderboard's seasonal naive and naive: all 400 numbers on 34 datasets, including
 the ones with missing values, within one part in a million. Runs: `results/replication-m4`,
-`results/replication-gift-eval`; details in [docs/explain/replication.md](docs/explain/replication.md).
+`results/replication-gift-eval`; details in [Do our numbers match the published ones?](https://kausalflow.com/horizoneval/explain/replication/).
 
 ## Use from AI assistants
 
 One tool registry (`horizoneval.tools`) behind every front door: `horizoneval-mcp` (MCP server, `mcp` extra), the
 Agent Skill in `skills/horizoneval/`, `--json` on the command line, and function-calling definitions
 (`tools.definitions("anthropic" | "openai")`). All return the same versioned `result.horizoneval.json` document; a test checks
-they are byte-identical. See [docs/guides/ai-assistants.md](docs/guides/ai-assistants.md).
+they are byte-identical. See [Use from an AI assistant](https://kausalflow.com/horizoneval/guides/ai-assistants/).
 
 ## Add a forecaster
 
@@ -193,4 +200,4 @@ Commit a run folder to keep it; `results/index.html` links them all.
 
 ## License
 
-Apache License 2.0; see [LICENSE](LICENSE).
+Apache License 2.0; see [LICENSE](https://github.com/kausalflow/horizoneval/blob/main/LICENSE).

@@ -64,7 +64,7 @@ def test_standardize_ids_index_and_median_only_models():
     df["M-hi-80"] = df["M-median"] + 1
     df["unique_id"] = df["unique_id"].astype("category")
     out, derived = standardize(df.set_index("unique_id"))
-    assert derived == ["M"] and out["unique_id"].dtype == object
+    assert derived == ["M"] and pd.api.types.is_string_dtype(out["unique_id"])
     np.testing.assert_array_equal(out["M"], out["M-median"])
     ev = evaluate(df, train=series_df(), period=PERIOD, reference=None, decide=False)
     assert ev.config["point_from_median"] == ["M"] and ev.leaderboard["model"].tolist() == ["M"]

@@ -1,10 +1,25 @@
 [project]
 name = "horizoneval"
-version = "0.0.1"
+version = "0.1.0"
 description = "Evaluate time series forecasts from any tool (horizoneval, TimeCopilot, Nixtla) with formal, reproducible tests"
-requires-python = ">=3.11,<3.13"
+readme = "README.md"
+requires-python = ">=3.11"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
+authors = [{ name = "L. Ma" }]
+keywords = ["forecasting", "time series", "evaluation", "backtesting", "model selection", "nixtla", "timecopilot"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
 dependencies = [
     "numpy",
     "pandas",
@@ -17,6 +32,7 @@ Homepage = "https://github.com/kausalflow/horizoneval"
 Documentation = "https://kausalflow.com/horizoneval/"
 Repository = "https://github.com/kausalflow/horizoneval"
 Issues = "https://github.com/kausalflow/horizoneval/issues"
+Changelog = "https://github.com/kausalflow/horizoneval/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 # foundation models and statistical references through TimeCopilot (same pin as extrapolation-as-forecasts)
@@ -56,3 +72,8 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/horizoneval"]
+
+# the source distribution carries the package, its tests and the agent skill; run folders under results/ and the
+# docs site stay in the repository
+[tool.hatch.build.targets.sdist]
+include = ["src/horizoneval", "tests", "skills", "README.md", "CHANGELOG.md", "LICENSE", "pyproject.toml"]

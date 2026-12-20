@@ -15,6 +15,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from horizoneval import __version__
 from horizoneval.data import SUITES
 from horizoneval.data.synthetic import SYNTHETIC
 from horizoneval.registry import available
@@ -22,6 +23,7 @@ from horizoneval.registry import available
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog="horizoneval")
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("list", help="list forecasters, datasets and suites")
     rep = sub.add_parser("report", help="rebuild report.html of a run folder")

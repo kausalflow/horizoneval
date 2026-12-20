@@ -1,6 +1,6 @@
 # Command line
 
-All commands run through uv: `uv run horizoneval <command>`.
+After `pip install horizoneval` the command is `horizoneval <command>`; in a clone of the repository, run it through uv: `uv run horizoneval <command>`.
 
 ## `horizoneval list`
 

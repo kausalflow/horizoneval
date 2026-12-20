@@ -17,7 +17,7 @@ the answer.</p>
 <div class="hz-cta" markdown>
 [See it work](tour.md){ .md-button .md-button--primary }
 [Quickstart](quickstart.md){ .md-button }
-<span class="hz-install">uv add git+https://github.com/kausalflow/horizoneval</span>
+<span class="hz-install">pip install horizoneval</span>
 </div>
 
 <div class="hz-figure-card">
@@ -179,8 +179,8 @@ says why two runs disagree.
 ## Try it on your own forecasts
 
 ```bash
-uv add git+https://github.com/kausalflow/horizoneval
-uv run horizoneval score cv.parquet --train train.parquet --period 24 --reference SeasonalNaive --out results/my-run
+pip install horizoneval
+horizoneval score cv.parquet --train train.parquet --period 24 --reference SeasonalNaive --out results/my-run
 ```
 
 [Take the tour](tour.md){ .md-button .md-button--primary }
